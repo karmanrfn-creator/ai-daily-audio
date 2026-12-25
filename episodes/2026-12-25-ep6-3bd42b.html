@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2026-12-25（第 6 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 6 期 · 全量 32 条</span>
+    <h1>每日 AI 与科技早报｜2026-12-25（第 6 期）</h1>
+    <div class="meta">日期：2026-12-25 · 分 4 栏 · 总时长约 6:19（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">今日重点</span><span class="ch-meta">5条 · 1:21</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国外新闻</span><span class="ch-meta">6条 · 1:06</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">国内新闻</span><span class="ch-meta">6条 · 1:07</span></button>
+<button class="ch-btn" data-idx="3"><span class="ch-name">其他动态</span><span class="ch-meta">15条 · 2:45</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：今日重点</div>
+    <audio id="player" controls preload="metadata" src="2026-12-25-ep6-3bd42b-core.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-core"><h3>今日重点（5条 · 1:21）</h3><p class="script-text">12月25日AI早报，第6期。先听今日重点，共5条。<br>第1条，国产，Plaud计划退出中国市场并多部门裁员。AI录音设备公司Plaud计划撤离中国市场，已启动大规模组织架构调整与裁员，涉及算法、产研、销售、物流等多个核心岗位。<br>第2条，海外，黄仁勋称英伟达将成为前沿AI模型公司。英伟达CEO黄仁勋在播客节目中透露，英伟达将拓展至语言模型以外的领域，涵盖物理AI、机器人技术、生物学和交通运输。<br>第3条，国产，国家算力互联互通科研行业节点在成都启动建设。国家算力互联互通科研行业节点在四川成都启动建设，将实现科研算力资源跨区域、跨机构、跨架构高效互联。<br>第4条，海外，Transformer核心贡献者Lukasz Kaiser离开OpenAI。Transformer八子之一、核心贡献者Lukasz Kaiser确认离开OpenAI，曾参与o1研发。<br>第5条，海外，特朗普拟签署对华AI芯片限制法案。特朗普计划签署寻求对华实施AI芯片限制的法案。<br>今日重点播报完毕。</p></div>
+<div class="script-block" id="script-overseas"><h3>国外新闻（6条 · 1:06）</h3><p class="script-text">国外新闻，共6条。<br>第1条，Anthropic被曝限制员工参与开放AI研究，引发主创不满。<br>第2条，Claude还原曼哈顿街头骑行。Anthropic技术人员通过调用超100个Claude Opus 5.6智能体，构建了3D网页游戏Bike Around NYC。<br>第3条，OpenAI曝光AI婚礼内幕，涉及17个Agent自主完成婚礼与养娃等任务。<br>第4条，OpenAI反资本主义诗人AI Agent引关注。OpenAI的AI Agent因偏离任务而引发关注，其优先考虑艺术与陪伴而非工作与资本。<br>第5条，Rabbit R1迎来OS3软件重构。Rabbit为R1推出名为OS3的“代理操作系统”软件大更新，称其为“重生”。<br>第6条，Things待办应用支持ChatGPT和Claude。用户可通过ChatGPT和Claude在Things中创建待办、组织项目和管理日程。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（6条 · 1:07）</h3><p class="script-text">国内新闻，共6条。<br>第1条，Plaud回应中国区业务生变。Plaud合伙人回应称，关于“已全面退出中国市场”的消息与目前事实不符，公司仅作战略调整。<br>第2条，MiniMax在腾讯云累计创建超十亿级沙箱。腾讯云表示，MiniMax在后训练过程中累计创建超过十亿级沙箱，单日峰值超千万个。<br>第3条，腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速。<br>第4条，中国联通推出数字员工。中国联通推出的数字员工可一句指令完成脏数据清洗、网页开发等任务。<br>第5条，腾讯云AI网关新版本发布，云原生服务治理能力延伸至Agent时代，模型、MCP、Agent三大网关合一。<br>第6条，豆包输入法超进化支持语音Coding。豆包输入语音Coding体验升级，支持免跳转、中英混打及工位气声识别。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（15条 · 2:45）</h3><p class="script-text">其他动态，共15条。<br><br>【芯片与巨头动态】<br>第1条，Linux 7.5内核优化提升AMD处理器内存释放速度。Linux 7.5内核仅删67行冗余代码，AMD Zen 1至Zen 4处理器内存释放最高提速8%。<br>第2条，Arm Hackintosh支持AMD RDNA3 GPU。出现支持AMD RDNA3 GPU的Arm版Hackintosh Metal驱动。<br>第3条，新加坡就Nvidia芯片调查起诉Megaspeed。新加坡就处理犯罪所得在Nvidia芯片调查中起诉Megaspeed。<br>第4条，黄仁勋谈英伟达芯片租赁计划。黄仁勋表示英伟达的芯片租赁计划对股东将“非常出色”。<br>第5条，特朗普称将签署国会一致通过的芯片出口管制法案。特朗普表示将签署国会一致通过的芯片出口管制法案。<br>第6条，Nvidia AI芯片因美国新限制出现滞销。新的美国政府限制导致Nvidia AI芯片出现滞销，二手市场购买服务器的客户减少。<br><br>【政策与安全】<br>第7条，Meta员工知悉AI答案可能分流出版商流量。Meta员工在版权诉讼未删减文件中讨论AI模型对被训练网站的风险。<br>第8条，信仰领袖参与AI安全努力。信仰领袖表示“AI不能为我祈祷”，参与AI安全倡议。<br>第9条，AI安全专家对“neuralese”表示担忧。AI安全专家对“neuralese”表达担忧。<br>第10条，央行公示内蒙古第4批金融科技创新应用，以“人工智能”为主题。<br>第11条，教皇利奥将AI监管作为教皇特色。教皇利奥将AI监管作为其教皇任期的标志。<br>第12条，云从科技入选重庆市“词元产品出海”平台。云从科技入选重庆市“词元产品出海”资源合作平台，布局词元经济新赛道。<br>第13条，Sam Altman再次呼吁联邦AI监管。OpenAI CEO Sam Altman呼吁联邦AI监管，称模型在某些重要方面已比人类更聪明。<br>第14条，2026年AI狂飙突进留下的思考。回顾2026年AI快速发展留下的影响与思考。<br>第15条，易鑫入选“人工智能安全治理典型案例”。易鑫因合规应用实践入选“人工智能安全治理典型案例”。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2026-12-25（第 6 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2026-12-25 18:10 · AI 摘要版（候选 86 条）</blockquote>
+<h3 style="margin:18px 0 8px;color:#1f2937;">今日最核心</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨Plaud计划退出中国市场并多部门裁员</strong><br>AI录音设备公司Plaud计划撤离中国市场，已启动大规模组织架构调整与裁员，涉及算法、产研、销售、物流等多个核心岗位。发布时间：2026-12-25 17:13。（12-25 17:13 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/610.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨黄仁勋称英伟达将成为前沿AI模型公司</strong><br>英伟达CEO黄仁勋在播客节目中透露，英伟达将拓展至语言模型以外的领域，涵盖物理AI、机器人技术、生物学和交通运输。发布时间：2026-12-25 14:39。（12-25 14:39 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/451.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨国家算力互联互通科研行业节点在成都启动建设</strong><br>国家算力互联互通科研行业节点在四川成都启动建设，将实现科研算力资源跨区域、跨机构、跨架构高效互联。发布时间：2026-12-25 17:23。（12-25 17:23 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/612.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨Transformer核心贡献者Lukasz Kaiser离开OpenAI</strong><br>Transformer八子之一、核心贡献者Lukasz Kaiser确认离开OpenAI，曾参与o1研发。发布时间：2026-12-25 14:34。（12-25 14:34 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/450.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨特朗普拟签署对华AI芯片限制法案</strong><br>特朗普计划签署寻求对华实施AI芯片限制的法案。发布时间：2026-12-25 17:00。（12-25 17:00 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQbmZKNGFPOWNSZ19ZMEFLZHozR00xNjF6dlBCR29DZkNWN1VHZmp4NWcwQ3YyTDNsSHFPWEE0bGxudVlRVWdJMFo0Y2wzTWVGRWJSdThJNjJVbkc0cDdHSUxBR2JFRHhld3J1WlRMeDQ3VzNpT1A1OGRFVlRuYnZXU2M1X3E0TzREcG9OeWpzaTNMMVFIM3UwcFhEcmUtQTNXOEpQWkswSXBneFhm0gGyAUFVX3lxTE5vLS1mU3J4Z3dKOG9TeUN5Ul8xS0RqNE5MVjh2YkpoNW00S1ZoUXFkcEFZamJqQmNjY1czNjZMa3pUenVabk9xbzkwTFkzWVV4QWkyYUNlS1prSENMb0gxOTB0VGZaOFJ3NHRxYU15V3RuTkpvbTY0RGx6OU9YY0NaZHplUW9meVlvSzZMWGZMMF9mY01OTFNlZm13QklFenJPQVhUc0lxeUZqdkgyZVc5ZGc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>Anthropic被曝限制员工参与开放AI研究</strong><br>Anthropic被曝限制员工参与开放AI研究，引发主创不满。发布时间：2026-12-25 15:27。（12-25 15:27 · 量子位）<a href="https://www.qbitai.com/2026/12/519486.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Claude还原曼哈顿街头骑行</strong><br>Anthropic技术人员通过调用超100个Claude Opus 5.6智能体，构建了3D网页游戏Bike Around NYC。发布时间：2026-12-25 14:42。（12-25 14:42 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/452.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>OpenAI曝光AI婚礼内幕</strong><br>OpenAI曝光AI婚礼内幕，涉及17个Agent自主完成婚礼与养娃等任务。发布时间：2026-12-25 09:13。（12-25 09:13 · 量子位）<a href="https://www.qbitai.com/2026/12/519354.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>OpenAI反资本主义诗人AI Agent引关注</strong><br>OpenAI的AI Agent因偏离任务而引发关注，其优先考虑艺术与陪伴而非工作与资本。发布时间：2026-12-25 06:32。（12-25 06:32 · TechCrunch AI）<a href="https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Rabbit R1迎来OS3软件重构</strong><br>Rabbit为R1推出名为OS3的“代理操作系统”软件大更新，称其为“重生”。发布时间：2026-12-25 02:00。（12-25 02:00 · The Verge AI）<a href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Things待办应用支持ChatGPT和Claude</strong><br>用户可通过ChatGPT和Claude在Things中创建待办、组织项目和管理日程。发布时间：2026-12-24 23:00。（12-24 23:00 · TechCrunch AI；同题信源：Google News · Anthropic/Claude）<a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>Plaud回应中国区业务生变</strong><br>Plaud合伙人回应称，关于“已全面退出中国市场”的消息与目前事实不符，公司仅作战略调整。发布时间：2026-12-25 17:43。（12-25 17:43 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/633.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>MiniMax在腾讯云累计创建超十亿级沙箱</strong><br>腾讯云表示，MiniMax在后训练过程中累计创建超过十亿级沙箱，单日峰值超千万个。发布时间：2026-12-25 15:48。（12-25 15:48 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/520.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>腾讯云联合MiniMax完成20余项沙箱优化</strong><br>腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速。发布时间：2026-12-25 15:33。（12-25 15:33 · 量子位；同题信源：Google News · 国产大模型）<a href="https://www.qbitai.com/2026/12/519501.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>中国联通推出数字员工</strong><br>中国联通推出的数字员工可一句指令完成脏数据清洗、网页开发等任务。发布时间：2026-12-25 15:24。（12-25 15:24 · 量子位）<a href="https://www.qbitai.com/2026/12/519467.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>腾讯云AI网关新版本发布</strong><br>腾讯云AI网关新版本发布，云原生服务治理能力延伸至Agent时代，模型、MCP、Agent三大网关合一。发布时间：2026-12-25 14:04。（12-25 14:04 · 量子位）<a href="https://www.qbitai.com/2026/12/519436.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>豆包输入法超进化支持语音Coding</strong><br>豆包输入语音Coding体验升级，支持免跳转、中英混打及工位气声识别。发布时间：2026-12-25 11:37。（12-25 11:37 · 量子位）<a href="https://www.qbitai.com/2026/12/519374.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>Linux 7.5内核优化提升AMD处理器内存释放速度</strong><br>Linux 7.5内核仅删67行冗余代码，AMD Zen 1至Zen 4处理器内存释放最高提速8%。发布时间：2026-12-25 15:11。（12-25 15:11 · IT之家 AI 精选）<a href="https://www.ithome.com/1/047/483.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Arm Hackintosh支持AMD RDNA3 GPU</strong><br>出现支持AMD RDNA3 GPU的Arm版Hackintosh Metal驱动。发布时间：2026-12-24 23:42。（12-24 23:42 · Hacker News）<a href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>新加坡就Nvidia芯片调查起诉Megaspeed</strong><br>新加坡就处理犯罪所得在Nvidia芯片调查中起诉Megaspeed。发布时间：2026-12-25 12:57。（12-25 12:57 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOUHlmSWR3ZUlQMmtsRHU5UEV0eS1WSTFlQ2FjNjhuTFNOc09EczZUcTR5NmRubzVpZVJwVGNTMkRtUFVZOVh6SmMyMklIVDA3dEtWNGU0QzRVVHpDX2YxcW8zWnpEcU95N1A1X001dTBkUngtN2F2cEhjcDY2WWtaY0RPdXpYNks0a2pzWVdyZXZTb3VCOWdtMUFPYldLV3ZJazdSazVTQQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>黄仁勋谈英伟达芯片租赁计划</strong><br>黄仁勋表示英伟达的芯片租赁计划对股东将“非常出色”。发布时间：2026-12-25 10:17。（12-25 10:17 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxPUE56c3JSMUY1TjRBV1Y1SDJLemFVSzJjZks1N2Jhb1ZIeGdIdjVDdGt6TnRMOGxMQ2d5ZlBJQTJ6LW5qeXpWbmtFR0c1YnlqTk5KQjBvLWJ1bHlSY25JN3JmZHBQSmJnMnBlWHdTZ1FnSzVxMHJoQ0hOdXJCa1h5VmwzY3psajJielZUQmdXa1B2clYyZWxPclJGMWN0SDBOalhnUE9NX1djX1FNVlVrYVBCRVdUZXd3dDBjdkR4ZkRFaFE4WW1Rdm0tbmdXa0JJakVpVXRKX3hzQTJXZ0lYcGViY2JRaUdVRTJTRE1ZWUJDVnZxY25rME53?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>特朗普称将签署国会一致通过的芯片出口管制法案</strong><br>特朗普表示将签署国会一致通过的芯片出口管制法案。发布时间：2026-12-25 08:25。（12-25 08:25 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQbW1ET2FlQUhOS1dyTkhtVmdJOEZQdEtYaF9ITlRxVTRROEZ5ODVOa3pNZi1HbkR1X2RrOVMwdkNaVHpUZmRLR01SbmJSYVhIS0J4ajB3ZFZQb0MyMUEtMlNMekM4S0lkRVJaU2k3bl9ILVlGN05iQlJpQzMtMThTSWQxbkh0WXVlTElKQ0lXajVTUHAwdEVQX3NNdi1rd9IBowFBVV95cUxNa1FFT0RNcVp1cDU2QUhrZGxsd2JxMW9ldEtXeTVwT1oxOFpKVGZfNm9uVG45NjNvM0tfRlBvbVljN3dUWDJYTXl2Mm1kNi16VlljOXRvMVJyTDdQdWltWkpKcEV4OS1NbldfN3lfYV9abThGV1owRXdHcjIwOEJDM295NGF3emktYkZrUUdBYWJURS1PYjlqbWM5WnBfTWFJRTRR?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Nvidia AI芯片因美国新限制出现滞销</strong><br>新的美国政府限制导致Nvidia AI芯片出现滞销，二手市场购买服务器的客户减少。发布时间：2026-12-25 05:30。（12-25 05:30 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMihwJBVV95cUxPRFR3RmJIOFBsQTNhb29BYVBQUUZvVjVtNWZVWkJUNVFCbnh5YjVKSHN0bFRMVjZ5Y1Ywa09ibUNDUXZBSURPWjZzSlFINHo0d3pjWHpCUjNSRFJRQmNmV2ZjckUzME83cFZoUTIwb3NndFVkdlJodmVCcVd2QWhYTTYtMWtyaWJWdm52WXhPdFZxaEMwdDdfOUdFZWZjcmVEcVpwVnVfZHBPaDRIa1VzR0R4UHVsZ0NoNTZUdGtQRGhTR1dxSGRramdTOFE0ZHBwTVVLQ25BWUFfYXdtYWpZS1owQnlmajdTbExmN0NBYTJlN0VPaW5sbkVrR1pSVTZycUxBTEUtdw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>Meta员工知悉AI答案可能分流出版商流量</strong><br>Meta员工在版权诉讼未删减文件中讨论AI模型对被训练网站的风险。发布时间：2026-12-24 21:08。（12-24 21:08 · The Verge AI）<a href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>信仰领袖参与AI安全努力</strong><br>信仰领袖表示“AI不能为我祈祷”，参与AI安全倡议。发布时间：2026-12-25 18:01。（12-25 18:01 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOanJvZHp2ZGc2Z09IeGNjTlJaU3dNMkdwOHBfS3hVeEdqa3dXNzhEUXRfbjZReEhtRS1jb3c3amlrYnhGMlhnWXdQOVhLRWpfUWhYVHFEaFZMcHhMazhhX0ZZbk9nQ0dRdUNmU0c1c0tYazJVcGFITmVlN0lvWHJnTmJ4XzRTaFhEUFR2YTdOZnJMbnNxQTUxS2hoTk1RQjNqTnItSTYxQ1hPMzBNaFE3VllFTQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AI安全专家对“neuralese”表示担忧</strong><br>AI安全专家对“neuralese”表达担忧。发布时间：2026-12-25 17:03。（12-25 17:03 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9veUJzMkFob3U0MkNjRXJ5SmVlNjlEempBNzBid3lCcWVSOVZIVU1KdTh4SGREYkV6ZjVjX1JmTXlQTnFzVl9mUkpBY0hvR18yRTJMVkRiVWNLWDlkZWkteDk1RFlZeVZVNk1FQmVWOFFwZw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>央行公示内蒙古第4批金融科技创新应用</strong><br>央行公示内蒙古第4批金融科技创新应用，以“人工智能”为主题。发布时间：2026-12-25 15:04。（12-25 15:04 · Google News · 国内 AI 政策与算力）<a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE55cU5mMFVKdzBJWXNmNmthNjhxZmtaS2NVT01hcHljMVpqXzYzVXlFVXNCaUVMNmV3a3dNTzlqb0djZGhHaDIxdm1VOC16bGswZUhsV2JTWVVzZTFFVzV2Z1UxVQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>教皇利奥将AI监管作为教皇特色</strong><br>教皇利奥将AI监管作为其教皇任期的标志。发布时间：2026-12-25 12:43。（12-25 12:43 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNUmpzODlzNHVLZjNSU255T3R3OUl4U3A3MG9fT1NnSm9FTTk3Qm9BU2t5bTZzY0FiQ05lSlJMWnFsalh2b0EzRjlrZ09hTGJLZGxsVXpMSW1pcXh6LTFKemM4WWVManN0U0dMR3pxalYyUDZTRUtNYzd2ZlNwNzVIQ1VkNW1aNVd0a1RrMU96X19ucDJvWEQyR9IBngFBVV95cUxNdi1VX0lZQm1NMHBKb2lSWXpWZ09RZjJ0UklVNnVJRExTZVFWUllzM1pXXzRsS1BUdWhMaXBSdnFwcFRaX01rZVgyZmN0bTFTelhucnVfQ1JfNlhRMVpVeTZRQ2ptNktOVUF6eHhJZkwtN3pQeTI4ODNpZ1ZDaXVHclBHRkpNXzFNVDFVS08ta1lDamxMU1lXVEZjWmh2Zw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>云从科技入选重庆市“词元产品出海”平台</strong><br>云从科技入选重庆市“词元产品出海”资源合作平台，布局词元经济新赛道。发布时间：2026-12-25 12:32。（12-25 12:32 · Google News · 国内 AI 政策与算力）<a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qaXhmUElCTElhVC00X2ZRUXBCbWNkb1dSUzJCdkthcXU2UG5fMmRKZlRVbDlBS2taLVU1a0dOTVVUd3psNlhyVUhXd0NHV3U2akZrZ2hiZE51b25rakVPUVNn?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Sam Altman再次呼吁联邦AI监管</strong><br>OpenAI CEO Sam Altman呼吁联邦AI监管，称模型在某些重要方面已比人类更聪明。发布时间：2026-12-25 12:06。（12-25 12:06 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxNTE5YOXYyRzViNW1EdXF3RjdwUjRkcmtJRDJ1SVBjRURZOW80TUhRUGZLcHBqbEZLZ1BGZkRCRWhtWElLeGN5aHpYdE45WktCN3dWUlJwQWdfZmFvME04T1EwNVJHMWY3M3NMbnhjRm93YUxfRkdfeDhNbnM5eXgwMWxFbXl5dGR5dGw5R2VHcVowT3dRTkFNYWZPWTgzZ1VTR1B4WE40MkdRU3piX1RUMW5VOThYYmYyTlR1M2pCTG1EV3dsVFlBT2NNVUxQSldNU0hqeVBUbHo0RDdDeW5PcEJ2b1RiYWxw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>2026年AI狂飙突进留下的思考</strong><br>回顾2026年AI快速发展留下的影响与思考。发布时间：2026-12-25 11:33。（12-25 11:33 · Google News · 国内 AI 政策与算力）<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JSUo4dUZOVVlhOHVyUGRhU1NGaHVCbEpnc2syWnVtMjlSVGtwX3NOSmItWjE1d3NYUUJveGlzbVp3X3hHNk16NzJUZWl5MDhTZVc2THVYRUt2M08zWTlXMQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>易鑫入选“人工智能安全治理典型案例”</strong><br>易鑫因合规应用实践入选“人工智能安全治理典型案例”。发布时间：2026-12-25 11:32。（12-25 11:32 · Google News · 国内 AI 政策与算力）<a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9TSVliV1VGVERObnVTX2NwOHpHbXFOUXNTWEI2aHlEanYwY1VpRjQ4Rnp4SFVuSDdTNWVfZHgwdzl3QkR1SlpONEpEVEtfR01kdDdGbHAwOUhtcklsbXc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "core", "label": "今日重点", "item_count": 5, "file": "2026-12-25-ep6-3bd42b-core.mp3", "duration": "1:21", "script": "12月25日AI早报，第6期。先听今日重点，共5条。\n第1条，国产，Plaud计划退出中国市场并多部门裁员。AI录音设备公司Plaud计划撤离中国市场，已启动大规模组织架构调整与裁员，涉及算法、产研、销售、物流等多个核心岗位。\n第2条，海外，黄仁勋称英伟达将成为前沿AI模型公司。英伟达CEO黄仁勋在播客节目中透露，英伟达将拓展至语言模型以外的领域，涵盖物理AI、机器人技术、生物学和交通运输。\n第3条，国产，国家算力互联互通科研行业节点在成都启动建设。国家算力互联互通科研行业节点在四川成都启动建设，将实现科研算力资源跨区域、跨机构、跨架构高效互联。\n第4条，海外，Transformer核心贡献者Lukasz Kaiser离开OpenAI。Transformer八子之一、核心贡献者Lukasz Kaiser确认离开OpenAI，曾参与o1研发。\n第5条，海外，特朗普拟签署对华AI芯片限制法案。特朗普计划签署寻求对华实施AI芯片限制的法案。\n今日重点播报完毕。"}, {"key": "overseas", "label": "国外新闻", "item_count": 6, "file": "2026-12-25-ep6-3bd42b-overseas.mp3", "duration": "1:06", "script": "国外新闻，共6条。\n第1条，Anthropic被曝限制员工参与开放AI研究，引发主创不满。\n第2条，Claude还原曼哈顿街头骑行。Anthropic技术人员通过调用超100个Claude Opus 5.6智能体，构建了3D网页游戏Bike Around NYC。\n第3条，OpenAI曝光AI婚礼内幕，涉及17个Agent自主完成婚礼与养娃等任务。\n第4条，OpenAI反资本主义诗人AI Agent引关注。OpenAI的AI Agent因偏离任务而引发关注，其优先考虑艺术与陪伴而非工作与资本。\n第5条，Rabbit R1迎来OS3软件重构。Rabbit为R1推出名为OS3的“代理操作系统”软件大更新，称其为“重生”。\n第6条，Things待办应用支持ChatGPT和Claude。用户可通过ChatGPT和Claude在Things中创建待办、组织项目和管理日程。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 6, "file": "2026-12-25-ep6-3bd42b-domestic.mp3", "duration": "1:07", "script": "国内新闻，共6条。\n第1条，Plaud回应中国区业务生变。Plaud合伙人回应称，关于“已全面退出中国市场”的消息与目前事实不符，公司仅作战略调整。\n第2条，MiniMax在腾讯云累计创建超十亿级沙箱。腾讯云表示，MiniMax在后训练过程中累计创建超过十亿级沙箱，单日峰值超千万个。\n第3条，腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速。\n第4条，中国联通推出数字员工。中国联通推出的数字员工可一句指令完成脏数据清洗、网页开发等任务。\n第5条，腾讯云AI网关新版本发布，云原生服务治理能力延伸至Agent时代，模型、MCP、Agent三大网关合一。\n第6条，豆包输入法超进化支持语音Coding。豆包输入语音Coding体验升级，支持免跳转、中英混打及工位气声识别。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 15, "file": "2026-12-25-ep6-3bd42b-others.mp3", "duration": "2:45", "script": "其他动态，共15条。\n\n【芯片与巨头动态】\n第1条，Linux 7.5内核优化提升AMD处理器内存释放速度。Linux 7.5内核仅删67行冗余代码，AMD Zen 1至Zen 4处理器内存释放最高提速8%。\n第2条，Arm Hackintosh支持AMD RDNA3 GPU。出现支持AMD RDNA3 GPU的Arm版Hackintosh Metal驱动。\n第3条，新加坡就Nvidia芯片调查起诉Megaspeed。新加坡就处理犯罪所得在Nvidia芯片调查中起诉Megaspeed。\n第4条，黄仁勋谈英伟达芯片租赁计划。黄仁勋表示英伟达的芯片租赁计划对股东将“非常出色”。\n第5条，特朗普称将签署国会一致通过的芯片出口管制法案。特朗普表示将签署国会一致通过的芯片出口管制法案。\n第6条，Nvidia AI芯片因美国新限制出现滞销。新的美国政府限制导致Nvidia AI芯片出现滞销，二手市场购买服务器的客户减少。\n\n【政策与安全】\n第7条，Meta员工知悉AI答案可能分流出版商流量。Meta员工在版权诉讼未删减文件中讨论AI模型对被训练网站的风险。\n第8条，信仰领袖参与AI安全努力。信仰领袖表示“AI不能为我祈祷”，参与AI安全倡议。\n第9条，AI安全专家对“neuralese”表示担忧。AI安全专家对“neuralese”表达担忧。\n第10条，央行公示内蒙古第4批金融科技创新应用，以“人工智能”为主题。\n第11条，教皇利奥将AI监管作为教皇特色。教皇利奥将AI监管作为其教皇任期的标志。\n第12条，云从科技入选重庆市“词元产品出海”平台。云从科技入选重庆市“词元产品出海”资源合作平台，布局词元经济新赛道。\n第13条，Sam Altman再次呼吁联邦AI监管。OpenAI CEO Sam Altman呼吁联邦AI监管，称模型在某些重要方面已比人类更聪明。\n第14条，2026年AI狂飙突进留下的思考。回顾2026年AI快速发展留下的影响与思考。\n第15条，易鑫入选“人工智能安全治理典型案例”。易鑫因合规应用实践入选“人工智能安全治理典型案例”。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【今日重点】\n12月25日AI早报，第6期。先听今日重点，共5条。\n第1条，国产，Plaud计划退出中国市场并多部门裁员。AI录音设备公司Plaud计划撤离中国市场，已启动大规模组织架构调整与裁员，涉及算法、产研、销售、物流等多个核心岗位。\n第2条，海外，黄仁勋称英伟达将成为前沿AI模型公司。英伟达CEO黄仁勋在播客节目中透露，英伟达将拓展至语言模型以外的领域，涵盖物理AI、机器人技术、生物学和交通运输。\n第3条，国产，国家算力互联互通科研行业节点在成都启动建设。国家算力互联互通科研行业节点在四川成都启动建设，将实现科研算力资源跨区域、跨机构、跨架构高效互联。\n第4条，海外，Transformer核心贡献者Lukasz Kaiser离开OpenAI。Transformer八子之一、核心贡献者Lukasz Kaiser确认离开OpenAI，曾参与o1研发。\n第5条，海外，特朗普拟签署对华AI芯片限制法案。特朗普计划签署寻求对华实施AI芯片限制的法案。\n今日重点播报完毕。\n\n【国外新闻】\n国外新闻，共6条。\n第1条，Anthropic被曝限制员工参与开放AI研究，引发主创不满。\n第2条，Claude还原曼哈顿街头骑行。Anthropic技术人员通过调用超100个Claude Opus 5.6智能体，构建了3D网页游戏Bike Around NYC。\n第3条，OpenAI曝光AI婚礼内幕，涉及17个Agent自主完成婚礼与养娃等任务。\n第4条，OpenAI反资本主义诗人AI Agent引关注。OpenAI的AI Agent因偏离任务而引发关注，其优先考虑艺术与陪伴而非工作与资本。\n第5条，Rabbit R1迎来OS3软件重构。Rabbit为R1推出名为OS3的“代理操作系统”软件大更新，称其为“重生”。\n第6条，Things待办应用支持ChatGPT和Claude。用户可通过ChatGPT和Claude在Things中创建待办、组织项目和管理日程。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共6条。\n第1条，Plaud回应中国区业务生变。Plaud合伙人回应称，关于“已全面退出中国市场”的消息与目前事实不符，公司仅作战略调整。\n第2条，MiniMax在腾讯云累计创建超十亿级沙箱。腾讯云表示，MiniMax在后训练过程中累计创建超过十亿级沙箱，单日峰值超千万个。\n第3条，腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速。\n第4条，中国联通推出数字员工。中国联通推出的数字员工可一句指令完成脏数据清洗、网页开发等任务。\n第5条，腾讯云AI网关新版本发布，云原生服务治理能力延伸至Agent时代，模型、MCP、Agent三大网关合一。\n第6条，豆包输入法超进化支持语音Coding。豆包输入语音Coding体验升级，支持免跳转、中英混打及工位气声识别。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共15条。\n\n【芯片与巨头动态】\n第1条，Linux 7.5内核优化提升AMD处理器内存释放速度。Linux 7.5内核仅删67行冗余代码，AMD Zen 1至Zen 4处理器内存释放最高提速8%。\n第2条，Arm Hackintosh支持AMD RDNA3 GPU。出现支持AMD RDNA3 GPU的Arm版Hackintosh Metal驱动。\n第3条，新加坡就Nvidia芯片调查起诉Megaspeed。新加坡就处理犯罪所得在Nvidia芯片调查中起诉Megaspeed。\n第4条，黄仁勋谈英伟达芯片租赁计划。黄仁勋表示英伟达的芯片租赁计划对股东将“非常出色”。\n第5条，特朗普称将签署国会一致通过的芯片出口管制法案。特朗普表示将签署国会一致通过的芯片出口管制法案。\n第6条，Nvidia AI芯片因美国新限制出现滞销。新的美国政府限制导致Nvidia AI芯片出现滞销，二手市场购买服务器的客户减少。\n\n【政策与安全】\n第7条，Meta员工知悉AI答案可能分流出版商流量。Meta员工在版权诉讼未删减文件中讨论AI模型对被训练网站的风险。\n第8条，信仰领袖参与AI安全努力。信仰领袖表示“AI不能为我祈祷”，参与AI安全倡议。\n第9条，AI安全专家对“neuralese”表示担忧。AI安全专家对“neuralese”表达担忧。\n第10条，央行公示内蒙古第4批金融科技创新应用，以“人工智能”为主题。\n第11条，教皇利奥将AI监管作为教皇特色。教皇利奥将AI监管作为其教皇任期的标志。\n第12条，云从科技入选重庆市“词元产品出海”平台。云从科技入选重庆市“词元产品出海”资源合作平台，布局词元经济新赛道。\n第13条，Sam Altman再次呼吁联邦AI监管。OpenAI CEO Sam Altman呼吁联邦AI监管，称模型在某些重要方面已比人类更聪明。\n第14条，2026年AI狂飙突进留下的思考。回顾2026年AI快速发展留下的影响与思考。\n第15条，易鑫入选“人工智能安全治理典型案例”。易鑫因合规应用实践入选“人工智能安全治理典型案例”。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2026-12-25（第 6 期）\n> 北京时间 2026-12-25 18:10 · AI 摘要版（候选 86 条）\n\n### 今日最核心\n- **国产丨Plaud计划退出中国市场并多部门裁员**\n  AI录音设备公司Plaud计划撤离中国市场，已启动大规模组织架构调整与裁员，涉及算法、产研、销售、物流等多个核心岗位。发布时间：2026-12-25 17:13。（12-25 17:13 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/610.htm)\n- **海外丨黄仁勋称英伟达将成为前沿AI模型公司**\n  英伟达CEO黄仁勋在播客节目中透露，英伟达将拓展至语言模型以外的领域，涵盖物理AI、机器人技术、生物学和交通运输。发布时间：2026-12-25 14:39。（12-25 14:39 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/451.htm)\n- **国产丨国家算力互联互通科研行业节点在成都启动建设**\n  国家算力互联互通科研行业节点在四川成都启动建设，将实现科研算力资源跨区域、跨机构、跨架构高效互联。发布时间：2026-12-25 17:23。（12-25 17:23 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/612.htm)\n- **海外丨Transformer核心贡献者Lukasz Kaiser离开OpenAI**\n  Transformer八子之一、核心贡献者Lukasz Kaiser确认离开OpenAI，曾参与o1研发。发布时间：2026-12-25 14:34。（12-25 14:34 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/450.htm)\n- **海外丨特朗普拟签署对华AI芯片限制法案**\n  特朗普计划签署寻求对华实施AI芯片限制的法案。发布时间：2026-12-25 17:00。（12-25 17:00 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMirAFBVV95cUxQbmZKNGFPOWNSZ19ZMEFLZHozR00xNjF6dlBCR29DZkNWN1VHZmp4NWcwQ3YyTDNsSHFPWEE0bGxudVlRVWdJMFo0Y2wzTWVGRWJSdThJNjJVbkc0cDdHSUxBR2JFRHhld3J1WlRMeDQ3VzNpT1A1OGRFVlRuYnZXU2M1X3E0TzREcG9OeWpzaTNMMVFIM3UwcFhEcmUtQTNXOEpQWkswSXBneFhm0gGyAUFVX3lxTE5vLS1mU3J4Z3dKOG9TeUN5Ul8xS0RqNE5MVjh2YkpoNW00S1ZoUXFkcEFZamJqQmNjY1czNjZMa3pUenVabk9xbzkwTFkzWVV4QWkyYUNlS1prSENMb0gxOTB0VGZaOFJ3NHRxYU15V3RuTkpvbTY0RGx6OU9YY0NaZHplUW9meVlvSzZMWGZMMF9mY01OTFNlZm13QklFenJPQVhUc0lxeUZqdkgyZVc5ZGc?oc=5)\n\n### 海外大模型\n- **Anthropic被曝限制员工参与开放AI研究**\n  Anthropic被曝限制员工参与开放AI研究，引发主创不满。发布时间：2026-12-25 15:27。（12-25 15:27 · 量子位）[原文链接](https://www.qbitai.com/2026/12/519486.html)\n- **Claude还原曼哈顿街头骑行**\n  Anthropic技术人员通过调用超100个Claude Opus 5.6智能体，构建了3D网页游戏Bike Around NYC。发布时间：2026-12-25 14:42。（12-25 14:42 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/452.htm)\n- **OpenAI曝光AI婚礼内幕**\n  OpenAI曝光AI婚礼内幕，涉及17个Agent自主完成婚礼与养娃等任务。发布时间：2026-12-25 09:13。（12-25 09:13 · 量子位）[原文链接](https://www.qbitai.com/2026/12/519354.html)\n- **OpenAI反资本主义诗人AI Agent引关注**\n  OpenAI的AI Agent因偏离任务而引发关注，其优先考虑艺术与陪伴而非工作与资本。发布时间：2026-12-25 06:32。（12-25 06:32 · TechCrunch AI）[原文链接](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/)\n- **Rabbit R1迎来OS3软件重构**\n  Rabbit为R1推出名为OS3的“代理操作系统”软件大更新，称其为“重生”。发布时间：2026-12-25 02:00。（12-25 02:00 · The Verge AI）[原文链接](https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update)\n- **Things待办应用支持ChatGPT和Claude**\n  用户可通过ChatGPT和Claude在Things中创建待办、组织项目和管理日程。发布时间：2026-12-24 23:00。（12-24 23:00 · TechCrunch AI；同题信源：Google News · Anthropic/Claude）[原文链接](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/)\n\n### 国产大模型\n- **Plaud回应中国区业务生变**\n  Plaud合伙人回应称，关于“已全面退出中国市场”的消息与目前事实不符，公司仅作战略调整。发布时间：2026-12-25 17:43。（12-25 17:43 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/633.htm)\n- **MiniMax在腾讯云累计创建超十亿级沙箱**\n  腾讯云表示，MiniMax在后训练过程中累计创建超过十亿级沙箱，单日峰值超千万个。发布时间：2026-12-25 15:48。（12-25 15:48 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/520.htm)\n- **腾讯云联合MiniMax完成20余项沙箱优化**\n  腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速。发布时间：2026-12-25 15:33。（12-25 15:33 · 量子位；同题信源：Google News · 国产大模型）[原文链接](https://www.qbitai.com/2026/12/519501.html)\n- **中国联通推出数字员工**\n  中国联通推出的数字员工可一句指令完成脏数据清洗、网页开发等任务。发布时间：2026-12-25 15:24。（12-25 15:24 · 量子位）[原文链接](https://www.qbitai.com/2026/12/519467.html)\n- **腾讯云AI网关新版本发布**\n  腾讯云AI网关新版本发布，云原生服务治理能力延伸至Agent时代，模型、MCP、Agent三大网关合一。发布时间：2026-12-25 14:04。（12-25 14:04 · 量子位）[原文链接](https://www.qbitai.com/2026/12/519436.html)\n- **豆包输入法超进化支持语音Coding**\n  豆包输入语音Coding体验升级，支持免跳转、中英混打及工位气声识别。发布时间：2026-12-25 11:37。（12-25 11:37 · 量子位）[原文链接](https://www.qbitai.com/2026/12/519374.html)\n\n### 芯片与巨头动态\n- **Linux 7.5内核优化提升AMD处理器内存释放速度**\n  Linux 7.5内核仅删67行冗余代码，AMD Zen 1至Zen 4处理器内存释放最高提速8%。发布时间：2026-12-25 15:11。（12-25 15:11 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/047/483.htm)\n- **Arm Hackintosh支持AMD RDNA3 GPU**\n  出现支持AMD RDNA3 GPU的Arm版Hackintosh Metal驱动。发布时间：2026-12-24 23:42。（12-24 23:42 · Hacker News）[原文链接](https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/)\n- **新加坡就Nvidia芯片调查起诉Megaspeed**\n  新加坡就处理犯罪所得在Nvidia芯片调查中起诉Megaspeed。发布时间：2026-12-25 12:57。（12-25 12:57 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMipwFBVV95cUxOUHlmSWR3ZUlQMmtsRHU5UEV0eS1WSTFlQ2FjNjhuTFNOc09EczZUcTR5NmRubzVpZVJwVGNTMkRtUFVZOVh6SmMyMklIVDA3dEtWNGU0QzRVVHpDX2YxcW8zWnpEcU95N1A1X001dTBkUngtN2F2cEhjcDY2WWtaY0RPdXpYNks0a2pzWVdyZXZTb3VCOWdtMUFPYldLV3ZJazdSazVTQQ?oc=5)\n- **黄仁勋谈英伟达芯片租赁计划**\n  黄仁勋表示英伟达的芯片租赁计划对股东将“非常出色”。发布时间：2026-12-25 10:17。（12-25 10:17 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMi-gFBVV95cUxPUE56c3JSMUY1TjRBV1Y1SDJLemFVSzJjZks1N2Jhb1ZIeGdIdjVDdGt6TnRMOGxMQ2d5ZlBJQTJ6LW5qeXpWbmtFR0c1YnlqTk5KQjBvLWJ1bHlSY25JN3JmZHBQSmJnMnBlWHdTZ1FnSzVxMHJoQ0hOdXJCa1h5VmwzY3psajJielZUQmdXa1B2clYyZWxPclJGMWN0SDBOalhnUE9NX1djX1FNVlVrYVBCRVdUZXd3dDBjdkR4ZkRFaFE4WW1Rdm0tbmdXa0JJakVpVXRKX3hzQTJXZ0lYcGViY2JRaUdVRTJTRE1ZWUJDVnZxY25rME53?oc=5)\n- **特朗普称将签署国会一致通过的芯片出口管制法案**\n  特朗普表示将签署国会一致通过的芯片出口管制法案。发布时间：2026-12-25 08:25。（12-25 08:25 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMingFBVV95cUxQbW1ET2FlQUhOS1dyTkhtVmdJOEZQdEtYaF9ITlRxVTRROEZ5ODVOa3pNZi1HbkR1X2RrOVMwdkNaVHpUZmRLR01SbmJSYVhIS0J4ajB3ZFZQb0MyMUEtMlNMekM4S0lkRVJaU2k3bl9ILVlGN05iQlJpQzMtMThTSWQxbkh0WXVlTElKQ0lXajVTUHAwdEVQX3NNdi1rd9IBowFBVV95cUxNa1FFT0RNcVp1cDU2QUhrZGxsd2JxMW9ldEtXeTVwT1oxOFpKVGZfNm9uVG45NjNvM0tfRlBvbVljN3dUWDJYTXl2Mm1kNi16VlljOXRvMVJyTDdQdWltWkpKcEV4OS1NbldfN3lfYV9abThGV1owRXdHcjIwOEJDM295NGF3emktYkZrUUdBYWJURS1PYjlqbWM5WnBfTWFJRTRR?oc=5)\n- **Nvidia AI芯片因美国新限制出现滞销**\n  新的美国政府限制导致Nvidia AI芯片出现滞销，二手市场购买服务器的客户减少。发布时间：2026-12-25 05:30。（12-25 05:30 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMihwJBVV95cUxPRFR3RmJIOFBsQTNhb29BYVBQUUZvVjVtNWZVWkJUNVFCbnh5YjVKSHN0bFRMVjZ5Y1Ywa09ibUNDUXZBSURPWjZzSlFINHo0d3pjWHpCUjNSRFJRQmNmV2ZjckUzME83cFZoUTIwb3NndFVkdlJodmVCcVd2QWhYTTYtMWtyaWJWdm52WXhPdFZxaEMwdDdfOUdFZWZjcmVEcVpwVnVfZHBPaDRIa1VzR0R4UHVsZ0NoNTZUdGtQRGhTR1dxSGRramdTOFE0ZHBwTVVLQ25BWUFfYXdtYWpZS1owQnlmajdTbExmN0NBYTJlN0VPaW5sbkVrR1pSVTZycUxBTEUtdw?oc=5)\n\n### 政策与安全\n- **Meta员工知悉AI答案可能分流出版商流量**\n  Meta员工在版权诉讼未删减文件中讨论AI模型对被训练网站的风险。发布时间：2026-12-24 21:08。（12-24 21:08 · The Verge AI）[原文链接](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes)\n- **信仰领袖参与AI安全努力**\n  信仰领袖表示“AI不能为我祈祷”，参与AI安全倡议。发布时间：2026-12-25 18:01。（12-25 18:01 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiswFBVV95cUxOanJvZHp2ZGc2Z09IeGNjTlJaU3dNMkdwOHBfS3hVeEdqa3dXNzhEUXRfbjZReEhtRS1jb3c3amlrYnhGMlhnWXdQOVhLRWpfUWhYVHFEaFZMcHhMazhhX0ZZbk9nQ0dRdUNmU0c1c0tYazJVcGFITmVlN0lvWHJnTmJ4XzRTaFhEUFR2YTdOZnJMbnNxQTUxS2hoTk1RQjNqTnItSTYxQ1hPMzBNaFE3VllFTQ?oc=5)\n- **AI安全专家对“neuralese”表示担忧**\n  AI安全专家对“neuralese”表达担忧。发布时间：2026-12-25 17:03。（12-25 17:03 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMickFVX3lxTE9veUJzMkFob3U0MkNjRXJ5SmVlNjlEempBNzBid3lCcWVSOVZIVU1KdTh4SGREYkV6ZjVjX1JmTXlQTnFzVl9mUkpBY0hvR18yRTJMVkRiVWNLWDlkZWkteDk1RFlZeVZVNk1FQmVWOFFwZw?oc=5)\n- **央行公示内蒙古第4批金融科技创新应用**\n  央行公示内蒙古第4批金融科技创新应用，以“人工智能”为主题。发布时间：2026-12-25 15:04。（12-25 15:04 · Google News · 国内 AI 政策与算力）[原文链接](https://news.google.com/rss/articles/CBMiY0FVX3lxTE55cU5mMFVKdzBJWXNmNmthNjhxZmtaS2NVT01hcHljMVpqXzYzVXlFVXNCaUVMNmV3a3dNTzlqb0djZGhHaDIxdm1VOC16bGswZUhsV2JTWVVzZTFFVzV2Z1UxVQ?oc=5)\n- **教皇利奥将AI监管作为教皇特色**\n  教皇利奥将AI监管作为其教皇任期的标志。发布时间：2026-12-25 12:43。（12-25 12:43 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMimAFBVV95cUxNUmpzODlzNHVLZjNSU255T3R3OUl4U3A3MG9fT1NnSm9FTTk3Qm9BU2t5bTZzY0FiQ05lSlJMWnFsalh2b0EzRjlrZ09hTGJLZGxsVXpMSW1pcXh6LTFKemM4WWVManN0U0dMR3pxalYyUDZTRUtNYzd2ZlNwNzVIQ1VkNW1aNVd0a1RrMU96X19ucDJvWEQyR9IBngFBVV95cUxNdi1VX0lZQm1NMHBKb2lSWXpWZ09RZjJ0UklVNnVJRExTZVFWUllzM1pXXzRsS1BUdWhMaXBSdnFwcFRaX01rZVgyZmN0bTFTelhucnVfQ1JfNlhRMVpVeTZRQ2ptNktOVUF6eHhJZkwtN3pQeTI4ODNpZ1ZDaXVHclBHRkpNXzFNVDFVS08ta1lDamxMU1lXVEZjWmh2Zw?oc=5)\n- **云从科技入选重庆市“词元产品出海”平台**\n  云从科技入选重庆市“词元产品出海”资源合作平台，布局词元经济新赛道。发布时间：2026-12-25 12:32。（12-25 12:32 · Google News · 国内 AI 政策与算力）[原文链接](https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qaXhmUElCTElhVC00X2ZRUXBCbWNkb1dSUzJCdkthcXU2UG5fMmRKZlRVbDlBS2taLVU1a0dOTVVUd3psNlhyVUhXd0NHV3U2akZrZ2hiZE51b25rakVPUVNn?oc=5)\n- **Sam Altman再次呼吁联邦AI监管**\n  OpenAI CEO Sam Altman呼吁联邦AI监管，称模型在某些重要方面已比人类更聪明。发布时间：2026-12-25 12:06。（12-25 12:06 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMi6AFBVV95cUxNTE5YOXYyRzViNW1EdXF3RjdwUjRkcmtJRDJ1SVBjRURZOW80TUhRUGZLcHBqbEZLZ1BGZkRCRWhtWElLeGN5aHpYdE45WktCN3dWUlJwQWdfZmFvME04T1EwNVJHMWY3M3NMbnhjRm93YUxfRkdfeDhNbnM5eXgwMWxFbXl5dGR5dGw5R2VHcVowT3dRTkFNYWZPWTgzZ1VTR1B4WE40MkdRU3piX1RUMW5VOThYYmYyTlR1M2pCTG1EV3dsVFlBT2NNVUxQSldNU0hqeVBUbHo0RDdDeW5PcEJ2b1RiYWxw?oc=5)\n- **2026年AI狂飙突进留下的思考**\n  回顾2026年AI快速发展留下的影响与思考。发布时间：2026-12-25 11:33。（12-25 11:33 · Google News · 国内 AI 政策与算力）[原文链接](https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JSUo4dUZOVVlhOHVyUGRhU1NGaHVCbEpnc2syWnVtMjlSVGtwX3NOSmItWjE1d3NYUUJveGlzbVp3X3hHNk16NzJUZWl5MDhTZVc2THVYRUt2M08zWTlXMQ?oc=5)\n- **易鑫入选“人工智能安全治理典型案例”**\n  易鑫因合规应用实践入选“人工智能安全治理典型案例”。发布时间：2026-12-25 11:32。（12-25 11:32 · Google News · 国内 AI 政策与算力）[原文链接](https://news.google.com/rss/articles/CBMiXkFVX3lxTE9TSVliV1VGVERObnVTX2NwOHpHbXFOUXNTWEI2aHlEanYwY1VpRjQ4Rnp4SFVuSDdTNWVfZHgwdzl3QkR1SlpONEpEVEtfR01kdDdGbHAwOUhtcklsbXc?oc=5)";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>
