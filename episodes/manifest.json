@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-26-ep6-5ca010",
+    "date": "2026-12-26",
+    "issue": 6,
+    "title": "每日 AI 与科技早报｜2026-12-26（第 6 期）",
+    "audio_files": [
+      "2026-12-26-ep6-5ca010-core.mp3",
+      "2026-12-26-ep6-5ca010-overseas.mp3",
+      "2026-12-26-ep6-5ca010-domestic.mp3",
+      "2026-12-26-ep6-5ca010-others.mp3"
+    ],
+    "page_file": "2026-12-26-ep6-5ca010.html",
+    "duration_sec": 450,
+    "size_bytes": 2696544,
+    "item_count": 34,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2026-12-25-ep6-3bd42b",
     "date": "2026-12-25",
     "issue": 6,
