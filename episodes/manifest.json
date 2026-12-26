@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-27-ep7-921d78",
+    "date": "2026-12-27",
+    "issue": 7,
+    "title": "每日 AI 与科技早报｜2026-12-27（第 7 期）",
+    "audio_files": [
+      "2026-12-27-ep7-921d78-core.mp3",
+      "2026-12-27-ep7-921d78-overseas.mp3",
+      "2026-12-27-ep7-921d78-domestic.mp3",
+      "2026-12-27-ep7-921d78-others.mp3"
+    ],
+    "page_file": "2026-12-27-ep7-921d78.html",
+    "duration_sec": 592,
+    "size_bytes": 3549024,
+    "item_count": 33,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2026-12-26-ep6-5ca010",
     "date": "2026-12-26",
     "issue": 6,
