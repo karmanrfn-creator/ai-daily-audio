@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-28-ep8-d3fdeb",
+    "date": "2026-12-28",
+    "issue": 8,
+    "title": "每日 AI 与科技早报｜2026-12-28（第 8 期）",
+    "audio_files": [
+      "2026-12-28-ep8-d3fdeb-overseas.mp3",
+      "2026-12-28-ep8-d3fdeb-domestic.mp3",
+      "2026-12-28-ep8-d3fdeb-others.mp3"
+    ],
+    "page_file": "2026-12-28-ep8-d3fdeb.html",
+    "duration_sec": 305,
+    "size_bytes": 1833120,
+    "item_count": 40,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2026-12-27-ep7-921d78",
     "date": "2026-12-27",
     "issue": 7,
