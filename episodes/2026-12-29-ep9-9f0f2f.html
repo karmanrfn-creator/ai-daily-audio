@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2026-12-29（第 9 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 9 期 · 全量 40 条</span>
+    <h1>每日 AI 与科技早报｜2026-12-29（第 9 期）</h1>
+    <div class="meta">日期：2026-12-29 · 分 3 栏 · 总时长约 4:48（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">国外新闻</span><span class="ch-meta">10条 · 0:53</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国内新闻</span><span class="ch-meta">10条 · 1:22</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">其他动态</span><span class="ch-meta">20条 · 2:33</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：国外新闻</div>
+    <audio id="player" controls preload="metadata" src="2026-12-29-ep9-9f0f2f-overseas.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-overseas"><h3>国外新闻（10条 · 0:53）</h3><p class="script-text">国外新闻，共10条。<br>第1条，6 ways to stick to your 2027 resolutions with Search。<br>第2条，AI’s gift to workers in 2027 could be more security holes to patch。<br>第3条，Can a word-guessing game keep AI under control?。<br>第4条，When OpenAI ships your roadmap: 5 lessons for AI founders in 2027。<br>第5条，OpenAI 被曝计划明年对外销售自研芯片，预计广告收入将覆盖全球免费用户成本。<br>第6条，2026 was the year that AI changed security forever。<br>第7条，I’m ready to hand my inbox over to AI。<br>第8条，The year AI broke our faith in the written world。<br>第9条，The AI race to where?。<br>第10条，突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（10条 · 1:22）</h3><p class="script-text">国内新闻，共10条。<br>第1条，LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头。<br>第2条，腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人。<br>第3条，月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度。<br>第4条，图灵量子 QuSlim 1.0 发布，量子算法助力降低大模型推理成本。<br>第5条，调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显。<br>第6条，国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育。<br>第7条，openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本。<br>第8条，MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务。<br>第9条，360首次起底“打金”攻击，发布金融行业专项AI安全防护方案。<br>第10条，20%任务吃掉80%Token预算！大模型算账指南来了。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（20条 · 2:33）</h3><p class="script-text">其他动态，共20条。<br><br>【芯片与巨头动态】<br>第1条，Trump refuses to sign tougher AI export control bill — but will let it become law。<br>第2条，英伟达研究员透露公司正研发 2 万亿参数旗舰级 Nemotron 模型，预计 2027 年发布。<br>第3条，摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等。<br>第4条，消息称英伟达重组 AI 芯片测试部门，以应对 GPU 设计复杂度不断提升。<br>第5条，Washington, NVIDIA &amp; Markets: Chip Export Bill Becomes Law… - Buttondown。<br>第6条，Singapore charges Megaspeed in Nvidia chip case - NBC News。<br>第7条，Trump will not sign China AI chip bill but will let it become law - Reuters。<br>第8条，Not Nvidia. Not Broadcom. This Is the AI Chip Stock I Would Buy and Hold for the Next 10 Years - The Motley Fool。<br>第9条，The Real Story Behind the Nvidia Chip Scandal - Washington Monthly。<br>第10条，Nvidia reshuffles a key organization for testing its AI chips - Business Insider。<br><br>【政策与安全】<br>第11条，曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价。<br>第12条，Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic - PYMNTS.com。<br>第13条，Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor。<br>第14条，Anthropic Faces Greater Scrutiny in Year Ahead on Sales, Safety - Bloomberg.com。<br>第15条，Court filings reveal claims of rushed AI safety reviews at OpenAI - Latest news from Azerbaijan。<br>第16条，OpenAI, Anthropic face AI safety allegations as 7 researchers flag concerns over model releases and safeguards | Hindustan Times - Hindustan Times。<br>第17条，OpenAI, Anthropic face AI safety allegations in US court filings - The News International。<br>第18条，AI regulation and Cuba strikes need scrutiny: &#x27;Elon Musk&#x27; author Isaacson - CNBC。<br>第19条，国产算力撑起中国AI下一程 - 21财经。<br>第20条，217道“应用题”待解 成都摆出城市场景邀AI企业“揭榜” - 四川新闻。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2026-12-29（第 9 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2026-12-29 06:30 · 直发模式（共 40 条）</blockquote>
+<p style="margin:10px 0;padding:8px 12px;color:#b91c1c;background:#fef2f2;border-left:4px solid #dc2626;font-weight:bold;line-height:1.6;">⚠️ 摘要服务不可用：openrouter/free 返回 HTTP 401（Key 可能已失效或无权限）；已自动降级为原始标题与链接直发，请及时更新 LLM_API_KEY 或 LLM_MODEL。</p>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><a href="https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/" style="color:#1677ff;text-decoration:none;">6 ways to stick to your 2027 resolutions with Search</a>（12-29 00:00 · Google AI Blog）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/" style="color:#1677ff;text-decoration:none;">AI’s gift to workers in 2027 could be more security holes to patch</a>（12-29 06:30 · TechCrunch AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" style="color:#1677ff;text-decoration:none;">Can a word-guessing game keep AI under control?</a>（12-29 05:27 · TechCrunch AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/" style="color:#1677ff;text-decoration:none;">When OpenAI ships your roadmap: 5 lessons for AI founders in 2027</a>（12-29 04:33 · TechCrunch AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/782.htm" style="color:#1677ff;text-decoration:none;">OpenAI 被曝计划明年对外销售自研芯片，预计广告收入将覆盖全球免费用户成本</a>（12-28 22:25 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/" style="color:#1677ff;text-decoration:none;">2026 was the year that AI changed security forever</a>（12-28 21:00 · Ars Technica AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents" style="color:#1677ff;text-decoration:none;">I’m ready to hand my inbox over to AI</a>（12-28 21:00 · The Verge AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.theverge.com/tech/1062023/pangram-ai-writing-2026" style="color:#1677ff;text-decoration:none;">The year AI broke our faith in the written world</a>（12-28 20:30 · The Verge AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win" style="color:#1677ff;text-decoration:none;">The AI race to where?</a>（12-28 20:00 · The Verge AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.qbitai.com/2026/12/519945.html" style="color:#1677ff;text-decoration:none;">突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答</a>（12-28 15:32 · 量子位）</li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/808.htm" style="color:#1677ff;text-decoration:none;">LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头</a>（12-28 23:15 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/787.htm" style="color:#1677ff;text-decoration:none;">腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人</a>（12-28 22:47 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/778.htm" style="color:#1677ff;text-decoration:none;">月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度</a>（12-28 21:56 · IT之家 AI 精选；同题信源：Google News · 国产大模型）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/766.htm" style="color:#1677ff;text-decoration:none;">图灵量子 QuSlim 1.0 发布，量子算法助力降低大模型推理成本</a>（12-28 20:47 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/722.htm" style="color:#1677ff;text-decoration:none;">调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显</a>（12-28 19:42 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/615.htm" style="color:#1677ff;text-decoration:none;">国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育</a>（12-28 17:33 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.qbitai.com/2026/12/519915.html" style="color:#1677ff;text-decoration:none;">openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本</a>（12-28 15:02 · 量子位）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.qbitai.com/2026/12/519897.html" style="color:#1677ff;text-decoration:none;">MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务</a>（12-28 13:51 · 量子位）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.qbitai.com/2026/12/519893.html" style="color:#1677ff;text-decoration:none;">360首次起底“打金”攻击，发布金融行业专项AI安全防护方案</a>（12-28 11:59 · 量子位）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.qbitai.com/2026/12/519889.html" style="color:#1677ff;text-decoration:none;">20%任务吃掉80%Token预算！大模型算账指南来了</a>（12-28 10:58 · 量子位）</li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act" style="color:#1677ff;text-decoration:none;">Trump refuses to sign tougher AI export control bill — but will let it become law</a>（12-28 23:13 · The Verge AI）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/780.htm" style="color:#1677ff;text-decoration:none;">英伟达研究员透露公司正研发 2 万亿参数旗舰级 Nemotron 模型，预计 2027 年发布</a>（12-28 22:07 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/773.htm" style="color:#1677ff;text-decoration:none;">摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等</a>（12-28 21:35 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/709.htm" style="color:#1677ff;text-decoration:none;">消息称英伟达重组 AI 芯片测试部门，以应对 GPU 设计复杂度不断提升</a>（12-28 18:31 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQR1RNa05YNGJOVHRuczg2ckx3SzVjTy14elgwX2dCU0VDT3BSd2pGZzhmNVhNbFdZQzJOSTctZlNsWmllcm03N3dVekV4ZTBqQUZhZ1NOTTY3RHhKT3hIZmFOUVhCZk1aOTR3d1l3ak5VVmNISjNmaW10YmtDMTlYdDJCMm50X05sdS1Jd1NDS2tCc3JSckZ6NnR6cERJMFU?oc=5" style="color:#1677ff;text-decoration:none;">Washington, NVIDIA &amp; Markets: Chip Export Bill Becomes Law… - Buttondown</a>（12-29 05:32 · Google News · AI 芯片与管制）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQMzFaUm5kR1pxZFpqdGc2V3VnT3lTTTZ3S0g2Q0YwejJSdGV4bUlNX1I2bXRYVkt5aGo1U2lHSWdoZW1tV3ZGNkZmYmpXcW92cFMwX2hDT3VNUS1XOXJGU3BfNFlvRXdHZE1mRkZKWkZjYlRvUmYxMEhCa0RuQlZzNmloQ2JrNmNqTzZiWjlEYkVpUXp0SXpaVXJB?oc=5" style="color:#1677ff;text-decoration:none;">Singapore charges Megaspeed in Nvidia chip case - NBC News</a>（12-29 03:20 · Google News · AI 芯片与管制）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5" style="color:#1677ff;text-decoration:none;">Trump will not sign China AI chip bill but will let it become law - Reuters</a>（12-29 00:41 · Google News · AI 芯片与管制）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa2tJYzdoUlE2eTFhQUxXeXBmbjJFM1RGQzRDY1lQZ1NWbkxfWDRBdmtIbVVkTXdRVFZwUkVTWnppbFN4ZTQwR0ZCZUE5akJFaG9yV2hld0M0a1pQcE5MZTBrR0VHNi1CSG4tVmpnX05uRmVsakptVEpEdUxNMDhadE01Qzk4TTV0MXRqSFZrVnhEaUtjOXVvdXRRcmFjdFUwT1FxamNkbUE2TXM1bTJ5RU1Ic3NJMEpWeGM2a1QzTVVNQzFJR3NHbHNLd2owVGRC?oc=5" style="color:#1677ff;text-decoration:none;">Not Nvidia. Not Broadcom. This Is the AI Chip Stock I Would Buy and Hold for the Next 10 Years - The Motley Fool</a>（12-28 22:00 · Google News · AI 芯片与管制）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSlNVaS1PTEp3djdPa1lna3VkS19iR0RQMElWb21WTDZldEtmQ2NlQ3N6eDlXbkRGN2FXQUNZVm8ycGZ0SW5mTmUzZzFWMkFPNERvcW1OUC0yUVZ6XzdxbmNLckRvbFFtdTBsSTVWQmJTRmVCTmp4cG9vRl95T3dtSHduSHJsTFV3eWlj?oc=5" style="color:#1677ff;text-decoration:none;">The Real Story Behind the Nvidia Chip Scandal - Washington Monthly</a>（12-28 18:00 · Google News · AI 芯片与管制）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPS0MwbUJORzM1cUNiNVFFMjhad3VUZzA2OG14WTNTWmN4elo2d2QwRWVyRkxOZ3RmTnRZYlJ2d0h5MkdwakZCSW90YjE1OEVrcU9tQXp3bUk2ODhRVWZGakFCZ0tTLVZ4UjNiY2ZsZTl1eS04UDI2YjRHZnF2OC0tLWFqSm96VlplRWtKYTh4Q2tlcXEtYW1ackEydXVYOXdFN1E?oc=5" style="color:#1677ff;text-decoration:none;">Nvidia reshuffles a key organization for testing its AI chips - Business Insider</a>（12-28 18:00 · Google News · AI 芯片与管制）</li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><a href="https://www.ithome.com/1/048/713.htm" style="color:#1677ff;text-decoration:none;">曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价</a>（12-28 18:48 · IT之家 AI 精选）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxOVmttVU14VGpLdWtwdmlIcEpDNlJLTmZvTFZyemdEYmtwd0ZnM1RVZEpLSjlqOWQ1UUVXaW93S0VPd3hTMkNUdHhnZVVxazJZN3ZDT0ZBeThSSTBMR2tGMmJ6UXZuS1pDeno3U3M4ZkpTV3BfR0p4cS1YS2xJbko3ZFhJVHZoMTVWaDhPdHVBd2x2dEFuSW82bGh3Nmp5R043b1VXUlR4V19QMW5kTmN0UUFOdmR1aFdFeDdfamtWUVpRdHFQUUozY3RiSG5NT0U?oc=5" style="color:#1677ff;text-decoration:none;">Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic - PYMNTS.com</a>（12-29 05:44 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiogJBVV95cUxOSjlFQXA0c0xMZk9zOUZ1Q0RMS2tCV2JpWEYtTUV4R1RZWVJVU01wOVNEVVRhQnlpNHY1ZmVxMklCaDk1dlhhT1Z5d2R3SjdOUjlJNlRFejBnVnJKaUFubDhKc0N6LXNFYllsMW9IU1ozdV9ROC1RS3I4UW1CYXdKNldrdzNITzVKNUF2cXVqVXBEUnl6amRLdHVBdWRDbTRKU1lnbUU0UVVQSmpjbkdvTEs1TUs5a0JlN1VaODJhWnREbVZXdk9zYkR1SnhIdkZBWURveUJFWUlqblBCSWhMMlUzY2FFamNjSkczV1NwRUg3S0hsaVlfS1pJN1h5c0hhT2lsZGc2ampwbldqcHdPRFduMHZSVWxkazBCNXJTWHA1UQ?oc=5" style="color:#1677ff;text-decoration:none;">Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor</a>（12-29 05:25 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU20yTl9yUm5ERy00SU5ULXB0QktVaDliaTZjRU1ORmhGeV9qTXM4TWFBV21HeF95R0RhQ0FMa3JFV181NmRhVU9DNWJUZkxTd1JPN3lIc01vbFlLSmFrMHpWNWVVSTFWLWpsYVhMRjlIcTNxWnRjaEJXYTJGOUctRzQ2TG5mcm1RRlRTcGJ5Y0M5Rmw4WFVxSGVUdnFYb2JnSzBSU1JudThGOHZWbmN4a1QxUnZVclRp?oc=5" style="color:#1677ff;text-decoration:none;">Anthropic Faces Greater Scrutiny in Year Ahead on Sales, Safety - Bloomberg.com</a>（12-29 05:04 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQQk5TZU1RbGxGZDVwUG85YW9UdU5BNzJqNVNSU1NmckdiUGs3cFRkbG5tbW9sdTFlSlh3LUw4Y2gyZndmNFhfdGIxNTNoZFN3am9JdUJveGNZQ3ZvNDk4Yy1wR0Rsb25YbVpONWQ5WG1kZEs5LS13TEhraHF2b3ROWGl0RHFNZV9sdk1ZSThJNA?oc=5" style="color:#1677ff;text-decoration:none;">Court filings reveal claims of rushed AI safety reviews at OpenAI - Latest news from Azerbaijan</a>（12-29 03:02 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMijAJBVV95cUxObUlDZ0h5ZW0yb3BaNTRRMkVJU0tTU0twNjVrdEsweVBSQlpsNnJaU2JtR3V4d082UG96SzZPNE82YkYxY29Ed01DZFAzQ2tGVGtUQndnbFVBTVJHZlVvaE8zcndEakxyTXpJWmZRNjh6d0RiajVnTExIMF91SVNnYURDbzB3eDRSTUFvTUR0bDY5YnZQVnlYT1o2MnFMVXNlR2V6ME94NVYxRUZyS2xUQVhhc000MEJZWEVjeXJkTGpXZ2dleTlVbE55V0Ezb01tNnMyOHBtU0JzU1Q1M0U0aVlXTURUMEJwRzVBSFQzbm1qc01xOXRaNVk5eE13ZFhfU3FHQlVqQlFlTlBz0gGSAkFVX3lxTE1nT3B1bjFYazNxLTlSb3h4SzhvUnJnVzhMd0k3dDlRWVBFdzlsbEdELWxEZ0lrcEI0NWIxdDhnNkU1M1c0Y3JWeWNpYnBid1RqS0VlN0E0aTBFQ3JQUXRzelFlQnRhUkZJbVloS3lMOFhUOFc5NFplSFJlWnpBUGFkWXBJWUhJWnF0Q1ZJeTBIQjZSUmU3bFlqZENneGVUek5hM0pTVjVPMjRhZzdBTU9oZW9YUXB3N3U1YmxZNXJFd0pqb0xaZVo0dExnZFVoTE9DOU5HajVkWTlKZnhrZ0lPMlZlV0pzcHpyMjB6UXFTSEtSbFFQZWZqM1BzUThZYWJmV2FYUFV1Ykdra1NHX2dxU2c?oc=5" style="color:#1677ff;text-decoration:none;">OpenAI, Anthropic face AI safety allegations as 7 researchers flag concerns over model releases and safeguards | Hindustan Times - Hindustan Times</a>（12-29 02:13 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd0pPZkNmS2FLN1YtS3Q5QnlXZEVJb3d4b2ZZVkdtaDZkTjVBbnVXdXRRSDV1N2s2U1EtazBybm1nNGx5MG9pN3dTZXcxYllGYmVmVDZzN29peEtxZmxYSzZFUjNTeU04d2x6VXhBREo0THJKVEw2czZ2MFVwN05YNXpweFZuaktBZTd0VGt1NVI3S2ZoSFI3Mm1rVmZhTlQxQl9rQnprVHPSAaQBQVVfeXFMT0E5X1dnLTJzcDI2THNpSW9DR2JENC1MYXFSNnhIaGFadDFxaGpqZndDdzRvMm11Z0tVMWpOYUdyWjRNNUF2aHY5RGZaVUlISkx4U0xzYzhfX1ZsaXlSYUNiQzFCQW5VdzRKcWZPMWpJV3FxQXExdmFfckY2M1FlTG02d3JJTnVMdlpsYUswUzZDMUU5NkVkTzVldFZrVmJLMy1ya3Y?oc=5" style="color:#1677ff;text-decoration:none;">OpenAI, Anthropic face AI safety allegations in US court filings - The News International</a>（12-29 02:13 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOVHNxV19PSU1JNEk5WGk2dU9QbHRVTHVqVTAwcjRsM0laVlMzOHZGalBnYVRYWE9iU1hsaEIwMThMcDIyY2FQS2pPUUh6UE5OeVY0NEduR3JSSE5YdnM1OG9Ka0lXNGxWay1tdXRhZlZyUmJad1pfSjdhcV9ab0RoaUxMWnBDRnhMMGlYa1BHdlI0TVhRTmhqWV9XLV9TM1FNYXhZeTNqbnA0UVhnZjNrcDJqUQ?oc=5" style="color:#1677ff;text-decoration:none;">AI regulation and Cuba strikes need scrutiny: &#x27;Elon Musk&#x27; author Isaacson - CNBC</a>（12-28 22:25 · Google News · AI 政策与安全）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNN2NqZ1hrR0NfS0pISmd3aGFySGlMRXA3dWlpeWgyM05kY1RYLXE4TWt2bHIxM3VZQ19jUXZDSEk5Mk5McjFBcVVkcFV4OTRHTUQwR0NpZlZIQUt1clM3NHZFN3RHNU1ldkxPYmZ3UjJyRk5oMFc3dE5VcmZzWUFCYzg0NmtEWHNZTTVXWQ?oc=5" style="color:#1677ff;text-decoration:none;">国产算力撑起中国AI下一程 - 21财经</a>（12-28 21:17 · Google News · 国内 AI 政策与算力）</li>
+<li style="margin:6px 0;line-height:1.6;"><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE1TOE9VVzI5dWI3QkpOWnR6RnhjalBsbk9uMjFQbG53SExkLUVORk81dENzTDBlRjZvSXFTVEpIRzJNRWdIUzhMc1VGU3NNVGtncFdudThNTlREYURYVXg1ZHpDUQ?oc=5" style="color:#1677ff;text-decoration:none;">217道“应用题”待解 成都摆出城市场景邀AI企业“揭榜” - 四川新闻</a>（12-28 21:00 · Google News · 国内 AI 政策与算力）</li>
+</ul>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">另省略 49 条低优先级或超额快讯。</blockquote>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;">
+<p style="margin:10px 0;padding:8px 12px;color:#b91c1c;background:#fef2f2;border-left:4px solid #dc2626;font-weight:bold;line-height:1.6;">⚠️ 摘要服务不可用：openrouter/free 返回 HTTP 401（Key 可能已失效或无权限）；已自动降级为原始标题与链接直发。</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "overseas", "label": "国外新闻", "item_count": 10, "file": "2026-12-29-ep9-9f0f2f-overseas.mp3", "duration": "0:53", "script": "国外新闻，共10条。\n第1条，6 ways to stick to your 2027 resolutions with Search。\n第2条，AI’s gift to workers in 2027 could be more security holes to patch。\n第3条，Can a word-guessing game keep AI under control?。\n第4条，When OpenAI ships your roadmap: 5 lessons for AI founders in 2027。\n第5条，OpenAI 被曝计划明年对外销售自研芯片，预计广告收入将覆盖全球免费用户成本。\n第6条，2026 was the year that AI changed security forever。\n第7条，I’m ready to hand my inbox over to AI。\n第8条，The year AI broke our faith in the written world。\n第9条，The AI race to where?。\n第10条，突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 10, "file": "2026-12-29-ep9-9f0f2f-domestic.mp3", "duration": "1:22", "script": "国内新闻，共10条。\n第1条，LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头。\n第2条，腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人。\n第3条，月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度。\n第4条，图灵量子 QuSlim 1.0 发布，量子算法助力降低大模型推理成本。\n第5条，调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显。\n第6条，国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育。\n第7条，openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本。\n第8条，MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务。\n第9条，360首次起底“打金”攻击，发布金融行业专项AI安全防护方案。\n第10条，20%任务吃掉80%Token预算！大模型算账指南来了。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 20, "file": "2026-12-29-ep9-9f0f2f-others.mp3", "duration": "2:33", "script": "其他动态，共20条。\n\n【芯片与巨头动态】\n第1条，Trump refuses to sign tougher AI export control bill — but will let it become law。\n第2条，英伟达研究员透露公司正研发 2 万亿参数旗舰级 Nemotron 模型，预计 2027 年发布。\n第3条，摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等。\n第4条，消息称英伟达重组 AI 芯片测试部门，以应对 GPU 设计复杂度不断提升。\n第5条，Washington, NVIDIA & Markets: Chip Export Bill Becomes Law… - Buttondown。\n第6条，Singapore charges Megaspeed in Nvidia chip case - NBC News。\n第7条，Trump will not sign China AI chip bill but will let it become law - Reuters。\n第8条，Not Nvidia. Not Broadcom. This Is the AI Chip Stock I Would Buy and Hold for the Next 10 Years - The Motley Fool。\n第9条，The Real Story Behind the Nvidia Chip Scandal - Washington Monthly。\n第10条，Nvidia reshuffles a key organization for testing its AI chips - Business Insider。\n\n【政策与安全】\n第11条，曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价。\n第12条，Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic - PYMNTS.com。\n第13条，Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor。\n第14条，Anthropic Faces Greater Scrutiny in Year Ahead on Sales, Safety - Bloomberg.com。\n第15条，Court filings reveal claims of rushed AI safety reviews at OpenAI - Latest news from Azerbaijan。\n第16条，OpenAI, Anthropic face AI safety allegations as 7 researchers flag concerns over model releases and safeguards | Hindustan Times - Hindustan Times。\n第17条，OpenAI, Anthropic face AI safety allegations in US court filings - The News International。\n第18条，AI regulation and Cuba strikes need scrutiny: 'Elon Musk' author Isaacson - CNBC。\n第19条，国产算力撑起中国AI下一程 - 21财经。\n第20条，217道“应用题”待解 成都摆出城市场景邀AI企业“揭榜” - 四川新闻。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【国外新闻】\n国外新闻，共10条。\n第1条，6 ways to stick to your 2027 resolutions with Search。\n第2条，AI’s gift to workers in 2027 could be more security holes to patch。\n第3条，Can a word-guessing game keep AI under control?。\n第4条，When OpenAI ships your roadmap: 5 lessons for AI founders in 2027。\n第5条，OpenAI 被曝计划明年对外销售自研芯片，预计广告收入将覆盖全球免费用户成本。\n第6条，2026 was the year that AI changed security forever。\n第7条，I’m ready to hand my inbox over to AI。\n第8条，The year AI broke our faith in the written world。\n第9条，The AI race to where?。\n第10条，突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共10条。\n第1条，LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头。\n第2条，腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人。\n第3条，月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度。\n第4条，图灵量子 QuSlim 1.0 发布，量子算法助力降低大模型推理成本。\n第5条，调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显。\n第6条，国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育。\n第7条，openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本。\n第8条，MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务。\n第9条，360首次起底“打金”攻击，发布金融行业专项AI安全防护方案。\n第10条，20%任务吃掉80%Token预算！大模型算账指南来了。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共20条。\n\n【芯片与巨头动态】\n第1条，Trump refuses to sign tougher AI export control bill — but will let it become law。\n第2条，英伟达研究员透露公司正研发 2 万亿参数旗舰级 Nemotron 模型，预计 2027 年发布。\n第3条，摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等。\n第4条，消息称英伟达重组 AI 芯片测试部门，以应对 GPU 设计复杂度不断提升。\n第5条，Washington, NVIDIA & Markets: Chip Export Bill Becomes Law… - Buttondown。\n第6条，Singapore charges Megaspeed in Nvidia chip case - NBC News。\n第7条，Trump will not sign China AI chip bill but will let it become law - Reuters。\n第8条，Not Nvidia. Not Broadcom. This Is the AI Chip Stock I Would Buy and Hold for the Next 10 Years - The Motley Fool。\n第9条，The Real Story Behind the Nvidia Chip Scandal - Washington Monthly。\n第10条，Nvidia reshuffles a key organization for testing its AI chips - Business Insider。\n\n【政策与安全】\n第11条，曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价。\n第12条，Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic - PYMNTS.com。\n第13条，Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor。\n第14条，Anthropic Faces Greater Scrutiny in Year Ahead on Sales, Safety - Bloomberg.com。\n第15条，Court filings reveal claims of rushed AI safety reviews at OpenAI - Latest news from Azerbaijan。\n第16条，OpenAI, Anthropic face AI safety allegations as 7 researchers flag concerns over model releases and safeguards | Hindustan Times - Hindustan Times。\n第17条，OpenAI, Anthropic face AI safety allegations in US court filings - The News International。\n第18条，AI regulation and Cuba strikes need scrutiny: 'Elon Musk' author Isaacson - CNBC。\n第19条，国产算力撑起中国AI下一程 - 21财经。\n第20条，217道“应用题”待解 成都摆出城市场景邀AI企业“揭榜” - 四川新闻。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2026-12-29（第 9 期）\n> 北京时间 2026-12-29 06:30 · 直发模式（共 40 条）\n\n⚠️ 摘要服务不可用：openrouter/free 返回 HTTP 401（Key 可能已失效或无权限）；已自动降级为原始标题与链接直发，请及时更新 LLM_API_KEY 或 LLM_MODEL。\n\n### 海外大模型\n- [6 ways to stick to your 2027 resolutions with Search](https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/)（12-29 00:00 · Google AI Blog）\n- [AI’s gift to workers in 2027 could be more security holes to patch](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/)（12-29 06:30 · TechCrunch AI）\n- [Can a word-guessing game keep AI under control?](https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/)（12-29 05:27 · TechCrunch AI）\n- [When OpenAI ships your roadmap: 5 lessons for AI founders in 2027](https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/)（12-29 04:33 · TechCrunch AI）\n- [OpenAI 被曝计划明年对外销售自研芯片，预计广告收入将覆盖全球免费用户成本](https://www.ithome.com/1/048/782.htm)（12-28 22:25 · IT之家 AI 精选）\n- [2026 was the year that AI changed security forever](https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/)（12-28 21:00 · Ars Technica AI）\n- [I’m ready to hand my inbox over to AI](https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents)（12-28 21:00 · The Verge AI）\n- [The year AI broke our faith in the written world](https://www.theverge.com/tech/1062023/pangram-ai-writing-2026)（12-28 20:30 · The Verge AI）\n- [The AI race to where?](https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win)（12-28 20:00 · The Verge AI）\n- [突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答](https://www.qbitai.com/2026/12/519945.html)（12-28 15:32 · 量子位）\n\n### 国产大模型\n- [LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头](https://www.ithome.com/1/048/808.htm)（12-28 23:15 · IT之家 AI 精选）\n- [腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人](https://www.ithome.com/1/048/787.htm)（12-28 22:47 · IT之家 AI 精选）\n- [月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度](https://www.ithome.com/1/048/778.htm)（12-28 21:56 · IT之家 AI 精选；同题信源：Google News · 国产大模型）\n- [图灵量子 QuSlim 1.0 发布，量子算法助力降低大模型推理成本](https://www.ithome.com/1/048/766.htm)（12-28 20:47 · IT之家 AI 精选）\n- [调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显](https://www.ithome.com/1/048/722.htm)（12-28 19:42 · IT之家 AI 精选）\n- [国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育](https://www.ithome.com/1/048/615.htm)（12-28 17:33 · IT之家 AI 精选）\n- [openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本](https://www.qbitai.com/2026/12/519915.html)（12-28 15:02 · 量子位）\n- [MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务](https://www.qbitai.com/2026/12/519897.html)（12-28 13:51 · 量子位）\n- [360首次起底“打金”攻击，发布金融行业专项AI安全防护方案](https://www.qbitai.com/2026/12/519893.html)（12-28 11:59 · 量子位）\n- [20%任务吃掉80%Token预算！大模型算账指南来了](https://www.qbitai.com/2026/12/519889.html)（12-28 10:58 · 量子位）\n\n### 芯片与巨头动态\n- [Trump refuses to sign tougher AI export control bill — but will let it become law](https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act)（12-28 23:13 · The Verge AI）\n- [英伟达研究员透露公司正研发 2 万亿参数旗舰级 Nemotron 模型，预计 2027 年发布](https://www.ithome.com/1/048/780.htm)（12-28 22:07 · IT之家 AI 精选）\n- [摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等](https://www.ithome.com/1/048/773.htm)（12-28 21:35 · IT之家 AI 精选）\n- [消息称英伟达重组 AI 芯片测试部门，以应对 GPU 设计复杂度不断提升](https://www.ithome.com/1/048/709.htm)（12-28 18:31 · IT之家 AI 精选）\n- [Washington, NVIDIA & Markets: Chip Export Bill Becomes Law… - Buttondown](https://news.google.com/rss/articles/CBMinwFBVV95cUxQR1RNa05YNGJOVHRuczg2ckx3SzVjTy14elgwX2dCU0VDT3BSd2pGZzhmNVhNbFdZQzJOSTctZlNsWmllcm03N3dVekV4ZTBqQUZhZ1NOTTY3RHhKT3hIZmFOUVhCZk1aOTR3d1l3ak5VVmNISjNmaW10YmtDMTlYdDJCMm50X05sdS1Jd1NDS2tCc3JSckZ6NnR6cERJMFU?oc=5)（12-29 05:32 · Google News · AI 芯片与管制）\n- [Singapore charges Megaspeed in Nvidia chip case - NBC News](https://news.google.com/rss/articles/CBMimgFBVV95cUxQMzFaUm5kR1pxZFpqdGc2V3VnT3lTTTZ3S0g2Q0YwejJSdGV4bUlNX1I2bXRYVkt5aGo1U2lHSWdoZW1tV3ZGNkZmYmpXcW92cFMwX2hDT3VNUS1XOXJGU3BfNFlvRXdHZE1mRkZKWkZjYlRvUmYxMEhCa0RuQlZzNmloQ2JrNmNqTzZiWjlEYkVpUXp0SXpaVXJB?oc=5)（12-29 03:20 · Google News · AI 芯片与管制）\n- [Trump will not sign China AI chip bill but will let it become law - Reuters](https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5)（12-29 00:41 · Google News · AI 芯片与管制）\n- [Not Nvidia. Not Broadcom. This Is the AI Chip Stock I Would Buy and Hold for the Next 10 Years - The Motley Fool](https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa2tJYzdoUlE2eTFhQUxXeXBmbjJFM1RGQzRDY1lQZ1NWbkxfWDRBdmtIbVVkTXdRVFZwUkVTWnppbFN4ZTQwR0ZCZUE5akJFaG9yV2hld0M0a1pQcE5MZTBrR0VHNi1CSG4tVmpnX05uRmVsakptVEpEdUxNMDhadE01Qzk4TTV0MXRqSFZrVnhEaUtjOXVvdXRRcmFjdFUwT1FxamNkbUE2TXM1bTJ5RU1Ic3NJMEpWeGM2a1QzTVVNQzFJR3NHbHNLd2owVGRC?oc=5)（12-28 22:00 · Google News · AI 芯片与管制）\n- [The Real Story Behind the Nvidia Chip Scandal - Washington Monthly](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSlNVaS1PTEp3djdPa1lna3VkS19iR0RQMElWb21WTDZldEtmQ2NlQ3N6eDlXbkRGN2FXQUNZVm8ycGZ0SW5mTmUzZzFWMkFPNERvcW1OUC0yUVZ6XzdxbmNLckRvbFFtdTBsSTVWQmJTRmVCTmp4cG9vRl95T3dtSHduSHJsTFV3eWlj?oc=5)（12-28 18:00 · Google News · AI 芯片与管制）\n- [Nvidia reshuffles a key organization for testing its AI chips - Business Insider](https://news.google.com/rss/articles/CBMiogFBVV95cUxPS0MwbUJORzM1cUNiNVFFMjhad3VUZzA2OG14WTNTWmN4elo2d2QwRWVyRkxOZ3RmTnRZYlJ2d0h5MkdwakZCSW90YjE1OEVrcU9tQXp3bUk2ODhRVWZGakFCZ0tTLVZ4UjNiY2ZsZTl1eS04UDI2YjRHZnF2OC0tLWFqSm96VlplRWtKYTh4Q2tlcXEtYW1ackEydXVYOXdFN1E?oc=5)（12-28 18:00 · Google News · AI 芯片与管制）\n\n### 政策与安全\n- [曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价](https://www.ithome.com/1/048/713.htm)（12-28 18:48 · IT之家 AI 精选）\n- [Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic - PYMNTS.com](https://news.google.com/rss/articles/CBMizwFBVV95cUxOVmttVU14VGpLdWtwdmlIcEpDNlJLTmZvTFZyemdEYmtwd0ZnM1RVZEpLSjlqOWQ1UUVXaW93S0VPd3hTMkNUdHhnZVVxazJZN3ZDT0ZBeThSSTBMR2tGMmJ6UXZuS1pDeno3U3M4ZkpTV3BfR0p4cS1YS2xJbko3ZFhJVHZoMTVWaDhPdHVBd2x2dEFuSW82bGh3Nmp5R043b1VXUlR4V19QMW5kTmN0UUFOdmR1aFdFeDdfamtWUVpRdHFQUUozY3RiSG5NT0U?oc=5)（12-29 05:44 · Google News · AI 政策与安全）\n- [Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor](https://news.google.com/rss/articles/CBMiogJBVV95cUxOSjlFQXA0c0xMZk9zOUZ1Q0RMS2tCV2JpWEYtTUV4R1RZWVJVU01wOVNEVVRhQnlpNHY1ZmVxMklCaDk1dlhhT1Z5d2R3SjdOUjlJNlRFejBnVnJKaUFubDhKc0N6LXNFYllsMW9IU1ozdV9ROC1RS3I4UW1CYXdKNldrdzNITzVKNUF2cXVqVXBEUnl6amRLdHVBdWRDbTRKU1lnbUU0UVVQSmpjbkdvTEs1TUs5a0JlN1VaODJhWnREbVZXdk9zYkR1SnhIdkZBWURveUJFWUlqblBCSWhMMlUzY2FFamNjSkczV1NwRUg3S0hsaVlfS1pJN1h5c0hhT2lsZGc2ampwbldqcHdPRFduMHZSVWxkazBCNXJTWHA1UQ?oc=5)（12-29 05:25 · Google News · AI 政策与安全）\n- [Anthropic Faces Greater Scrutiny in Year Ahead on Sales, Safety - Bloomberg.com](https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU20yTl9yUm5ERy00SU5ULXB0QktVaDliaTZjRU1ORmhGeV9qTXM4TWFBV21HeF95R0RhQ0FMa3JFV181NmRhVU9DNWJUZkxTd1JPN3lIc01vbFlLSmFrMHpWNWVVSTFWLWpsYVhMRjlIcTNxWnRjaEJXYTJGOUctRzQ2TG5mcm1RRlRTcGJ5Y0M5Rmw4WFVxSGVUdnFYb2JnSzBSU1JudThGOHZWbmN4a1QxUnZVclRp?oc=5)（12-29 05:04 · Google News · AI 政策与安全）\n- [Court filings reveal claims of rushed AI safety reviews at OpenAI - Latest news from Azerbaijan](https://news.google.com/rss/articles/CBMijwFBVV95cUxQQk5TZU1RbGxGZDVwUG85YW9UdU5BNzJqNVNSU1NmckdiUGs3cFRkbG5tbW9sdTFlSlh3LUw4Y2gyZndmNFhfdGIxNTNoZFN3am9JdUJveGNZQ3ZvNDk4Yy1wR0Rsb25YbVpONWQ5WG1kZEs5LS13TEhraHF2b3ROWGl0RHFNZV9sdk1ZSThJNA?oc=5)（12-29 03:02 · Google News · AI 政策与安全）\n- [OpenAI, Anthropic face AI safety allegations as 7 researchers flag concerns over model releases and safeguards | Hindustan Times - Hindustan Times](https://news.google.com/rss/articles/CBMijAJBVV95cUxObUlDZ0h5ZW0yb3BaNTRRMkVJU0tTU0twNjVrdEsweVBSQlpsNnJaU2JtR3V4d082UG96SzZPNE82YkYxY29Ed01DZFAzQ2tGVGtUQndnbFVBTVJHZlVvaE8zcndEakxyTXpJWmZRNjh6d0RiajVnTExIMF91SVNnYURDbzB3eDRSTUFvTUR0bDY5YnZQVnlYT1o2MnFMVXNlR2V6ME94NVYxRUZyS2xUQVhhc000MEJZWEVjeXJkTGpXZ2dleTlVbE55V0Ezb01tNnMyOHBtU0JzU1Q1M0U0aVlXTURUMEJwRzVBSFQzbm1qc01xOXRaNVk5eE13ZFhfU3FHQlVqQlFlTlBz0gGSAkFVX3lxTE1nT3B1bjFYazNxLTlSb3h4SzhvUnJnVzhMd0k3dDlRWVBFdzlsbEdELWxEZ0lrcEI0NWIxdDhnNkU1M1c0Y3JWeWNpYnBid1RqS0VlN0E0aTBFQ3JQUXRzelFlQnRhUkZJbVloS3lMOFhUOFc5NFplSFJlWnpBUGFkWXBJWUhJWnF0Q1ZJeTBIQjZSUmU3bFlqZENneGVUek5hM0pTVjVPMjRhZzdBTU9oZW9YUXB3N3U1YmxZNXJFd0pqb0xaZVo0dExnZFVoTE9DOU5HajVkWTlKZnhrZ0lPMlZlV0pzcHpyMjB6UXFTSEtSbFFQZWZqM1BzUThZYWJmV2FYUFV1Ykdra1NHX2dxU2c?oc=5)（12-29 02:13 · Google News · AI 政策与安全）\n- [OpenAI, Anthropic face AI safety allegations in US court filings - The News International](https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd0pPZkNmS2FLN1YtS3Q5QnlXZEVJb3d4b2ZZVkdtaDZkTjVBbnVXdXRRSDV1N2s2U1EtazBybm1nNGx5MG9pN3dTZXcxYllGYmVmVDZzN29peEtxZmxYSzZFUjNTeU04d2x6VXhBREo0THJKVEw2czZ2MFVwN05YNXpweFZuaktBZTd0VGt1NVI3S2ZoSFI3Mm1rVmZhTlQxQl9rQnprVHPSAaQBQVVfeXFMT0E5X1dnLTJzcDI2THNpSW9DR2JENC1MYXFSNnhIaGFadDFxaGpqZndDdzRvMm11Z0tVMWpOYUdyWjRNNUF2aHY5RGZaVUlISkx4U0xzYzhfX1ZsaXlSYUNiQzFCQW5VdzRKcWZPMWpJV3FxQXExdmFfckY2M1FlTG02d3JJTnVMdlpsYUswUzZDMUU5NkVkTzVldFZrVmJLMy1ya3Y?oc=5)（12-29 02:13 · Google News · AI 政策与安全）\n- [AI regulation and Cuba strikes need scrutiny: 'Elon Musk' author Isaacson - CNBC](https://news.google.com/rss/articles/CBMiswFBVV95cUxOVHNxV19PSU1JNEk5WGk2dU9QbHRVTHVqVTAwcjRsM0laVlMzOHZGalBnYVRYWE9iU1hsaEIwMThMcDIyY2FQS2pPUUh6UE5OeVY0NEduR3JSSE5YdnM1OG9Ka0lXNGxWay1tdXRhZlZyUmJad1pfSjdhcV9ab0RoaUxMWnBDRnhMMGlYa1BHdlI0TVhRTmhqWV9XLV9TM1FNYXhZeTNqbnA0UVhnZjNrcDJqUQ?oc=5)（12-28 22:25 · Google News · AI 政策与安全）\n- [国产算力撑起中国AI下一程 - 21财经](https://news.google.com/rss/articles/CBMijAFBVV95cUxNN2NqZ1hrR0NfS0pISmd3aGFySGlMRXA3dWlpeWgyM05kY1RYLXE4TWt2bHIxM3VZQ19jUXZDSEk5Mk5McjFBcVVkcFV4OTRHTUQwR0NpZlZIQUt1clM3NHZFN3RHNU1ldkxPYmZ3UjJyRk5oMFc3dE5VcmZzWUFCYzg0NmtEWHNZTTVXWQ?oc=5)（12-28 21:17 · Google News · 国内 AI 政策与算力）\n- [217道“应用题”待解 成都摆出城市场景邀AI企业“揭榜” - 四川新闻](https://news.google.com/rss/articles/CBMiY0FVX3lxTE1TOE9VVzI5dWI3QkpOWnR6RnhjalBsbk9uMjFQbG53SExkLUVORk81dENzTDBlRjZvSXFTVEpIRzJNRWdIUzhMc1VGU3NNVGtncFdudThNTlREYURYVXg1ZHpDUQ?oc=5)（12-28 21:00 · Google News · 国内 AI 政策与算力）\n\n> 另省略 49 条低优先级或超额快讯。\n\n---\n⚠️ 摘要服务不可用：openrouter/free 返回 HTTP 401（Key 可能已失效或无权限）；已自动降级为原始标题与链接直发。";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>
