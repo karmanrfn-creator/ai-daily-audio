@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-29-ep10-93c603",
+    "date": "2026-12-29",
+    "issue": 10,
+    "title": "每日 AI 与科技早报｜2026-12-29（第 10 期）",
+    "audio_files": [
+      "2026-12-29-ep10-93c603-core.mp3",
+      "2026-12-29-ep10-93c603-overseas.mp3",
+      "2026-12-29-ep10-93c603-domestic.mp3",
+      "2026-12-29-ep10-93c603-others.mp3"
+    ],
+    "page_file": "2026-12-29-ep10-93c603.html",
+    "duration_sec": 267,
+    "size_bytes": 1604448,
+    "item_count": 17,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2026-12-29-ep9-9f0f2f",
     "date": "2026-12-29",
     "issue": 9,

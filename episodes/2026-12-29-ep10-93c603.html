@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2026-12-29（第 10 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 10 期 · 全量 17 条</span>
+    <h1>每日 AI 与科技早报｜2026-12-29（第 10 期）</h1>
+    <div class="meta">日期：2026-12-29 · 分 4 栏 · 总时长约 4:27（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">今日重点</span><span class="ch-meta">5条 · 1:39</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国外新闻</span><span class="ch-meta">4条 · 0:56</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">国内新闻</span><span class="ch-meta">4条 · 1:00</span></button>
+<button class="ch-btn" data-idx="3"><span class="ch-name">其他动态</span><span class="ch-meta">4条 · 0:52</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：今日重点</div>
+    <audio id="player" controls preload="metadata" src="2026-12-29-ep10-93c603-core.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-core"><h3>今日重点（5条 · 1:39）</h3><p class="script-text">12月29日AI早报，第10期。先听今日重点，共5条。<br>第1条，海外，OpenAI 投资者认为需大幅提高营收才能支撑超万亿美元估值。据英国《金融时报》报道，OpenAI 投资者认为公司若要以超 1 万亿美元估值上市，必须削减成本并证明能靠庞大用户群赚钱。<br>第2条，国产，DeepSeek 研究员：现在不能「大睡」；Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。DeepSeek 研究员发声，同时 Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。<br>第3条，国产，IT早报 1229：特朗普称拒签署芯片管制法案；DeepSeek 刘胜与称 AI 明年底强到难以想象。特朗普表示不会签署《出口管制现代化法案》，理由是该法案严重损害中美关系；DeepSeek 研究员刘胜与称 AI 明年底将强到难以想象。<br>第4条，海外，OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览。OpenAI 开发者团队宣布 Codex Cloud 新增 iPhone 和 iPad 应用程序实时预览功能，用户可直接在 iPhone 上通过自然语言开发 iOS 应用，现已向 ChatGPT Plus、Pro 和 Business 订阅用户开放。<br>第5条，海外，新加坡起诉 Megaspeed 涉嫌非法转移英伟达 AI 芯片。新加坡对 Megaspeed 提起指控，涉嫌非法转移英伟达 AI 芯片。<br>今日重点播报完毕。</p></div>
+<div class="script-block" id="script-overseas"><h3>国外新闻（4条 · 0:56）</h3><p class="script-text">国外新闻，共4条。<br>第1条，ChatGPT 或将进一步整合 Spotify，有望在对话中支持完整歌曲播放。ChatGPT 正在开发内置 Spotify 音乐播放器，可直接在聊天对话框内收听完整歌曲，配备播放控制按钮、进度条、收藏图标等。<br>第2条，Claude Code 创始人要求 AI 防止 90% 过去的 Bug，一夜达到 40%。Claude Code 的创始人要求 AI 防止 90% 的过去 Bug，一夜之间达到了 40%。<br>第3条，Anthropic 因 Claude Desktop 面临间谍软件指控。Anthropic 因 Claude Desktop 桌面应用面临间谍软件指控。<br>第4条，Claude Desktop 被曝收集用户计算机信息。Claude Desktop 被曝收集用户计算机相关信息。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（4条 · 1:00）</h3><p class="script-text">国内新闻，共4条。<br>第1条，DeepSeek 大神：明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。DeepSeek 研究员表示明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。<br>第2条，MiniMax M4 AgentX 预览版：960 个会话下达到 136 tok/s。MiniMax M4 AgentX 预览版在 960 个会话下达到 136 tok/s。<br>第3条，DeepSeek 研究员刘胜与年终总结：AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。DeepSeek 研究员刘胜与在年终总结中表示 AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。<br>第4条，港股智谱跌逾 10%。港股智谱股价跌幅超过 10%。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（4条 · 0:52）</h3><p class="script-text">其他动态，共4条。<br><br>【芯片与巨头动态】<br>第1条，SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌。<br>第2条，AMD 股票粉丝请标记日历：1 月 1 日。提醒 AMD 股票粉丝标记 1 月 1 日的日历。<br><br>【政策与安全】<br>第3条，David Sacks 长期反对 AI 监管，敦促华盛顿制衡 Anthropic 的权力。长期反对 AI 监管的 David Sacks 敦促华盛顿制衡 Anthropic 的权力。<br>第4条，2027 年策略手册：随着 AI 技术使用增长，预计将出现更多 AI 监管。随着 AI 技术使用增长，预计 2027 年将出现更多 AI 监管。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2026-12-29（第 10 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2026-12-29 09:11 · AI 摘要版（候选 22 条）</blockquote>
+<h3 style="margin:18px 0 8px;color:#1f2937;">今日最核心</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨OpenAI 投资者认为需大幅提高营收才能支撑超万亿美元估值</strong><br>据英国《金融时报》报道，OpenAI 投资者认为公司若要以超 1 万亿美元估值上市，必须削减成本并证明能靠庞大用户群赚钱。发布时间：2026-12-29 07:39。（12-29 07:39 · IT之家 AI 精选）<a href="https://www.ithome.com/1/048/825.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨DeepSeek 研究员：现在不能「大睡」；Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元</strong><br>DeepSeek 研究员发声，同时 Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。发布时间：2026-12-29 08:36。（12-29 08:36 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE93WWpxeGdaSEg1cUVVeHlnUzFkaV9Sc1QwWTk4clVHWENsdW5vRXpYSE9XN21PLWJnSWxtS3JCSTdnUTN4Y1h3MXZ4UHA?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨IT早报 1229：特朗普称拒签署芯片管制法案；DeepSeek 刘胜与称 AI 明年底强到难以想象</strong><br>特朗普表示不会签署《出口管制现代化法案》，理由是该法案严重损害中美关系；DeepSeek 研究员刘胜与称 AI 明年底将强到难以想象。发布时间：2026-12-29 07:26。（12-29 07:26 · IT之家 AI 精选）<a href="https://www.ithome.com/1/048/822.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览</strong><br>OpenAI 开发者团队宣布 Codex Cloud 新增 iPhone 和 iPad 应用程序实时预览功能，用户可直接在 iPhone 上通过自然语言开发 iOS 应用，现已向 ChatGPT Plus、Pro 和 Business 订阅用户开放。发布时间：2026-12-29 07:07。（12-29 07:07 · IT之家 AI 精选）<a href="https://www.ithome.com/1/048/818.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨新加坡起诉 Megaspeed 涉嫌非法转移英伟达 AI 芯片</strong><br>新加坡对 Megaspeed 提起指控，涉嫌非法转移英伟达 AI 芯片。发布时间：2026-12-29 08:16。（12-29 08:16 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMijAJBVV95cUxPS01EOENuc1RYMjJOQWY5ZlVpc205VGJ1LWNfMlJNS0M5am9lTWJKWDhabGxjX1pQTW40aVRaRWx0MWpVdVBIQXdxNHh5b0ViU2NPZ1lJb2FmYmhhMEhINnJBQzJDOWZlN3FPX0I1UUJUdmg0c2QwVlhlck5hYnVJZEMzRmlmbjkwUVY4VVVabzA0RnJBTUNydUtLLTl3bzEtbDBGcXRoVU1ubmkwTmxtckpmLTRYZF9qVlV2MnhBbFFHLWJIZHRMdk5JRkZ5MURnc1NzRFZKaGRzY05GMW1zUTY1TlE5TUlqTWNUMWpra1JFVmp4UnhYdW5mdUpfbU0tNHFSSm9PNTl0dE5U?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>ChatGPT 或将进一步整合 Spotify，有望在对话中支持完整歌曲播放</strong><br>ChatGPT 正在开发内置 Spotify 音乐播放器，可直接在聊天对话框内收听完整歌曲，配备播放控制按钮、进度条、收藏图标等。发布时间：2026-12-29 06:48。（12-29 06:48 · IT之家 AI 精选）<a href="https://www.ithome.com/1/048/815.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Claude Code 创始人要求 AI 防止 90% 过去的 Bug，一夜达到 40%</strong><br>Claude Code 的创始人要求 AI 防止 90% 的过去 Bug，一夜之间达到了 40%。发布时间：2026-12-29 06:21。（12-29 06:21 · Google News · Anthropic/Claude）<a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtN1VJUFNvcXFUMG1IX01wa0xQRTkxSDdqOUEycmE0dDJnZGNWUEhFNjdqYkZKQWR1YXhaOWdfMlJzXzZFc1pxRE9WUG40Ny14M1cxLU1mYXlaYmpWd3g4?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Anthropic 因 Claude Desktop 面临间谍软件指控</strong><br>Anthropic 因 Claude Desktop 桌面应用面临间谍软件指控。发布时间：2026-12-29 03:47。（12-29 03:47 · Google News · Anthropic/Claude）<a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQZUdZSjU4cnFWaUFVakQ0TjJNLXlxajlOemVadGxFXzItb0VBd3lKUUZGWHoxc0lMeXg0NlZ4OTQzakZ2TThzcFlSbDN1X0dJV01wcEFRRDFMM3hpYTByRGlBb3VyeGhxSXJETXVQS0k5QlFMYWRwMGk3dkwyaktVY0J6Mksyd1FnSTZKR0N0Q01rZU5nbU9Ic2pCQ1I?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Claude Desktop 被曝收集用户计算机信息</strong><br>Claude Desktop 被曝收集用户计算机相关信息。发布时间：2026-12-29 02:59。（12-29 02:59 · Google News · Anthropic/Claude）<a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWGtaaTB0LUNObUVRRk5xTnFWT0lkUDU0b0J2c05qelRLcmpjSlN2N25vZFIwYlZEMjZlTldOczRDeFh2Y0piU3pTdVVRNEplR1dkLXAyUlZmLUppV3B2c0s1WnV4X1c1VGFjLTFyRlZXTFZSLUUtZ2hHNl95UE50bUNHcTFMS2g3T25uVjdWbWR1ZEVZYmFxRzZWMk16Q1czaVp3M1pRWWxBQQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>DeepSeek 大神：明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己</strong><br>DeepSeek 研究员表示明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。发布时间：2026-12-29 07:45。（12-29 07:45 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFBWNjZTOU1WdGpqSHpydEVuZlhuc21OMmFUTnE1Rjh0aVQ5SkJXYjd6VllGdEh4bExOa3Y4TjNBNks4aE9BWFB3YVhiTGV3WmlrT1R0dzFfZkg?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>MiniMax M4 AgentX 预览版：960 个会话下达到 136 tok/s</strong><br>MiniMax M4 AgentX 预览版在 960 个会话下达到 136 tok/s。发布时间：2026-12-29 07:36。（12-29 07:36 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE00OGc5Y1A1X2xpZjI5REhmeTFSRUJPZzRFd2ZUV0JDak90LTk5VDVvbnRDb0xvRXdwSVlnZTk4Z3BWM19sMk1yM2JhdHRZZExkWGgtN3dVMHVBVjVvWmVoWTFVYTlNTXlVRGx4aTRoWEhrblJjM0E?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>DeepSeek 研究员刘胜与年终总结：AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程</strong><br>DeepSeek 研究员刘胜与在年终总结中表示 AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。发布时间：2026-12-28 21:54。（12-28 21:54 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9KMlVHaHp2aG95eVBVcEotellTUjdfZTY5akcwQ3V2d1hNRDFKY1JwZXVweEp2Y2E5TnhqTDRZTDM5eWVoc1h3QmdGU0FVWS15RFg1Nw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>港股智谱跌逾 10%</strong><br>港股智谱股价跌幅超过 10%。发布时间：2026-12-28 17:50。（12-28 17:50 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yVlBZbC0xc1laVi1Eak5CRlI1Yl95a0JKaGh1VXB2U1VlUnVYalJRYWV4MGRRMF9tYmhqeFNJeUhORjlqdHpibTF4TFd6Nm1nTjNoQktPb2h6YXQ5Y3ZMdQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌</strong><br>SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌。发布时间：2026-12-29 03:56。（12-29 03:56 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPd0RURFV5eVZtU2dVVDEtSTZRSV9BXy1RNFI5NlYxRlp6WkNCZThjZXNUUG8tV0VnQ1ZwWmtqaENSenRURGp4eVlHa0NXUWFIZFRlMWZmbW9oSjhuaEVLQk5jaldNbEhoZGhnWGVyTG1XN3BwMURDVTVtNWw5VXl0dXY5WVZIMGxjc2lFcUhBdXlrSFNBOEVsRFRSd3lYU3c?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AMD 股票粉丝请标记日历：1 月 1 日</strong><br>提醒 AMD 股票粉丝标记 1 月 1 日的日历。发布时间：2026-12-29 04:25。（12-29 04:25 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQSEZyQXk2YUhXMGtSMGtCenNPMTREc0ZBc18wcjVtenRxRWtjV185QUQ5N05CSDF4UUJqR1ZfTm5DNU5XQnN1XzRoVGx3WEJvT1ZtbW5ZUlhkOGJFb1lKbDlBN2VpTExrS1FQM1hQd2Vmbi16TUREVFZBTnF0WE96ZkdONHRyRUFyTHFPZ0QyNFFFR3FUemdEX1hwRm1MUQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>David Sacks 长期反对 AI 监管，敦促华盛顿制衡 Anthropic 的权力</strong><br>长期反对 AI 监管的 David Sacks 敦促华盛顿制衡 Anthropic 的权力。发布时间：2026-12-29 07:31。（12-29 07:31 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNXzlFMEc4ODBXZVVsNWxMUUY0U09Sbmxha3BSZWhsQTJFQzBOTWNKTXlDX1ZvT25HZVozVVRxcE9HaWVadXI0cWtlbVJHbTg0LUVYWk1hRXVBal8zdkQ1X0xnRjZfVEU0UU95Sk52QWJrYmhOR1RrMnAyc1paSDlGWEYxcTU2cjlRMjY2VHo0ZGxJdWxrenpvaUNrcUhLTk01c3VIWFRqQzJKMUVLbEE?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>2027 年策略手册：随着 AI 技术使用增长，预计将出现更多 AI 监管</strong><br>随着 AI 技术使用增长，预计 2027 年将出现更多 AI 监管。发布时间：2026-12-29 02:12。（12-29 02:12 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQU1ljR09yMFBUWUxBTDhOVnQ1akJwX3JCZWFBeVA4VWZUbEx0aFpqTm1DdmY2c2RDV2Z1NFIzSy1qdDNIaF9YN1BhRWFiN3NibDY3bm5idWhPejBjWngyM2tGVkNIMHp2U243WWkzLUVVNU5VVTBoZUZsMXJIdWhmVkRfUDVWNC0zTXc0VXUxS0FsQm5JSV9pbFJ1bEVpSnc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "core", "label": "今日重点", "item_count": 5, "file": "2026-12-29-ep10-93c603-core.mp3", "duration": "1:39", "script": "12月29日AI早报，第10期。先听今日重点，共5条。\n第1条，海外，OpenAI 投资者认为需大幅提高营收才能支撑超万亿美元估值。据英国《金融时报》报道，OpenAI 投资者认为公司若要以超 1 万亿美元估值上市，必须削减成本并证明能靠庞大用户群赚钱。\n第2条，国产，DeepSeek 研究员：现在不能「大睡」；Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。DeepSeek 研究员发声，同时 Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。\n第3条，国产，IT早报 1229：特朗普称拒签署芯片管制法案；DeepSeek 刘胜与称 AI 明年底强到难以想象。特朗普表示不会签署《出口管制现代化法案》，理由是该法案严重损害中美关系；DeepSeek 研究员刘胜与称 AI 明年底将强到难以想象。\n第4条，海外，OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览。OpenAI 开发者团队宣布 Codex Cloud 新增 iPhone 和 iPad 应用程序实时预览功能，用户可直接在 iPhone 上通过自然语言开发 iOS 应用，现已向 ChatGPT Plus、Pro 和 Business 订阅用户开放。\n第5条，海外，新加坡起诉 Megaspeed 涉嫌非法转移英伟达 AI 芯片。新加坡对 Megaspeed 提起指控，涉嫌非法转移英伟达 AI 芯片。\n今日重点播报完毕。"}, {"key": "overseas", "label": "国外新闻", "item_count": 4, "file": "2026-12-29-ep10-93c603-overseas.mp3", "duration": "0:56", "script": "国外新闻，共4条。\n第1条，ChatGPT 或将进一步整合 Spotify，有望在对话中支持完整歌曲播放。ChatGPT 正在开发内置 Spotify 音乐播放器，可直接在聊天对话框内收听完整歌曲，配备播放控制按钮、进度条、收藏图标等。\n第2条，Claude Code 创始人要求 AI 防止 90% 过去的 Bug，一夜达到 40%。Claude Code 的创始人要求 AI 防止 90% 的过去 Bug，一夜之间达到了 40%。\n第3条，Anthropic 因 Claude Desktop 面临间谍软件指控。Anthropic 因 Claude Desktop 桌面应用面临间谍软件指控。\n第4条，Claude Desktop 被曝收集用户计算机信息。Claude Desktop 被曝收集用户计算机相关信息。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 4, "file": "2026-12-29-ep10-93c603-domestic.mp3", "duration": "1:00", "script": "国内新闻，共4条。\n第1条，DeepSeek 大神：明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。DeepSeek 研究员表示明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。\n第2条，MiniMax M4 AgentX 预览版：960 个会话下达到 136 tok/s。MiniMax M4 AgentX 预览版在 960 个会话下达到 136 tok/s。\n第3条，DeepSeek 研究员刘胜与年终总结：AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。DeepSeek 研究员刘胜与在年终总结中表示 AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。\n第4条，港股智谱跌逾 10%。港股智谱股价跌幅超过 10%。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 4, "file": "2026-12-29-ep10-93c603-others.mp3", "duration": "0:52", "script": "其他动态，共4条。\n\n【芯片与巨头动态】\n第1条，SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌。\n第2条，AMD 股票粉丝请标记日历：1 月 1 日。提醒 AMD 股票粉丝标记 1 月 1 日的日历。\n\n【政策与安全】\n第3条，David Sacks 长期反对 AI 监管，敦促华盛顿制衡 Anthropic 的权力。长期反对 AI 监管的 David Sacks 敦促华盛顿制衡 Anthropic 的权力。\n第4条，2027 年策略手册：随着 AI 技术使用增长，预计将出现更多 AI 监管。随着 AI 技术使用增长，预计 2027 年将出现更多 AI 监管。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【今日重点】\n12月29日AI早报，第10期。先听今日重点，共5条。\n第1条，海外，OpenAI 投资者认为需大幅提高营收才能支撑超万亿美元估值。据英国《金融时报》报道，OpenAI 投资者认为公司若要以超 1 万亿美元估值上市，必须削减成本并证明能靠庞大用户群赚钱。\n第2条，国产，DeepSeek 研究员：现在不能「大睡」；Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。DeepSeek 研究员发声，同时 Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。\n第3条，国产，IT早报 1229：特朗普称拒签署芯片管制法案；DeepSeek 刘胜与称 AI 明年底强到难以想象。特朗普表示不会签署《出口管制现代化法案》，理由是该法案严重损害中美关系；DeepSeek 研究员刘胜与称 AI 明年底将强到难以想象。\n第4条，海外，OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览。OpenAI 开发者团队宣布 Codex Cloud 新增 iPhone 和 iPad 应用程序实时预览功能，用户可直接在 iPhone 上通过自然语言开发 iOS 应用，现已向 ChatGPT Plus、Pro 和 Business 订阅用户开放。\n第5条，海外，新加坡起诉 Megaspeed 涉嫌非法转移英伟达 AI 芯片。新加坡对 Megaspeed 提起指控，涉嫌非法转移英伟达 AI 芯片。\n今日重点播报完毕。\n\n【国外新闻】\n国外新闻，共4条。\n第1条，ChatGPT 或将进一步整合 Spotify，有望在对话中支持完整歌曲播放。ChatGPT 正在开发内置 Spotify 音乐播放器，可直接在聊天对话框内收听完整歌曲，配备播放控制按钮、进度条、收藏图标等。\n第2条，Claude Code 创始人要求 AI 防止 90% 过去的 Bug，一夜达到 40%。Claude Code 的创始人要求 AI 防止 90% 的过去 Bug，一夜之间达到了 40%。\n第3条，Anthropic 因 Claude Desktop 面临间谍软件指控。Anthropic 因 Claude Desktop 桌面应用面临间谍软件指控。\n第4条，Claude Desktop 被曝收集用户计算机信息。Claude Desktop 被曝收集用户计算机相关信息。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共4条。\n第1条，DeepSeek 大神：明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。DeepSeek 研究员表示明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。\n第2条，MiniMax M4 AgentX 预览版：960 个会话下达到 136 tok/s。MiniMax M4 AgentX 预览版在 960 个会话下达到 136 tok/s。\n第3条，DeepSeek 研究员刘胜与年终总结：AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。DeepSeek 研究员刘胜与在年终总结中表示 AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。\n第4条，港股智谱跌逾 10%。港股智谱股价跌幅超过 10%。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共4条。\n\n【芯片与巨头动态】\n第1条，SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌。\n第2条，AMD 股票粉丝请标记日历：1 月 1 日。提醒 AMD 股票粉丝标记 1 月 1 日的日历。\n\n【政策与安全】\n第3条，David Sacks 长期反对 AI 监管，敦促华盛顿制衡 Anthropic 的权力。长期反对 AI 监管的 David Sacks 敦促华盛顿制衡 Anthropic 的权力。\n第4条，2027 年策略手册：随着 AI 技术使用增长，预计将出现更多 AI 监管。随着 AI 技术使用增长，预计 2027 年将出现更多 AI 监管。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2026-12-29（第 10 期）\n> 北京时间 2026-12-29 09:11 · AI 摘要版（候选 22 条）\n\n### 今日最核心\n- **海外丨OpenAI 投资者认为需大幅提高营收才能支撑超万亿美元估值**\n  据英国《金融时报》报道，OpenAI 投资者认为公司若要以超 1 万亿美元估值上市，必须削减成本并证明能靠庞大用户群赚钱。发布时间：2026-12-29 07:39。（12-29 07:39 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/048/825.htm)\n- **国产丨DeepSeek 研究员：现在不能「大睡」；Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元**\n  DeepSeek 研究员发声，同时 Kimi K3.2 Flash 模型 API 已上线，百万输入 2 元。发布时间：2026-12-29 08:36。（12-29 08:36 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiTEFVX3lxTE93WWpxeGdaSEg1cUVVeHlnUzFkaV9Sc1QwWTk4clVHWENsdW5vRXpYSE9XN21PLWJnSWxtS3JCSTdnUTN4Y1h3MXZ4UHA?oc=5)\n- **国产丨IT早报 1229：特朗普称拒签署芯片管制法案；DeepSeek 刘胜与称 AI 明年底强到难以想象**\n  特朗普表示不会签署《出口管制现代化法案》，理由是该法案严重损害中美关系；DeepSeek 研究员刘胜与称 AI 明年底将强到难以想象。发布时间：2026-12-29 07:26。（12-29 07:26 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/048/822.htm)\n- **海外丨OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览**\n  OpenAI 开发者团队宣布 Codex Cloud 新增 iPhone 和 iPad 应用程序实时预览功能，用户可直接在 iPhone 上通过自然语言开发 iOS 应用，现已向 ChatGPT Plus、Pro 和 Business 订阅用户开放。发布时间：2026-12-29 07:07。（12-29 07:07 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/048/818.htm)\n- **海外丨新加坡起诉 Megaspeed 涉嫌非法转移英伟达 AI 芯片**\n  新加坡对 Megaspeed 提起指控，涉嫌非法转移英伟达 AI 芯片。发布时间：2026-12-29 08:16。（12-29 08:16 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMijAJBVV95cUxPS01EOENuc1RYMjJOQWY5ZlVpc205VGJ1LWNfMlJNS0M5am9lTWJKWDhabGxjX1pQTW40aVRaRWx0MWpVdVBIQXdxNHh5b0ViU2NPZ1lJb2FmYmhhMEhINnJBQzJDOWZlN3FPX0I1UUJUdmg0c2QwVlhlck5hYnVJZEMzRmlmbjkwUVY4VVVabzA0RnJBTUNydUtLLTl3bzEtbDBGcXRoVU1ubmkwTmxtckpmLTRYZF9qVlV2MnhBbFFHLWJIZHRMdk5JRkZ5MURnc1NzRFZKaGRzY05GMW1zUTY1TlE5TUlqTWNUMWpra1JFVmp4UnhYdW5mdUpfbU0tNHFSSm9PNTl0dE5U?oc=5)\n\n### 海外大模型\n- **ChatGPT 或将进一步整合 Spotify，有望在对话中支持完整歌曲播放**\n  ChatGPT 正在开发内置 Spotify 音乐播放器，可直接在聊天对话框内收听完整歌曲，配备播放控制按钮、进度条、收藏图标等。发布时间：2026-12-29 06:48。（12-29 06:48 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/048/815.htm)\n- **Claude Code 创始人要求 AI 防止 90% 过去的 Bug，一夜达到 40%**\n  Claude Code 的创始人要求 AI 防止 90% 的过去 Bug，一夜之间达到了 40%。发布时间：2026-12-29 06:21。（12-29 06:21 · Google News · Anthropic/Claude）[原文链接](https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtN1VJUFNvcXFUMG1IX01wa0xQRTkxSDdqOUEycmE0dDJnZGNWUEhFNjdqYkZKQWR1YXhaOWdfMlJzXzZFc1pxRE9WUG40Ny14M1cxLU1mYXlaYmpWd3g4?oc=5)\n- **Anthropic 因 Claude Desktop 面临间谍软件指控**\n  Anthropic 因 Claude Desktop 桌面应用面临间谍软件指控。发布时间：2026-12-29 03:47。（12-29 03:47 · Google News · Anthropic/Claude）[原文链接](https://news.google.com/rss/articles/CBMinAFBVV95cUxQZUdZSjU4cnFWaUFVakQ0TjJNLXlxajlOemVadGxFXzItb0VBd3lKUUZGWHoxc0lMeXg0NlZ4OTQzakZ2TThzcFlSbDN1X0dJV01wcEFRRDFMM3hpYTByRGlBb3VyeGhxSXJETXVQS0k5QlFMYWRwMGk3dkwyaktVY0J6Mksyd1FnSTZKR0N0Q01rZU5nbU9Ic2pCQ1I?oc=5)\n- **Claude Desktop 被曝收集用户计算机信息**\n  Claude Desktop 被曝收集用户计算机相关信息。发布时间：2026-12-29 02:59。（12-29 02:59 · Google News · Anthropic/Claude）[原文链接](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWGtaaTB0LUNObUVRRk5xTnFWT0lkUDU0b0J2c05qelRLcmpjSlN2N25vZFIwYlZEMjZlTldOczRDeFh2Y0piU3pTdVVRNEplR1dkLXAyUlZmLUppV3B2c0s1WnV4X1c1VGFjLTFyRlZXTFZSLUUtZ2hHNl95UE50bUNHcTFMS2g3T25uVjdWbWR1ZEVZYmFxRzZWMk16Q1czaVp3M1pRWWxBQQ?oc=5)\n\n### 国产大模型\n- **DeepSeek 大神：明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己**\n  DeepSeek 研究员表示明年 AI 将强到无法想象，顶尖程序员也在教 AI 替代自己。发布时间：2026-12-29 07:45。（12-29 07:45 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBWNjZTOU1WdGpqSHpydEVuZlhuc21OMmFUTnE1Rjh0aVQ5SkJXYjd6VllGdEh4bExOa3Y4TjNBNks4aE9BWFB3YVhiTGV3WmlrT1R0dzFfZkg?oc=5)\n- **MiniMax M4 AgentX 预览版：960 个会话下达到 136 tok/s**\n  MiniMax M4 AgentX 预览版在 960 个会话下达到 136 tok/s。发布时间：2026-12-29 07:36。（12-29 07:36 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMidkFVX3lxTE00OGc5Y1A1X2xpZjI5REhmeTFSRUJPZzRFd2ZUV0JDak90LTk5VDVvbnRDb0xvRXdwSVlnZTk4Z3BWM19sMk1yM2JhdHRZZExkWGgtN3dVMHVBVjVvWmVoWTFVYTlNTXlVRGx4aTRoWEhrblJjM0E?oc=5)\n- **DeepSeek 研究员刘胜与年终总结：AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程**\n  DeepSeek 研究员刘胜与在年终总结中表示 AI 加速接管算子工作，预计 2027 年人类逐步退出 AI 进化过程。发布时间：2026-12-28 21:54。（12-28 21:54 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiVEFVX3lxTE9KMlVHaHp2aG95eVBVcEotellTUjdfZTY5akcwQ3V2d1hNRDFKY1JwZXVweEp2Y2E5TnhqTDRZTDM5eWVoc1h3QmdGU0FVWS15RFg1Nw?oc=5)\n- **港股智谱跌逾 10%**\n  港股智谱股价跌幅超过 10%。发布时间：2026-12-28 17:50。（12-28 17:50 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yVlBZbC0xc1laVi1Eak5CRlI1Yl95a0JKaGh1VXB2U1VlUnVYalJRYWV4MGRRMF9tYmhqeFNJeUhORjlqdHpibTF4TFd6Nm1nTjNoQktPb2h6YXQ5Y3ZMdQ?oc=5)\n\n### 芯片与巨头动态\n- **SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌**\n  SanDisk、Micron、英伟达和 AMD 芯片股今日盘前下跌。发布时间：2026-12-29 03:56。（12-29 03:56 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMinwFBVV95cUxPd0RURFV5eVZtU2dVVDEtSTZRSV9BXy1RNFI5NlYxRlp6WkNCZThjZXNUUG8tV0VnQ1ZwWmtqaENSenRURGp4eVlHa0NXUWFIZFRlMWZmbW9oSjhuaEVLQk5jaldNbEhoZGhnWGVyTG1XN3BwMURDVTVtNWw5VXl0dXY5WVZIMGxjc2lFcUhBdXlrSFNBOEVsRFRSd3lYU3c?oc=5)\n- **AMD 股票粉丝请标记日历：1 月 1 日**\n  提醒 AMD 股票粉丝标记 1 月 1 日的日历。发布时间：2026-12-29 04:25。（12-29 04:25 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMingFBVV95cUxQSEZyQXk2YUhXMGtSMGtCenNPMTREc0ZBc18wcjVtenRxRWtjV185QUQ5N05CSDF4UUJqR1ZfTm5DNU5XQnN1XzRoVGx3WEJvT1ZtbW5ZUlhkOGJFb1lKbDlBN2VpTExrS1FQM1hQd2Vmbi16TUREVFZBTnF0WE96ZkdONHRyRUFyTHFPZ0QyNFFFR3FUemdEX1hwRm1MUQ?oc=5)\n\n### 政策与安全\n- **David Sacks 长期反对 AI 监管，敦促华盛顿制衡 Anthropic 的权力**\n  长期反对 AI 监管的 David Sacks 敦促华盛顿制衡 Anthropic 的权力。发布时间：2026-12-29 07:31。（12-29 07:31 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMirgFBVV95cUxNXzlFMEc4ODBXZVVsNWxMUUY0U09Sbmxha3BSZWhsQTJFQzBOTWNKTXlDX1ZvT25HZVozVVRxcE9HaWVadXI0cWtlbVJHbTg0LUVYWk1hRXVBal8zdkQ1X0xnRjZfVEU0UU95Sk52QWJrYmhOR1RrMnAyc1paSDlGWEYxcTU2cjlRMjY2VHo0ZGxJdWxrenpvaUNrcUhLTk01c3VIWFRqQzJKMUVLbEE?oc=5)\n- **2027 年策略手册：随着 AI 技术使用增长，预计将出现更多 AI 监管**\n  随着 AI 技术使用增长，预计 2027 年将出现更多 AI 监管。发布时间：2026-12-29 02:12。（12-29 02:12 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMinwFBVV95cUxQU1ljR09yMFBUWUxBTDhOVnQ1akJwX3JCZWFBeVA4VWZUbEx0aFpqTm1DdmY2c2RDV2Z1NFIzSy1qdDNIaF9YN1BhRWFiN3NibDY3bm5idWhPejBjWngyM2tGVkNIMHp2U243WWkzLUVVNU5VVTBoZUZsMXJIdWhmVkRfUDVWNC0zTXc0VXUxS0FsQm5JSV9pbFJ1bEVpSnc?oc=5)";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>
