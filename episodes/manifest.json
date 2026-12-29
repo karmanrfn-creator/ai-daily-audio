@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-30-ep11-51bdda",
+    "date": "2026-12-30",
+    "issue": 11,
+    "title": "每日 AI 与科技早报｜2026-12-30（第 11 期）",
+    "audio_files": [
+      "2026-12-30-ep11-51bdda-core.mp3",
+      "2026-12-30-ep11-51bdda-overseas.mp3",
+      "2026-12-30-ep11-51bdda-domestic.mp3",
+      "2026-12-30-ep11-51bdda-others.mp3"
+    ],
+    "page_file": "2026-12-30-ep11-51bdda.html",
+    "duration_sec": 567,
+    "size_bytes": 3404592,
+    "item_count": 36,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2026-12-29-ep10-93c603",
     "date": "2026-12-29",
     "issue": 10,

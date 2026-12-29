@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2026-12-30（第 11 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 11 期 · 全量 36 条</span>
+    <h1>每日 AI 与科技早报｜2026-12-30（第 11 期）</h1>
+    <div class="meta">日期：2026-12-30 · 分 4 栏 · 总时长约 9:27（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">今日重点</span><span class="ch-meta">5条 · 1:38</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国外新闻</span><span class="ch-meta">7条 · 1:38</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">国内新闻</span><span class="ch-meta">8条 · 2:23</span></button>
+<button class="ch-btn" data-idx="3"><span class="ch-name">其他动态</span><span class="ch-meta">16条 · 3:48</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：今日重点</div>
+    <audio id="player" controls preload="metadata" src="2026-12-30-ep11-51bdda-core.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-core"><h3>今日重点（5条 · 1:38）</h3><p class="script-text">12月30日AI早报，第11期。先听今日重点，共5条。<br>第1条，海外，谷歌 Gemini 测试环境遭入侵，部分模型代码被窃取。谷歌于 2026 年 12 月 24 日至 25 日遭遇网络入侵，攻击者未经授权访问 Gemini 模型独立云端测试环境，窃取 Gemini 4 Hydrogen 和 Carbon 部分模型代码副本。<br>第2条，国产，腾讯推出个人 AI 助手“小元”，已上架应用商店。腾讯元宝团队打造的个人 AI 助手“小元”于 12 月 25 日上架苹果 App Store，安卓版于 12 月 29 日上架小米、华为、vivo 等商店，目前仍需邀请码进入。<br>第3条，海外，多家欧洲企业因美国 AI 供应担忧转向 Mistral 及中国开源模型。在美国政府今夏实施 AI 模型访问限制后，多家欧洲企业开始重新评估对美国闭源 AI 提供商的依赖，转而迁移至法国 Mistral 及中国开源权重模型等非美方案。<br>第4条，海外，英伟达自 2023 年以来最大 AI 初创投资梳理。TechCrunch 梳理了英伟达近年来在 AI 实验室与机器人领域的 100 多家初创公司投资，列出其最大投资案例。<br>第5条，海外，马斯克、扎克伯格、奥尔特曼将出席国会 AI 监管听证。多家媒体报道，三位科技巨头 CEO 将面对国会关于 AI 监管未来的质询。<br>今日重点播报完毕。</p></div>
+<div class="script-block" id="script-overseas"><h3>国外新闻（7条 · 1:38）</h3><p class="script-text">国外新闻，共7条。<br>第1条，谷歌回顾 2026 年 60 项重大公告。谷歌 AI 博客发布 2026 年最大公告汇总，涵盖产品、硬件与 AI 发布。<br>第2条，谷歌发布 2026 年 12 月最新 AI 公告。谷歌公布 12 月最新 AI 新闻，涉及 Gemini Titanium、Nano Banana 3 与 Lyria 4 等模型。<br>第3条，小鹏 CEO 称人形机器人业务利润或超汽车业务。小鹏创始人兼 CEO 何小鹏告诉 TechCrunch，预计人形机器人业务在三到四年内利润将超过汽车业务。<br>第4条，2027 年 AI 使用成本或降低，构建成本或上升。AI 投资者与创始人预测，2027 年智能成本将下降，基础设施整合加剧，前沿实验室定价能力受压。<br>第5条，索尼被指数月利用 PlayStation 个人数据训练 AI。索尼可能在过去数月自动收集 PlayStation 账户个人数据用于 AI 训练，仅在上周才通知用户。<br>第6条，谷歌 Gemini 测试端侧离线对话功能。Android 版 Google 应用 APK 拆解发现，谷歌正筹备 Gemini 端侧离线对话，用户可下载 Gemma 4 模型在无网络环境下生成回复。<br>第7条，Claude 推出办公套件，被指向职场“烂泥化”迈进。Claude 推出类似 Google Docs 的办公套件，允许用户在聊天机器人旁构建可共享文档。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（8条 · 2:23）</h3><p class="script-text">国内新闻，共8条。<br>第1条，华为 MatePad Pro 13.2 2023 等平板获鸿蒙 7.0.0.130 升级。华为旧款平板开启 HarmonyOS 7.0.0.130 SP6 版本升级，带来 AI 快捷栏、小艺帮记跨端同步、笔记胶带、文件标签、轮班制闹钟等功能。<br>第2条，韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方。韩国警方逮捕并移送 30 名涉嫌在美国大学入学考试中有组织作弊的人员，包括留学机构院长、中间人、考生及家长。<br>第3条，华为 Mate X8 获鸿蒙 7.0.0.136 升级，小艺伴随式 AI 上线。华为 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 版本升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。<br>第4条，UP 主用 AI 制作 103 分钟《鬼灭之刃》粉丝电影，因版权被下架。UP 主“AIGC 焦千夜”耗时 5 天用 AI 制作 103 分钟《鬼灭之刃》粉丝自制电影，视频走红后因版权问题在 YouTube/X 被下架，B 站仍可播放。<br>第5条，英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成。Reed 首席执行官警告称，AI 颠覆劳动力市场，过去四年其网站上毕业生岗位从 18 万个骤降至 4 万个。<br>第6条，联想 ThinkBook 六合一 AI PC 概念笔记本曝光。联想 ThinkBook 6-in-1 AI PC 概念机配备双屏双铰链与可拆卸键盘，支持六种使用模式，预计于 CES 2027 联想发布会亮相。<br>第7条，Sand.ai 开源视频模型 MAGI-2，放出全套代码权重。国产视频模型新源 MAGI-2 开源，国产算力正快速适配。<br>第8条，RoboScience 发布 Dodopod 咚咚包机器人开放平台。RoboScience 机器科学发布 Dodopod 咚咚包，号称人人都能创造机器人新玩法，免费开放。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（16条 · 3:48）</h3><p class="script-text">其他动态，共16条。<br><br>【芯片与巨头动态】<br>第1条，英伟达 RTX 40 系列显卡可解锁隐藏 SM，4090 核心数增至 16896 个。开源工具 nv-uefi-unlocker 可启用 Ada Lovelace 架构 GPU 上被屏蔽的流式多处理器，RTX 4080 CUDA 核心数可从 9728 增至 10240 个。<br>第2条，影驰同德 XTR Station 395 桌面 AI 工作站上市，13999 元起。影驰发布两款基于 AMD 锐龙 AI Max+ 395 处理器的桌面 AI 工作站，64GB 版本首发价 13999 元，128GB 版本首发价 25999 元。<br>第3条，华擎 SteamOS 新机将于 CES 2027 首秀，搭载 AMD 锐龙处理器 + RX 9060 XT PRO。华擎宣布将在 CES 2027 展示运行 SteamOS 的客厅 PC，内部搭载 Radeon RX 9060 XT PRO 16GB 显卡，机箱容积 8L。<br>第4条，英伟达面临怀疑论者立法者与谨慎 AI 投资者压力。彭博社报道，英伟达受到怀疑论者立法者和谨慎 AI 投资者的压力。<br>第5条，26 亿美元 AI 股票在 11% 跌幅后反弹，与英伟达有关联。TheStreet 报道，一家与英伟达有关联的 26 亿美元 AI 股票在 11% 跌幅后反弹。<br>第6条，路透社报道，英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦。<br>第7条，英伟达投资者是否应担心 Anthropic 的定制芯片交易。The Motley Fool 探讨 Anthropic 的定制芯片交易是否应让英伟达投资者担忧。<br>第8条，1.62 亿美元芯片丑闻增加英伟达法律烦恼。cheddar.com 报道，一起 1.62 亿美元芯片丑闻增加了英伟达的法律头痛。<br><br>【政策与安全】<br>第9条，国会大科技监管计划指南。民主党在 2026 年中期选举中谈论大科技与 AI 监管，1 月 3 日将有机会将计划付诸行动。<br>第10条，美国公司必须保护“开放权重” AI 免受监管俘获。Hacker News 热度 97 赞，2 条评论，讨论美国公司如何保护开放权重 AI。<br>第11条，AI 高管将被传唤至国会就 AI 安全作证。Gizmodo 报道，AI 高管将被传唤至国会就 AI 安全问题作证。<br>第12条，科技 CEO 将于 2 月出席国会 AI 安全听证。TheDesk.net 报道，科技 CEO 将于 2 月出席国会 AI 安全听证。<br>第13条，终于看到对全国 AI 监管的渴望。华尔街日报报道，终于看到对全国 AI 监管的渴望。<br>第14条，金融时报报道，科技 CEO 将在民主党首场重大 AI 安全听证会上作证。<br>第15条，马斯克、阿莫代、奥尔特曼将面对国会 AI 安全质询。Mediaite 报道，马斯克、阿莫代和奥尔特曼将面对国会 AI 安全质询。<br>第16条，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。San Jose Inside 报道，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2026-12-30（第 11 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2026-12-30 06:30 · AI 摘要版（候选 84 条）</blockquote>
+<h3 style="margin:18px 0 8px;color:#1f2937;">今日最核心</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨谷歌 Gemini 测试环境遭入侵，部分模型代码被窃取</strong><br>谷歌于 2026 年 12 月 24 日至 25 日遭遇网络入侵，攻击者未经授权访问 Gemini 模型独立云端测试环境，窃取 Gemini 4 Hydrogen 和 Carbon 部分模型代码副本。（12-29 22:29 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/424.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨腾讯推出个人 AI 助手“小元”，已上架应用商店</strong><br>腾讯元宝团队打造的个人 AI 助手“小元”于 12 月 25 日上架苹果 App Store，安卓版于 12 月 29 日上架小米、华为、vivo 等商店，目前仍需邀请码进入。（12-29 19:41 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/362.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨多家欧洲企业因美国 AI 供应担忧转向 Mistral 及中国开源模型</strong><br>在美国政府今夏实施 AI 模型访问限制后，多家欧洲企业开始重新评估对美国闭源 AI 提供商的依赖，转而迁移至法国 Mistral 及中国开源权重模型等非美方案。（12-29 20:10 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/389.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨英伟达自 2023 年以来最大 AI 初创投资梳理</strong><br>TechCrunch 梳理了英伟达近年来在 AI 实验室与机器人领域的 100 多家初创公司投资，列出其最大投资案例。（12-30 00:05 · TechCrunch AI；同题信源：Google News · AI 芯片与管制）<a href="https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨马斯克、扎克伯格、奥尔特曼将出席国会 AI 监管听证</strong><br>多家媒体报道，三位科技巨头 CEO 将面对国会关于 AI 监管未来的质询。（12-30 03:01 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQT0lIdEhzSWhwUm1qc0Rxb1lYVnYxVFVPM3l4a0poaGhndXBkNkw3Tk9OSEFCSU5jaEFYN1RvMlQ2Y1R1UWNpV1QtTkF6eUNmczNIbW5IOEV0RzdobHp6N3ZGQzZGMlJUYXJLdGlFWXdHUGJXVmgwUHAyT2hSLWhfQWdzVVJ1YkVrSnRpT25relVaVjUwNWd3dlNPOA?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>谷歌回顾 2026 年 60 项重大公告</strong><br>谷歌 AI 博客发布 2026 年最大公告汇总，涵盖产品、硬件与 AI 发布。（12-29 23:00 · Google AI Blog）<a href="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>谷歌发布 2026 年 12 月最新 AI 公告</strong><br>谷歌公布 12 月最新 AI 新闻，涉及 Gemini Titanium、Nano Banana 3 与 Lyria 4 等模型。（12-29 23:00 · Google AI Blog）<a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>小鹏 CEO 称人形机器人业务利润或超汽车业务</strong><br>小鹏创始人兼 CEO 何小鹏告诉 TechCrunch，预计人形机器人业务在三到四年内利润将超过汽车业务。（12-30 04:15 · TechCrunch AI）<a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>2027 年 AI 使用成本或降低，构建成本或上升</strong><br>AI 投资者与创始人预测，2027 年智能成本将下降，基础设施整合加剧，前沿实验室定价能力受压。（12-29 23:45 · TechCrunch AI）<a href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>索尼被指数月利用 PlayStation 个人数据训练 AI</strong><br>索尼可能在过去数月自动收集 PlayStation 账户个人数据用于 AI 训练，仅在上周才通知用户。（12-29 21:57 · The Verge AI）<a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>谷歌 Gemini 测试端侧离线对话功能</strong><br>Android 版 Google 应用 APK 拆解发现，谷歌正筹备 Gemini 端侧离线对话，用户可下载 Gemma 4 模型在无网络环境下生成回复。（12-29 21:41 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/410.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Claude 推出办公套件，被指向职场“烂泥化”迈进</strong><br>Claude 推出类似 Google Docs 的办公套件，允许用户在聊天机器人旁构建可共享文档。（12-29 21:00 · The Verge AI；同题信源：Google News · Anthropic/Claude）<a href="https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>华为 MatePad Pro 13.2 2023 等平板获鸿蒙 7.0.0.130 升级</strong><br>华为旧款平板开启 HarmonyOS 7.0.0.130 SP6 版本升级，带来 AI 快捷栏、小艺帮记跨端同步、笔记胶带、文件标签、轮班制闹钟等功能。（12-29 23:59 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/437.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方</strong><br>韩国警方逮捕并移送 30 名涉嫌在美国大学入学考试中有组织作弊的人员，包括留学机构院长、中间人、考生及家长。（12-29 22:43 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/427.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>华为 Mate X8 获鸿蒙 7.0.0.136 升级，小艺伴随式 AI 上线</strong><br>华为 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 版本升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。（12-29 22:06 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/417.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>UP 主用 AI 制作 103 分钟《鬼灭之刃》粉丝电影，因版权被下架</strong><br>UP 主“AIGC 焦千夜”耗时 5 天用 AI 制作 103 分钟《鬼灭之刃》粉丝自制电影，视频走红后因版权问题在 YouTube/X 被下架，B 站仍可播放。（12-29 22:00 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/416.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成</strong><br>Reed 首席执行官警告称，AI 颠覆劳动力市场，过去四年其网站上毕业生岗位从 18 万个骤降至 4 万个。（12-29 19:29 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/359.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>联想 ThinkBook 六合一 AI PC 概念笔记本曝光</strong><br>联想 ThinkBook 6-in-1 AI PC 概念机配备双屏双铰链与可拆卸键盘，支持六种使用模式，预计于 CES 2027 联想发布会亮相。（12-29 19:19 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/356.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Sand.ai 开源视频模型 MAGI-2，放出全套代码权重</strong><br>国产视频模型新源 MAGI-2 开源，国产算力正快速适配。（12-29 14:47 · 量子位）<a href="https://www.qbitai.com/2026/12/520025.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>RoboScience 发布 Dodopod 咚咚包机器人开放平台</strong><br>RoboScience 机器科学发布 Dodopod 咚咚包，号称人人都能创造机器人新玩法，免费开放。（12-29 11:17 · 量子位）<a href="https://www.qbitai.com/2026/12/519999.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>英伟达 RTX 40 系列显卡可解锁隐藏 SM，4090 核心数增至 16896 个</strong><br>开源工具 nv-uefi-unlocker 可启用 Ada Lovelace 架构 GPU 上被屏蔽的流式多处理器，RTX 4080 CUDA 核心数可从 9728 增至 10240 个。（12-29 21:15 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/406.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>影驰同德 XTR Station 395 桌面 AI 工作站上市，13999 元起</strong><br>影驰发布两款基于 AMD 锐龙 AI Max+ 395 处理器的桌面 AI 工作站，64GB 版本首发价 13999 元，128GB 版本首发价 25999 元。（12-29 19:44 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/372.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>华擎 SteamOS 新机将于 CES 2027 首秀，搭载 AMD 锐龙处理器 + RX 9060 XT PRO</strong><br>华擎宣布将在 CES 2027 展示运行 SteamOS 的客厅 PC，内部搭载 Radeon RX 9060 XT PRO 16GB 显卡，机箱容积 8L。（12-29 19:14 · IT之家 AI 精选）<a href="https://www.ithome.com/1/049/353.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>英伟达面临怀疑论者立法者与谨慎 AI 投资者压力</strong><br>彭博社报道，英伟达受到怀疑论者立法者和谨慎 AI 投资者的压力。（12-30 05:03 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPS2lCdDFmYkY0aFRUNURzUWo2dTFTVHAyeTdKOUd0Q3pWSFpUOXZpYmV1MG1YeVBUTlRCRnFhX1I4eFRPSUJlRlZYeDM4ZXRTM2NXOUdwcGwySFlESUwzWkxEalpKNjVqS1U2QXN4Q0pjZzVOTHpSa2VBckdjV1djTDEtYWhreUFFQkdBWF9YOGt1RWhERDNiSTJaWUJDYWl6ZjRWWTVfWXg4b3V4MVVSTGc1RWpIUHlsMDdVTW9HQm42VHBFUEE?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>26 亿美元 AI 股票在 11% 跌幅后反弹，与英伟达有关联</strong><br>TheStreet 报道，一家与英伟达有关联的 26 亿美元 AI 股票在 11% 跌幅后反弹。（12-30 04:07 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxORHRKTkV3VTdLcDB4WUg0ZDA3eGtaQXh6aTdhTUJxMTRlX2xhNWVvZ2lYZFN6dzlXYlpYRlBadFF4VGxzZlhDdm9nUDBJSGlMYkxXLXE1YWc2QldLU1VsRmZrbTFUUU1yMThOVF9YUjBmZlhuaWZtTFl1SDE4ZTNYb1NkT3ZTNk1UTU5XMEJJOFFfVldzUDc0bkZXWllXOVU?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦</strong><br>路透社报道，英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦。（12-30 03:41 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUxBTk42UXJ6aEpXQVY2VEZwU1JreHNsaGZRUkt3MG8tSUNBTEZVOGZJOGFWSnllZTItYkhyLXdKZXpjSHVTdHUzQ2RNUVNOaGFKVUJKMHhna21WUU9QM0k3TVhCbDV1UU14SHR6RHZ6RVdJakpWSFBEZUxCMVg5X3dFU2syajRSZlE3QVFtZ2UyQm1fa3VzUFkwTXM?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>英伟达投资者是否应担心 Anthropic 的定制芯片交易</strong><br>The Motley Fool 探讨 Anthropic 的定制芯片交易是否应让英伟达投资者担忧。（12-30 03:39 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOaTVRcF80TkNMVEdSamdUUmNOS1Q0WF9HRlotSFU1UlV3SG1BaDlMc1RHZ01mYmFzVFQxa3BEOURrdmVuVGpqSzdLeE9YcXZGQjhxUVJaZjRIdHZSd0ZvRFhLNTJ5YmJjMEQxTnpCSEtTSTNZX1poWF9VT0N3RllIZXFUaDBsM2ZfSG9USDd0SEZnU3o1SERReW40MzFaLWNYVC1Dc243UkJkdFJNMG5uR3pR?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>1.62 亿美元芯片丑闻增加英伟达法律烦恼</strong><br>cheddar.com 报道，一起 1.62 亿美元芯片丑闻增加了英伟达的法律头痛。（12-30 02:14 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzE3M0VSaXBTbEJCNFdacm5EYkNNS190UjJzSjNFVkpJTFpsc3BuUDFRdlVWQ3NFX0tGRHZGakdZM2h2TE9MdEt6Um5BcVdUVDc3QUlIRDI4SjJ4ZTNrMjBObU51NWUtOEU1YTQxN1Z6eHZNQUEyVUZVUkhROHhqQUQ0c25qQWEweDJj?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>国会大科技监管计划指南</strong><br>民主党在 2026 年中期选举中谈论大科技与 AI 监管，1 月 3 日将有机会将计划付诸行动。（12-29 21:00 · The Verge AI）<a href="https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>美国公司必须保护“开放权重” AI 免受监管俘获</strong><br>Hacker News 热度 97 赞，2 条评论，讨论美国公司如何保护开放权重 AI。（12-29 07:38 · Hacker News）<a href="https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AI 高管将被传唤至国会就 AI 安全作证</strong><br>Gizmodo 报道，AI 高管将被传唤至国会就 AI 安全问题作证。（12-30 04:45 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNZnRmcHBIRVdHZEU4cW1JeDk1akNmNWZwWVhNemdNVXNSSmkya1Q4dURPM1JHVmZ2eXFaT1RMTlJJcm5NZmZVQ2xQaEpPbXAya254WHRCcUZ1ZzAzTmVmcHpzS0NpeGstRkJZcmIyWTZjSmFZTS1obmZaM3k0cFhnNDVkN3ZfMVdSM3RBcV9MeEJZNEhwek1ETkFJZTN3NU0?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>科技 CEO 将于 2 月出席国会 AI 安全听证</strong><br>TheDesk.net 报道，科技 CEO 将于 2 月出席国会 AI 安全听证。（12-30 02:58 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE84YjA4ZjNIdk5SUmsyVkVGdHM1NUE1ZVRQdzFFNkxmcEhZbjFzNHJnaDVqMzl3WldvU3ZmYTdOQVhHSm1KcEE3WGtSblY4TWlQOGxnakY1ZjJUV3JuNEdJanVlVnZ3SE15bWV0WE1lSzRubTFwdElrVmUtZkdtT0U?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>终于看到对全国 AI 监管的渴望</strong><br>华尔街日报报道，终于看到对全国 AI 监管的渴望。（12-30 02:25 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1TdGVFY2l3Yml4MHU1d1VmMlN0UXZKX0Y1R2xxQWZuMXpCaDBiUTB4SzdHWmRyWU5LdEJOU3hoRlp3WjNSQWRsLVlhUEFXckhPblRRNWVqY1NkQXA3YlpDTUFjY21qaXlVdzVrYUhHUmJGRTNBa2Nz?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>科技 CEO 将在民主党首场重大 AI 安全听证会上作证</strong><br>金融时报报道，科技 CEO 将在民主党首场重大 AI 安全听证会上作证。（12-30 02:15 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNa21lc3NqQ1VmWjdqUThSbnp1eXZXM3Y2ajJpTklvbnZYY0NaTXVpMkF0VUpaeGNaRzJHSE85WDZRWlo5Qmt3UnFxSDVEQ1ZLVTBCQlJRaDRqNmRNVHp4Z2RCWEJWcTc5RzRlME5iWGJaQ1R0eGRldXByNE5zamZGNGhzMWc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>马斯克、阿莫代、奥尔特曼将面对国会 AI 安全质询</strong><br>Mediaite 报道，马斯克、阿莫代和奥尔特曼将面对国会 AI 安全质询。（12-30 01:35 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNOXVYemJIVWpQaGt1cERjUHF2RnZvT1JhYWtDR0Y4Q1J5NFlqbVNrU04wczM1Q0cwUFQ1OVlBUy1wMXdjRjZaQ0pac3hUR1pDSTByU2k1S3hQVE93bTFoVUtlQlVSZ3B2UGFnOVRDS1REalVHWVR5ZkVzQnBRa3RvT3JJTzYzYWd3Q1pZZlZZX0NLeUwwYW4zazR1X0U5a3pXU29WRkZRc0tWbzZEdEo5VVRGenkyZw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护</strong><br>San Jose Inside 报道，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。（12-30 01:22 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ3JlTXFVSDVpc2lVc3k0STB2QXZqLWRXVDBNbmk0SnhhVVRRVEozbFZlangxNGlOemxBSUk0T2tZZVFJaHhZZm54WExZeEdmQUdIRjVoa3BGNXpvWEhLUDhsYkk4RGRleW5oTjBsS3EyYkVjemFMTnJ2cDF6NElmS3NxM3JiOWs1MjhHRmlYRUJremdTckZvb0hxMmxXQWFNcHBDaDNEa2lBS0NRMmFZQWVYa25JYnBSSVJQdUE0bDc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "core", "label": "今日重点", "item_count": 5, "file": "2026-12-30-ep11-51bdda-core.mp3", "duration": "1:38", "script": "12月30日AI早报，第11期。先听今日重点，共5条。\n第1条，海外，谷歌 Gemini 测试环境遭入侵，部分模型代码被窃取。谷歌于 2026 年 12 月 24 日至 25 日遭遇网络入侵，攻击者未经授权访问 Gemini 模型独立云端测试环境，窃取 Gemini 4 Hydrogen 和 Carbon 部分模型代码副本。\n第2条，国产，腾讯推出个人 AI 助手“小元”，已上架应用商店。腾讯元宝团队打造的个人 AI 助手“小元”于 12 月 25 日上架苹果 App Store，安卓版于 12 月 29 日上架小米、华为、vivo 等商店，目前仍需邀请码进入。\n第3条，海外，多家欧洲企业因美国 AI 供应担忧转向 Mistral 及中国开源模型。在美国政府今夏实施 AI 模型访问限制后，多家欧洲企业开始重新评估对美国闭源 AI 提供商的依赖，转而迁移至法国 Mistral 及中国开源权重模型等非美方案。\n第4条，海外，英伟达自 2023 年以来最大 AI 初创投资梳理。TechCrunch 梳理了英伟达近年来在 AI 实验室与机器人领域的 100 多家初创公司投资，列出其最大投资案例。\n第5条，海外，马斯克、扎克伯格、奥尔特曼将出席国会 AI 监管听证。多家媒体报道，三位科技巨头 CEO 将面对国会关于 AI 监管未来的质询。\n今日重点播报完毕。"}, {"key": "overseas", "label": "国外新闻", "item_count": 7, "file": "2026-12-30-ep11-51bdda-overseas.mp3", "duration": "1:38", "script": "国外新闻，共7条。\n第1条，谷歌回顾 2026 年 60 项重大公告。谷歌 AI 博客发布 2026 年最大公告汇总，涵盖产品、硬件与 AI 发布。\n第2条，谷歌发布 2026 年 12 月最新 AI 公告。谷歌公布 12 月最新 AI 新闻，涉及 Gemini Titanium、Nano Banana 3 与 Lyria 4 等模型。\n第3条，小鹏 CEO 称人形机器人业务利润或超汽车业务。小鹏创始人兼 CEO 何小鹏告诉 TechCrunch，预计人形机器人业务在三到四年内利润将超过汽车业务。\n第4条，2027 年 AI 使用成本或降低，构建成本或上升。AI 投资者与创始人预测，2027 年智能成本将下降，基础设施整合加剧，前沿实验室定价能力受压。\n第5条，索尼被指数月利用 PlayStation 个人数据训练 AI。索尼可能在过去数月自动收集 PlayStation 账户个人数据用于 AI 训练，仅在上周才通知用户。\n第6条，谷歌 Gemini 测试端侧离线对话功能。Android 版 Google 应用 APK 拆解发现，谷歌正筹备 Gemini 端侧离线对话，用户可下载 Gemma 4 模型在无网络环境下生成回复。\n第7条，Claude 推出办公套件，被指向职场“烂泥化”迈进。Claude 推出类似 Google Docs 的办公套件，允许用户在聊天机器人旁构建可共享文档。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 8, "file": "2026-12-30-ep11-51bdda-domestic.mp3", "duration": "2:23", "script": "国内新闻，共8条。\n第1条，华为 MatePad Pro 13.2 2023 等平板获鸿蒙 7.0.0.130 升级。华为旧款平板开启 HarmonyOS 7.0.0.130 SP6 版本升级，带来 AI 快捷栏、小艺帮记跨端同步、笔记胶带、文件标签、轮班制闹钟等功能。\n第2条，韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方。韩国警方逮捕并移送 30 名涉嫌在美国大学入学考试中有组织作弊的人员，包括留学机构院长、中间人、考生及家长。\n第3条，华为 Mate X8 获鸿蒙 7.0.0.136 升级，小艺伴随式 AI 上线。华为 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 版本升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。\n第4条，UP 主用 AI 制作 103 分钟《鬼灭之刃》粉丝电影，因版权被下架。UP 主“AIGC 焦千夜”耗时 5 天用 AI 制作 103 分钟《鬼灭之刃》粉丝自制电影，视频走红后因版权问题在 YouTube/X 被下架，B 站仍可播放。\n第5条，英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成。Reed 首席执行官警告称，AI 颠覆劳动力市场，过去四年其网站上毕业生岗位从 18 万个骤降至 4 万个。\n第6条，联想 ThinkBook 六合一 AI PC 概念笔记本曝光。联想 ThinkBook 6-in-1 AI PC 概念机配备双屏双铰链与可拆卸键盘，支持六种使用模式，预计于 CES 2027 联想发布会亮相。\n第7条，Sand.ai 开源视频模型 MAGI-2，放出全套代码权重。国产视频模型新源 MAGI-2 开源，国产算力正快速适配。\n第8条，RoboScience 发布 Dodopod 咚咚包机器人开放平台。RoboScience 机器科学发布 Dodopod 咚咚包，号称人人都能创造机器人新玩法，免费开放。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 16, "file": "2026-12-30-ep11-51bdda-others.mp3", "duration": "3:48", "script": "其他动态，共16条。\n\n【芯片与巨头动态】\n第1条，英伟达 RTX 40 系列显卡可解锁隐藏 SM，4090 核心数增至 16896 个。开源工具 nv-uefi-unlocker 可启用 Ada Lovelace 架构 GPU 上被屏蔽的流式多处理器，RTX 4080 CUDA 核心数可从 9728 增至 10240 个。\n第2条，影驰同德 XTR Station 395 桌面 AI 工作站上市，13999 元起。影驰发布两款基于 AMD 锐龙 AI Max+ 395 处理器的桌面 AI 工作站，64GB 版本首发价 13999 元，128GB 版本首发价 25999 元。\n第3条，华擎 SteamOS 新机将于 CES 2027 首秀，搭载 AMD 锐龙处理器 + RX 9060 XT PRO。华擎宣布将在 CES 2027 展示运行 SteamOS 的客厅 PC，内部搭载 Radeon RX 9060 XT PRO 16GB 显卡，机箱容积 8L。\n第4条，英伟达面临怀疑论者立法者与谨慎 AI 投资者压力。彭博社报道，英伟达受到怀疑论者立法者和谨慎 AI 投资者的压力。\n第5条，26 亿美元 AI 股票在 11% 跌幅后反弹，与英伟达有关联。TheStreet 报道，一家与英伟达有关联的 26 亿美元 AI 股票在 11% 跌幅后反弹。\n第6条，路透社报道，英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦。\n第7条，英伟达投资者是否应担心 Anthropic 的定制芯片交易。The Motley Fool 探讨 Anthropic 的定制芯片交易是否应让英伟达投资者担忧。\n第8条，1.62 亿美元芯片丑闻增加英伟达法律烦恼。cheddar.com 报道，一起 1.62 亿美元芯片丑闻增加了英伟达的法律头痛。\n\n【政策与安全】\n第9条，国会大科技监管计划指南。民主党在 2026 年中期选举中谈论大科技与 AI 监管，1 月 3 日将有机会将计划付诸行动。\n第10条，美国公司必须保护“开放权重” AI 免受监管俘获。Hacker News 热度 97 赞，2 条评论，讨论美国公司如何保护开放权重 AI。\n第11条，AI 高管将被传唤至国会就 AI 安全作证。Gizmodo 报道，AI 高管将被传唤至国会就 AI 安全问题作证。\n第12条，科技 CEO 将于 2 月出席国会 AI 安全听证。TheDesk.net 报道，科技 CEO 将于 2 月出席国会 AI 安全听证。\n第13条，终于看到对全国 AI 监管的渴望。华尔街日报报道，终于看到对全国 AI 监管的渴望。\n第14条，金融时报报道，科技 CEO 将在民主党首场重大 AI 安全听证会上作证。\n第15条，马斯克、阿莫代、奥尔特曼将面对国会 AI 安全质询。Mediaite 报道，马斯克、阿莫代和奥尔特曼将面对国会 AI 安全质询。\n第16条，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。San Jose Inside 报道，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【今日重点】\n12月30日AI早报，第11期。先听今日重点，共5条。\n第1条，海外，谷歌 Gemini 测试环境遭入侵，部分模型代码被窃取。谷歌于 2026 年 12 月 24 日至 25 日遭遇网络入侵，攻击者未经授权访问 Gemini 模型独立云端测试环境，窃取 Gemini 4 Hydrogen 和 Carbon 部分模型代码副本。\n第2条，国产，腾讯推出个人 AI 助手“小元”，已上架应用商店。腾讯元宝团队打造的个人 AI 助手“小元”于 12 月 25 日上架苹果 App Store，安卓版于 12 月 29 日上架小米、华为、vivo 等商店，目前仍需邀请码进入。\n第3条，海外，多家欧洲企业因美国 AI 供应担忧转向 Mistral 及中国开源模型。在美国政府今夏实施 AI 模型访问限制后，多家欧洲企业开始重新评估对美国闭源 AI 提供商的依赖，转而迁移至法国 Mistral 及中国开源权重模型等非美方案。\n第4条，海外，英伟达自 2023 年以来最大 AI 初创投资梳理。TechCrunch 梳理了英伟达近年来在 AI 实验室与机器人领域的 100 多家初创公司投资，列出其最大投资案例。\n第5条，海外，马斯克、扎克伯格、奥尔特曼将出席国会 AI 监管听证。多家媒体报道，三位科技巨头 CEO 将面对国会关于 AI 监管未来的质询。\n今日重点播报完毕。\n\n【国外新闻】\n国外新闻，共7条。\n第1条，谷歌回顾 2026 年 60 项重大公告。谷歌 AI 博客发布 2026 年最大公告汇总，涵盖产品、硬件与 AI 发布。\n第2条，谷歌发布 2026 年 12 月最新 AI 公告。谷歌公布 12 月最新 AI 新闻，涉及 Gemini Titanium、Nano Banana 3 与 Lyria 4 等模型。\n第3条，小鹏 CEO 称人形机器人业务利润或超汽车业务。小鹏创始人兼 CEO 何小鹏告诉 TechCrunch，预计人形机器人业务在三到四年内利润将超过汽车业务。\n第4条，2027 年 AI 使用成本或降低，构建成本或上升。AI 投资者与创始人预测，2027 年智能成本将下降，基础设施整合加剧，前沿实验室定价能力受压。\n第5条，索尼被指数月利用 PlayStation 个人数据训练 AI。索尼可能在过去数月自动收集 PlayStation 账户个人数据用于 AI 训练，仅在上周才通知用户。\n第6条，谷歌 Gemini 测试端侧离线对话功能。Android 版 Google 应用 APK 拆解发现，谷歌正筹备 Gemini 端侧离线对话，用户可下载 Gemma 4 模型在无网络环境下生成回复。\n第7条，Claude 推出办公套件，被指向职场“烂泥化”迈进。Claude 推出类似 Google Docs 的办公套件，允许用户在聊天机器人旁构建可共享文档。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共8条。\n第1条，华为 MatePad Pro 13.2 2023 等平板获鸿蒙 7.0.0.130 升级。华为旧款平板开启 HarmonyOS 7.0.0.130 SP6 版本升级，带来 AI 快捷栏、小艺帮记跨端同步、笔记胶带、文件标签、轮班制闹钟等功能。\n第2条，韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方。韩国警方逮捕并移送 30 名涉嫌在美国大学入学考试中有组织作弊的人员，包括留学机构院长、中间人、考生及家长。\n第3条，华为 Mate X8 获鸿蒙 7.0.0.136 升级，小艺伴随式 AI 上线。华为 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 版本升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。\n第4条，UP 主用 AI 制作 103 分钟《鬼灭之刃》粉丝电影，因版权被下架。UP 主“AIGC 焦千夜”耗时 5 天用 AI 制作 103 分钟《鬼灭之刃》粉丝自制电影，视频走红后因版权问题在 YouTube/X 被下架，B 站仍可播放。\n第5条，英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成。Reed 首席执行官警告称，AI 颠覆劳动力市场，过去四年其网站上毕业生岗位从 18 万个骤降至 4 万个。\n第6条，联想 ThinkBook 六合一 AI PC 概念笔记本曝光。联想 ThinkBook 6-in-1 AI PC 概念机配备双屏双铰链与可拆卸键盘，支持六种使用模式，预计于 CES 2027 联想发布会亮相。\n第7条，Sand.ai 开源视频模型 MAGI-2，放出全套代码权重。国产视频模型新源 MAGI-2 开源，国产算力正快速适配。\n第8条，RoboScience 发布 Dodopod 咚咚包机器人开放平台。RoboScience 机器科学发布 Dodopod 咚咚包，号称人人都能创造机器人新玩法，免费开放。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共16条。\n\n【芯片与巨头动态】\n第1条，英伟达 RTX 40 系列显卡可解锁隐藏 SM，4090 核心数增至 16896 个。开源工具 nv-uefi-unlocker 可启用 Ada Lovelace 架构 GPU 上被屏蔽的流式多处理器，RTX 4080 CUDA 核心数可从 9728 增至 10240 个。\n第2条，影驰同德 XTR Station 395 桌面 AI 工作站上市，13999 元起。影驰发布两款基于 AMD 锐龙 AI Max+ 395 处理器的桌面 AI 工作站，64GB 版本首发价 13999 元，128GB 版本首发价 25999 元。\n第3条，华擎 SteamOS 新机将于 CES 2027 首秀，搭载 AMD 锐龙处理器 + RX 9060 XT PRO。华擎宣布将在 CES 2027 展示运行 SteamOS 的客厅 PC，内部搭载 Radeon RX 9060 XT PRO 16GB 显卡，机箱容积 8L。\n第4条，英伟达面临怀疑论者立法者与谨慎 AI 投资者压力。彭博社报道，英伟达受到怀疑论者立法者和谨慎 AI 投资者的压力。\n第5条，26 亿美元 AI 股票在 11% 跌幅后反弹，与英伟达有关联。TheStreet 报道，一家与英伟达有关联的 26 亿美元 AI 股票在 11% 跌幅后反弹。\n第6条，路透社报道，英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦。\n第7条，英伟达投资者是否应担心 Anthropic 的定制芯片交易。The Motley Fool 探讨 Anthropic 的定制芯片交易是否应让英伟达投资者担忧。\n第8条，1.62 亿美元芯片丑闻增加英伟达法律烦恼。cheddar.com 报道，一起 1.62 亿美元芯片丑闻增加了英伟达的法律头痛。\n\n【政策与安全】\n第9条，国会大科技监管计划指南。民主党在 2026 年中期选举中谈论大科技与 AI 监管，1 月 3 日将有机会将计划付诸行动。\n第10条，美国公司必须保护“开放权重” AI 免受监管俘获。Hacker News 热度 97 赞，2 条评论，讨论美国公司如何保护开放权重 AI。\n第11条，AI 高管将被传唤至国会就 AI 安全作证。Gizmodo 报道，AI 高管将被传唤至国会就 AI 安全问题作证。\n第12条，科技 CEO 将于 2 月出席国会 AI 安全听证。TheDesk.net 报道，科技 CEO 将于 2 月出席国会 AI 安全听证。\n第13条，终于看到对全国 AI 监管的渴望。华尔街日报报道，终于看到对全国 AI 监管的渴望。\n第14条，金融时报报道，科技 CEO 将在民主党首场重大 AI 安全听证会上作证。\n第15条，马斯克、阿莫代、奥尔特曼将面对国会 AI 安全质询。Mediaite 报道，马斯克、阿莫代和奥尔特曼将面对国会 AI 安全质询。\n第16条，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。San Jose Inside 报道，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2026-12-30（第 11 期）\n> 北京时间 2026-12-30 06:30 · AI 摘要版（候选 84 条）\n\n### 今日最核心\n- **海外丨谷歌 Gemini 测试环境遭入侵，部分模型代码被窃取**\n  谷歌于 2026 年 12 月 24 日至 25 日遭遇网络入侵，攻击者未经授权访问 Gemini 模型独立云端测试环境，窃取 Gemini 4 Hydrogen 和 Carbon 部分模型代码副本。（12-29 22:29 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/424.htm)\n- **国产丨腾讯推出个人 AI 助手“小元”，已上架应用商店**\n  腾讯元宝团队打造的个人 AI 助手“小元”于 12 月 25 日上架苹果 App Store，安卓版于 12 月 29 日上架小米、华为、vivo 等商店，目前仍需邀请码进入。（12-29 19:41 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/362.htm)\n- **海外丨多家欧洲企业因美国 AI 供应担忧转向 Mistral 及中国开源模型**\n  在美国政府今夏实施 AI 模型访问限制后，多家欧洲企业开始重新评估对美国闭源 AI 提供商的依赖，转而迁移至法国 Mistral 及中国开源权重模型等非美方案。（12-29 20:10 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/389.htm)\n- **海外丨英伟达自 2023 年以来最大 AI 初创投资梳理**\n  TechCrunch 梳理了英伟达近年来在 AI 实验室与机器人领域的 100 多家初创公司投资，列出其最大投资案例。（12-30 00:05 · TechCrunch AI；同题信源：Google News · AI 芯片与管制）[原文链接](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/)\n- **海外丨马斯克、扎克伯格、奥尔特曼将出席国会 AI 监管听证**\n  多家媒体报道，三位科技巨头 CEO 将面对国会关于 AI 监管未来的质询。（12-30 03:01 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMimwFBVV95cUxQT0lIdEhzSWhwUm1qc0Rxb1lYVnYxVFVPM3l4a0poaGhndXBkNkw3Tk9OSEFCSU5jaEFYN1RvMlQ2Y1R1UWNpV1QtTkF6eUNmczNIbW5IOEV0RzdobHp6N3ZGQzZGMlJUYXJLdGlFWXdHUGJXVmgwUHAyT2hSLWhfQWdzVVJ1YkVrSnRpT25relVaVjUwNWd3dlNPOA?oc=5)\n\n### 海外大模型\n- **谷歌回顾 2026 年 60 项重大公告**\n  谷歌 AI 博客发布 2026 年最大公告汇总，涵盖产品、硬件与 AI 发布。（12-29 23:00 · Google AI Blog）[原文链接](https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/)\n- **谷歌发布 2026 年 12 月最新 AI 公告**\n  谷歌公布 12 月最新 AI 新闻，涉及 Gemini Titanium、Nano Banana 3 与 Lyria 4 等模型。（12-29 23:00 · Google AI Blog）[原文链接](https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/)\n- **小鹏 CEO 称人形机器人业务利润或超汽车业务**\n  小鹏创始人兼 CEO 何小鹏告诉 TechCrunch，预计人形机器人业务在三到四年内利润将超过汽车业务。（12-30 04:15 · TechCrunch AI）[原文链接](https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/)\n- **2027 年 AI 使用成本或降低，构建成本或上升**\n  AI 投资者与创始人预测，2027 年智能成本将下降，基础设施整合加剧，前沿实验室定价能力受压。（12-29 23:45 · TechCrunch AI）[原文链接](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/)\n- **索尼被指数月利用 PlayStation 个人数据训练 AI**\n  索尼可能在过去数月自动收集 PlayStation 账户个人数据用于 AI 训练，仅在上周才通知用户。（12-29 21:57 · The Verge AI）[原文链接](https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training)\n- **谷歌 Gemini 测试端侧离线对话功能**\n  Android 版 Google 应用 APK 拆解发现，谷歌正筹备 Gemini 端侧离线对话，用户可下载 Gemma 4 模型在无网络环境下生成回复。（12-29 21:41 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/410.htm)\n- **Claude 推出办公套件，被指向职场“烂泥化”迈进**\n  Claude 推出类似 Google Docs 的办公套件，允许用户在聊天机器人旁构建可共享文档。（12-29 21:00 · The Verge AI；同题信源：Google News · Anthropic/Claude）[原文链接](https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop)\n\n### 国产大模型\n- **华为 MatePad Pro 13.2 2023 等平板获鸿蒙 7.0.0.130 升级**\n  华为旧款平板开启 HarmonyOS 7.0.0.130 SP6 版本升级，带来 AI 快捷栏、小艺帮记跨端同步、笔记胶带、文件标签、轮班制闹钟等功能。（12-29 23:59 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/437.htm)\n- **韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方**\n  韩国警方逮捕并移送 30 名涉嫌在美国大学入学考试中有组织作弊的人员，包括留学机构院长、中间人、考生及家长。（12-29 22:43 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/427.htm)\n- **华为 Mate X8 获鸿蒙 7.0.0.136 升级，小艺伴随式 AI 上线**\n  华为 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 版本升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。（12-29 22:06 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/417.htm)\n- **UP 主用 AI 制作 103 分钟《鬼灭之刃》粉丝电影，因版权被下架**\n  UP 主“AIGC 焦千夜”耗时 5 天用 AI 制作 103 分钟《鬼灭之刃》粉丝自制电影，视频走红后因版权问题在 YouTube/X 被下架，B 站仍可播放。（12-29 22:00 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/416.htm)\n- **英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成**\n  Reed 首席执行官警告称，AI 颠覆劳动力市场，过去四年其网站上毕业生岗位从 18 万个骤降至 4 万个。（12-29 19:29 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/359.htm)\n- **联想 ThinkBook 六合一 AI PC 概念笔记本曝光**\n  联想 ThinkBook 6-in-1 AI PC 概念机配备双屏双铰链与可拆卸键盘，支持六种使用模式，预计于 CES 2027 联想发布会亮相。（12-29 19:19 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/356.htm)\n- **Sand.ai 开源视频模型 MAGI-2，放出全套代码权重**\n  国产视频模型新源 MAGI-2 开源，国产算力正快速适配。（12-29 14:47 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520025.html)\n- **RoboScience 发布 Dodopod 咚咚包机器人开放平台**\n  RoboScience 机器科学发布 Dodopod 咚咚包，号称人人都能创造机器人新玩法，免费开放。（12-29 11:17 · 量子位）[原文链接](https://www.qbitai.com/2026/12/519999.html)\n\n### 芯片与巨头动态\n- **英伟达 RTX 40 系列显卡可解锁隐藏 SM，4090 核心数增至 16896 个**\n  开源工具 nv-uefi-unlocker 可启用 Ada Lovelace 架构 GPU 上被屏蔽的流式多处理器，RTX 4080 CUDA 核心数可从 9728 增至 10240 个。（12-29 21:15 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/406.htm)\n- **影驰同德 XTR Station 395 桌面 AI 工作站上市，13999 元起**\n  影驰发布两款基于 AMD 锐龙 AI Max+ 395 处理器的桌面 AI 工作站，64GB 版本首发价 13999 元，128GB 版本首发价 25999 元。（12-29 19:44 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/372.htm)\n- **华擎 SteamOS 新机将于 CES 2027 首秀，搭载 AMD 锐龙处理器 + RX 9060 XT PRO**\n  华擎宣布将在 CES 2027 展示运行 SteamOS 的客厅 PC，内部搭载 Radeon RX 9060 XT PRO 16GB 显卡，机箱容积 8L。（12-29 19:14 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/049/353.htm)\n- **英伟达面临怀疑论者立法者与谨慎 AI 投资者压力**\n  彭博社报道，英伟达受到怀疑论者立法者和谨慎 AI 投资者的压力。（12-30 05:03 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMixgFBVV95cUxPS2lCdDFmYkY0aFRUNURzUWo2dTFTVHAyeTdKOUd0Q3pWSFpUOXZpYmV1MG1YeVBUTlRCRnFhX1I4eFRPSUJlRlZYeDM4ZXRTM2NXOUdwcGwySFlESUwzWkxEalpKNjVqS1U2QXN4Q0pjZzVOTHpSa2VBckdjV1djTDEtYWhreUFFQkdBWF9YOGt1RWhERDNiSTJaWUJDYWl6ZjRWWTVfWXg4b3V4MVVSTGc1RWpIUHlsMDdVTW9HQm42VHBFUEE?oc=5)\n- **26 亿美元 AI 股票在 11% 跌幅后反弹，与英伟达有关联**\n  TheStreet 报道，一家与英伟达有关联的 26 亿美元 AI 股票在 11% 跌幅后反弹。（12-30 04:07 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMinwFBVV95cUxORHRKTkV3VTdLcDB4WUg0ZDA3eGtaQXh6aTdhTUJxMTRlX2xhNWVvZ2lYZFN6dzlXYlpYRlBadFF4VGxzZlhDdm9nUDBJSGlMYkxXLXE1YWc2QldLU1VsRmZrbTFUUU1yMThOVF9YUjBmZlhuaWZtTFl1SDE4ZTNYb1NkT3ZTNk1UTU5XMEJJOFFfVldzUDc0bkZXWllXOVU?oc=5)\n- **英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦**\n  路透社报道，英伟达对 AI 市场的控制力减弱，黄仁勋面临持续麻烦。（12-30 03:41 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUxBTk42UXJ6aEpXQVY2VEZwU1JreHNsaGZRUkt3MG8tSUNBTEZVOGZJOGFWSnllZTItYkhyLXdKZXpjSHVTdHUzQ2RNUVNOaGFKVUJKMHhna21WUU9QM0k3TVhCbDV1UU14SHR6RHZ6RVdJakpWSFBEZUxCMVg5X3dFU2syajRSZlE3QVFtZ2UyQm1fa3VzUFkwTXM?oc=5)\n- **英伟达投资者是否应担心 Anthropic 的定制芯片交易**\n  The Motley Fool 探讨 Anthropic 的定制芯片交易是否应让英伟达投资者担忧。（12-30 03:39 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMisgFBVV95cUxOaTVRcF80TkNMVEdSamdUUmNOS1Q0WF9HRlotSFU1UlV3SG1BaDlMc1RHZ01mYmFzVFQxa3BEOURrdmVuVGpqSzdLeE9YcXZGQjhxUVJaZjRIdHZSd0ZvRFhLNTJ5YmJjMEQxTnpCSEtTSTNZX1poWF9VT0N3RllIZXFUaDBsM2ZfSG9USDd0SEZnU3o1SERReW40MzFaLWNYVC1Dc243UkJkdFJNMG5uR3pR?oc=5)\n- **1.62 亿美元芯片丑闻增加英伟达法律烦恼**\n  cheddar.com 报道，一起 1.62 亿美元芯片丑闻增加了英伟达的法律头痛。（12-30 02:14 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzE3M0VSaXBTbEJCNFdacm5EYkNNS190UjJzSjNFVkpJTFpsc3BuUDFRdlVWQ3NFX0tGRHZGakdZM2h2TE9MdEt6Um5BcVdUVDc3QUlIRDI4SjJ4ZTNrMjBObU51NWUtOEU1YTQxN1Z6eHZNQUEyVUZVUkhROHhqQUQ0c25qQWEweDJj?oc=5)\n\n### 政策与安全\n- **国会大科技监管计划指南**\n  民主党在 2026 年中期选举中谈论大科技与 AI 监管，1 月 3 日将有机会将计划付诸行动。（12-29 21:00 · The Verge AI）[原文链接](https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers)\n- **美国公司必须保护“开放权重” AI 免受监管俘获**\n  Hacker News 热度 97 赞，2 条评论，讨论美国公司如何保护开放权重 AI。（12-29 07:38 · Hacker News）[原文链接](https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/)\n- **AI 高管将被传唤至国会就 AI 安全作证**\n  Gizmodo 报道，AI 高管将被传唤至国会就 AI 安全问题作证。（12-30 04:45 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMinwFBVV95cUxNZnRmcHBIRVdHZEU4cW1JeDk1akNmNWZwWVhNemdNVXNSSmkya1Q4dURPM1JHVmZ2eXFaT1RMTlJJcm5NZmZVQ2xQaEpPbXAya254WHRCcUZ1ZzAzTmVmcHpzS0NpeGstRkJZcmIyWTZjSmFZTS1obmZaM3k0cFhnNDVkN3ZfMVdSM3RBcV9MeEJZNEhwek1ETkFJZTN3NU0?oc=5)\n- **科技 CEO 将于 2 月出席国会 AI 安全听证**\n  TheDesk.net 报道，科技 CEO 将于 2 月出席国会 AI 安全听证。（12-30 02:58 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMif0FVX3lxTE84YjA4ZjNIdk5SUmsyVkVGdHM1NUE1ZVRQdzFFNkxmcEhZbjFzNHJnaDVqMzl3WldvU3ZmYTdOQVhHSm1KcEE3WGtSblY4TWlQOGxnakY1ZjJUV3JuNEdJanVlVnZ3SE15bWV0WE1lSzRubTFwdElrVmUtZkdtT0U?oc=5)\n- **终于看到对全国 AI 监管的渴望**\n  华尔街日报报道，终于看到对全国 AI 监管的渴望。（12-30 02:25 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMid0FVX3lxTE1TdGVFY2l3Yml4MHU1d1VmMlN0UXZKX0Y1R2xxQWZuMXpCaDBiUTB4SzdHWmRyWU5LdEJOU3hoRlp3WjNSQWRsLVlhUEFXckhPblRRNWVqY1NkQXA3YlpDTUFjY21qaXlVdzVrYUhHUmJGRTNBa2Nz?oc=5)\n- **科技 CEO 将在民主党首场重大 AI 安全听证会上作证**\n  金融时报报道，科技 CEO 将在民主党首场重大 AI 安全听证会上作证。（12-30 02:15 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMihAFBVV95cUxNa21lc3NqQ1VmWjdqUThSbnp1eXZXM3Y2ajJpTklvbnZYY0NaTXVpMkF0VUpaeGNaRzJHSE85WDZRWlo5Qmt3UnFxSDVEQ1ZLVTBCQlJRaDRqNmRNVHp4Z2RCWEJWcTc5RzRlME5iWGJaQ1R0eGRldXByNE5zamZGNGhzMWc?oc=5)\n- **马斯克、阿莫代、奥尔特曼将面对国会 AI 安全质询**\n  Mediaite 报道，马斯克、阿莫代和奥尔特曼将面对国会 AI 安全质询。（12-30 01:35 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMitgFBVV95cUxNOXVYemJIVWpQaGt1cERjUHF2RnZvT1JhYWtDR0Y4Q1J5NFlqbVNrU04wczM1Q0cwUFQ1OVlBUy1wMXdjRjZaQ0pac3hUR1pDSTByU2k1S3hQVE93bTFoVUtlQlVSZ3B2UGFnOVRDS1REalVHWVR5ZkVzQnBRa3RvT3JJTzYzYWd3Q1pZZlZZX0NLeUwwYW4zazR1X0U5a3pXU29WRkZRc0tWbzZEdEo5VVRGenkyZw?oc=5)\n- **司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护**\n  San Jose Inside 报道，司法部长在 Character.AI 破产出售中获得隐私与 AI 安全保护。（12-30 01:22 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ3JlTXFVSDVpc2lVc3k0STB2QXZqLWRXVDBNbmk0SnhhVVRRVEozbFZlangxNGlOemxBSUk0T2tZZVFJaHhZZm54WExZeEdmQUdIRjVoa3BGNXpvWEhLUDhsYkk4RGRleW5oTjBsS3EyYkVjemFMTnJ2cDF6NElmS3NxM3JiOWs1MjhHRmlYRUJremdTckZvb0hxMmxXQWFNcHBDaDNEa2lBS0NRMmFZQWVYa25JYnBSSVJQdUE0bDc?oc=5)";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>
