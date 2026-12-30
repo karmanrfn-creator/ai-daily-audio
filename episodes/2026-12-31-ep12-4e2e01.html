@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2026-12-31（第 12 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 12 期 · 全量 29 条</span>
+    <h1>每日 AI 与科技早报｜2026-12-31（第 12 期）</h1>
+    <div class="meta">日期：2026-12-31 · 分 4 栏 · 总时长约 8:23（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">今日重点</span><span class="ch-meta">5条 · 1:46</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国外新闻</span><span class="ch-meta">5条 · 1:35</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">国内新闻</span><span class="ch-meta">6条 · 1:51</span></button>
+<button class="ch-btn" data-idx="3"><span class="ch-name">其他动态</span><span class="ch-meta">13条 · 3:11</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：今日重点</div>
+    <audio id="player" controls preload="metadata" src="2026-12-31-ep12-4e2e01-core.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-core"><h3>今日重点（5条 · 1:46）</h3><p class="script-text">12月31日AI早报，第12期。先听今日重点，共5条。<br>第1条，海外，Anthropic 发现并挫败多起类似谷歌 AI 模型代码失窃的入侵企图。继谷歌披露两款 Gemini 4 模型代码被盗后，Anthropic 于当地时间 12 月 30 日发现并挫败多起类似入侵，未发现源代码、客户数据或模型权重被盗。<br>第2条，国产，智谱等国产大模型企业推进国产芯片适配，近期将发布好消息。据“玉渊潭天”报道，智谱等企业正推进国产芯片适配并取得成效，近期将有好消息发布；国产 AI 芯片市场份额今年预计升至 80% 以上。<br>第3条，海外，地平线首次超越英伟达，登顶中国高阶智驾域控芯片月度装机榜。地平线高阶智驾域控芯片 2026 年 11 月单月装机量达 282002 颗，市场份额 29.6%，首次跃居中国高阶智驾域控芯片市场首位，超过此前榜首的英伟达。<br>第4条，国产，元点机器人达成全球首个 5000 台消费级人形机器人量产交付。12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并全球首度开放消费级人形机器人量产工厂。<br>第5条，海外，马斯克、阿尔特曼和扎克伯格将出席国会 AI 监管听证会。据 Mashable 报道，三位科技巨头领袖将前往国会就 AI 监管问题作证。<br>今日重点播报完毕。</p></div>
+<div class="script-block" id="script-overseas"><h3>国外新闻（5条 · 1:35）</h3><p class="script-text">国外新闻，共5条。<br>第1条，FBI 正在调查谷歌 Gemini AI 代码泄露事件。据《金融时报》引述知情人士消息，FBI 正在调查导致黑客窃取谷歌两款新近发布的 Gemini AI 模型代码的网络攻击。<br>第2条，马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被切断访问权限。据《纽约时报》报道，SpaceX 工程师秘密利用 Anthropic 模型训练 Grok 聊天机器人，被发现后相关访问权限被切断，涉及数百名员工，项目已叫停。<br>第3条，AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现。X 用户声称 OpenAI GPT-6.3 Astra 模型仅用 3 分 51 秒找到 MH370，但经查证，目前没有任何证据支持该说法，模拟扫描被包装成真实发现。<br>第4条，OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友。1X 已开始交付家用机器人 NEO，首批用户仅限公司团队成员的亲友，产品仍处于早期阶段。<br>第5条，马斯克承诺年内推出的 AI 版《奥德赛》悬了。马斯克今年 7 月曾放话称 Grok Imagine 将打造完整的《奥德赛》AI 改编作品，但距离年底期限仅剩一天，外界质疑作品进展。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（6条 · 1:51）</h3><p class="script-text">国内新闻，共6条。<br>第1条，字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑。字节 TRAE Agent Team 现已支持本地运行，可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。<br>第2条，最高法：人工智能系统不能作为专利法意义上的发明人。最高人民法院知识产权法庭作出终审判决，明确人工智能系统不属于民事主体，不能作为专利法意义上的发明人。<br>第3条，这款空间相机抢先打入硅谷供应链，数据荒有解了。鸡蛋大小，5 毫米精度，30 米测距不衰减，该空间相机抢先打入硅谷供应链。<br>第4条，微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现。苏莱曼发文阐述 2027 年 AI 发展的 15 项预测，认为超级智能很有可能在 2027 年底前达到远超人类的水平，明年有超 10 万台人形机器人出货，大多数在中国制造。<br>第5条，联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元。联想 AI 主机 P7 正式版开售，搭载 80GB 内存 + 1TB SSD，售价 19999 元，采用此芯 P1 SoC + 后摩 M50 dNPU 异构 AI 计算架构。<br>第6条，高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路。阿里巴巴旗下高德正式发布具身仿真平台 ABot-Sim 0，真机补拣货成功率超 90%。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（13条 · 3:11）</h3><p class="script-text">其他动态，共13条。<br><br>【芯片与巨头动态】<br>第1条，索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订。AnandTech 论坛用户在 AMD Alpha Trion（RDNA 5）Windows 驱动中发现疑似与索尼 PS6 相关的芯片代号，ATLite1 已标记为 B0 修订版本。<br>第2条，没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三。玩家在 RTX 50 系列显卡上解锁 SLI 功能，使用两张华硕 RTX 5090 显卡完成 3DMark 基准测试，在 Time Spy Extreme 排行榜中取得第三名。<br>第3条，Nvidia 资助的 AI 公司爆发式增长，如今可能面临被抛弃风险。Neoclouds 公司购买 Nvidia 芯片并出租算力，行业在 Nvidia 大力支持下建立，但面临 2027 年动荡。<br>第4条，国产 GPU 高光时刻：这片晶圆，纯国产的。10 余款新品齐发，开发者突破 100 万，国产 GPU 迎来高光时刻。<br>第5条，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元芯片流入中国。CBS News 报道称，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元的芯片流入中国，相关诉讼正在进行。<br><br>【政策与安全】<br>第6条，Shapiro 联合四位民主党州长呼吁各州制定 AI 监管。Shapiro 联合另外四位民主党州长呼吁各州制定 AI 监管法规。<br>第7条，俄亥俄州作者将 Kirby 数据中心评论应用于 AI 安全。专栏文章讨论将 Kirby 的数据中心评论应用于 AI 安全，并涉及农村细分限制。<br>第8条，定制 AI 芯片是否能创造比前沿模型更多价值。Yahoo Finance 探讨定制 AI 芯片与前沿模型的价值对比。<br>第9条，Sherrill AI 安全框架被州长们采纳。Sherrill AI 安全框架已被多位州长采纳，用于推动 AI 安全治理。<br>第10条，Kevin Roberts 警告伯尼·桑德斯的 AI 监管推动是政府权力扩张。Kevin Roberts 警告称，伯尼·桑德斯推动的 AI 监管是政府权力扩张。<br>第11条，新罕布什尔州特别工作组建议有针对性的 AI 监管，而非全面障碍。新罕布什尔州特别工作组建议采取有针对性的 AI 监管，而非设置全面障碍。<br>第12条，Sherrill 州长宣布与其他州长共同推进 AI 安全工作。Sherrill 州长宣布与其他州长联合开展 AI 安全合作。<br>第13条，一起性侵案件凸显 AI 安全的局限性。Compact Mag 报道称，一起性侵案件展示了 AI 安全的局限性。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2026-12-31（第 12 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2026-12-31 07:41 · AI 摘要版（候选 87 条）</blockquote>
+<h3 style="margin:18px 0 8px;color:#1f2937;">今日最核心</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨Anthropic 发现并挫败多起类似谷歌 AI 模型代码失窃的入侵企图</strong><br>继谷歌披露两款 Gemini 4 模型代码被盗后，Anthropic 于当地时间 12 月 30 日发现并挫败多起类似入侵，未发现源代码、客户数据或模型权重被盗。（12-31 07:05 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/069.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨智谱等国产大模型企业推进国产芯片适配，近期将发布好消息</strong><br>据“玉渊潭天”报道，智谱等企业正推进国产芯片适配并取得成效，近期将有好消息发布；国产 AI 芯片市场份额今年预计升至 80% 以上。（12-30 23:05 · IT之家 AI 精选；同题信源：Google News · 国产大模型）<a href="https://www.ithome.com/1/050/053.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨地平线首次超越英伟达，登顶中国高阶智驾域控芯片月度装机榜</strong><br>地平线高阶智驾域控芯片 2026 年 11 月单月装机量达 282002 颗，市场份额 29.6%，首次跃居中国高阶智驾域控芯片市场首位，超过此前榜首的英伟达。（12-30 19:59 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/007.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨元点机器人达成全球首个 5000 台消费级人形机器人量产交付</strong><br>12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并全球首度开放消费级人形机器人量产工厂。（12-30 18:13 · 量子位）<a href="https://www.qbitai.com/2026/12/520116.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨马斯克、阿尔特曼和扎克伯格将出席国会 AI 监管听证会</strong><br>据 Mashable 报道，三位科技巨头领袖将前往国会就 AI 监管问题作证。（12-31 07:15 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOdDdFYkhZNWtMQ1FaeXlHRk1mQkh5OW1fNUVwSE5vckFQV2x5WEN5YkZaVEVCai1DOWN3bHVreWdJSHZaeFdKSURIOUl5WWpQTHNIT1NIZWNSQUlfMjRIbE93ZldkQlhUTjQ4ckxnSERyWkN6OS1OcXJ5R1V5bjNwWWhWU0hTZnVINjBzTEtCOEN0dw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>FBI 正在调查谷歌 Gemini AI 代码泄露事件</strong><br>据《金融时报》引述知情人士消息，FBI 正在调查导致黑客窃取谷歌两款新近发布的 Gemini AI 模型代码的网络攻击。（12-30 22:28 · The Verge AI）<a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被切断访问权限</strong><br>据《纽约时报》报道，SpaceX 工程师秘密利用 Anthropic 模型训练 Grok 聊天机器人，被发现后相关访问权限被切断，涉及数百名员工，项目已叫停。（12-30 23:58 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/061.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现</strong><br>X 用户声称 OpenAI GPT-6.3 Astra 模型仅用 3 分 51 秒找到 MH370，但经查证，目前没有任何证据支持该说法，模拟扫描被包装成真实发现。（12-30 23:39 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/058.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友</strong><br>1X 已开始交付家用机器人 NEO，首批用户仅限公司团队成员的亲友，产品仍处于早期阶段。（12-30 20:47 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/017.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>马斯克承诺年内推出的 AI 版《奥德赛》悬了</strong><br>马斯克今年 7 月曾放话称 Grok Imagine 将打造完整的《奥德赛》AI 改编作品，但距离年底期限仅剩一天，外界质疑作品进展。（12-30 20:53 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/019.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑</strong><br>字节 TRAE Agent Team 现已支持本地运行，可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。（12-30 22:41 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/050.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>最高法：人工智能系统不能作为专利法意义上的发明人</strong><br>最高人民法院知识产权法庭作出终审判决，明确人工智能系统不属于民事主体，不能作为专利法意义上的发明人。（12-30 21:34 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/031.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>这款空间相机抢先打入硅谷供应链，数据荒有解了</strong><br>鸡蛋大小，5 毫米精度，30 米测距不衰减，该空间相机抢先打入硅谷供应链。（12-30 21:32 · 量子位）<a href="https://www.qbitai.com/2026/12/520243.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现</strong><br>苏莱曼发文阐述 2027 年 AI 发展的 15 项预测，认为超级智能很有可能在 2027 年底前达到远超人类的水平，明年有超 10 万台人形机器人出货，大多数在中国制造。（12-30 21:14 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/027.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元</strong><br>联想 AI 主机 P7 正式版开售，搭载 80GB 内存 + 1TB SSD，售价 19999 元，采用此芯 P1 SoC + 后摩 M50 dNPU 异构 AI 计算架构。（12-30 20:20 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/011.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路</strong><br>阿里巴巴旗下高德正式发布具身仿真平台 ABot-Sim 0，真机补拣货成功率超 90%。（12-30 16:09 · 量子位）<a href="https://www.qbitai.com/2026/12/520106.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订</strong><br>AnandTech 论坛用户在 AMD Alpha Trion（RDNA 5）Windows 驱动中发现疑似与索尼 PS6 相关的芯片代号，ATLite1 已标记为 B0 修订版本。（12-30 23:57 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/060.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三</strong><br>玩家在 RTX 50 系列显卡上解锁 SLI 功能，使用两张华硕 RTX 5090 显卡完成 3DMark 基准测试，在 Time Spy Extreme 排行榜中取得第三名。（12-30 22:08 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/039.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Nvidia 资助的 AI 公司爆发式增长，如今可能面临被抛弃风险</strong><br>Neoclouds 公司购买 Nvidia 芯片并出租算力，行业在 Nvidia 大力支持下建立，但面临 2027 年动荡。（12-30 21:00 · The Verge AI；同题信源：Google News · AI 芯片与管制）<a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产 GPU 高光时刻：这片晶圆，纯国产的</strong><br>10 余款新品齐发，开发者突破 100 万，国产 GPU 迎来高光时刻。（12-30 19:51 · 量子位）<a href="https://www.qbitai.com/2026/12/520127.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元芯片流入中国</strong><br>CBS News 报道称，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元的芯片流入中国，相关诉讼正在进行。（12-31 03:42 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE43ZU1GdTVNdExZTjVDbkEycndxTEtJamR2T3l5UnhSNWY2V1VoTFdOZkdSMUhUaE1WbXo2b25SZlo2TWZMUlJxaEpKZDBFQzRNdThHLUFhYlRURldaRDIzTEo4VUhGZk4xR1lOWHFIMTg5NXJmOENVTXVmaW5HUQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>Shapiro 联合四位民主党州长呼吁各州制定 AI 监管</strong><br>Shapiro 联合另外四位民主党州长呼吁各州制定 AI 监管法规。（12-31 06:25 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNZWlERGxHTVd0dE9aM2o0bzBTTm1NS0VmWVBza1dXZmQwTkVkYVVTeVc1OVIwQlVNcWxxaThJbFo0WjlmeXJrenVSeGhsWktvM0lsTFBDZXpwOGpDTXhNemJhWkwyZldqSUVfMjI4Zmp3SzlHSTA0bXE5UTltMHgzLXZmVEpPRU1NZTRwdkVENDI2ZTJhVUVJWlY0VkZndUZNYjRSZkdR?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>俄亥俄州作者将 Kirby 数据中心评论应用于 AI 安全</strong><br>专栏文章讨论将 Kirby 的数据中心评论应用于 AI 安全，并涉及农村细分限制。（12-31 05:27 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxOVS1LbDVpUmp4X3VKcDVyclNzV05IQmxVUUlLQ3JlcVlMcnlwY19zbmhyUWx5R0hpMjh5elg4emJmNng5emlQUXRIbnhlTFhNY0xoeU9idERzdUVxVzJUcTNrV05GQ3FqaEVteWEtVXZVSHlQTkFQVXlDbTEzM05HWU9jd1lmMHVwRDdia24yYXg3aHdLM2E4cTlHR2IzWWJZQWdHZkNiaFNBMHp1QWJfXzdqTmN3TEZvbWl3Q3ZJQVhmLVNrZWdYT04zd2o2UTlZV1FKV250M1lLX2ZZWlUzVXh3SEcwaVh1VXBYbTVORmJKNkgyMzI2Qw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>定制 AI 芯片是否能创造比前沿模型更多价值</strong><br>Yahoo Finance 探讨定制 AI 芯片与前沿模型的价值对比。（12-31 05:27 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQQXpwbWZtTm1UVjhJeFNUNjNDSjlHSnZyU3BvcEVFTV92ZnlrLTFLZF8yMFlFNU5YeXBnZmN2cE9US1JROUhIZktQWkl4RmQ0aTBqeDIzd2hzc19rbmxlYW9INkZjUk8yT2xRT1RaTWZXWm5mVlVKYVpVMVotcVVBRUJwNGJMeF92TERWNGc0UUpmTlRPSkVqTHRUMjYtX054eWVSckZSWXM2b2hO?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Sherrill AI 安全框架被州长们采纳</strong><br>Sherrill AI 安全框架已被多位州长采纳，用于推动 AI 安全治理。（12-31 04:41 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1HTzN5cE1udDM0NlJmd2F6ZUtRMlNkajljT1d3N1c3VmxrbWNtajY3MVowQ0hkYVljc0FaNUtSdTRPVGxQQWhiR2ZuLW5jYWlhY0ZCTjFrY2JDRkIwdlBXbDhTNEQwZw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Kevin Roberts 警告伯尼·桑德斯的 AI 监管推动是政府权力扩张</strong><br>Kevin Roberts 警告称，伯尼·桑德斯推动的 AI 监管是政府权力扩张。（12-31 03:32 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1xZWU3bmYwb2U3ajZndkRCcE54MzlLZ0FJM01yd2VDcUtkQUtqNGFiZDN6ZkhUbURWTmVCd3FLdVMzQ3RIM2JTbjI2bHVtM3pxd3Jxb2hCVE1lVGM?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>新罕布什尔州特别工作组建议有针对性的 AI 监管，而非全面障碍</strong><br>新罕布什尔州特别工作组建议采取有针对性的 AI 监管，而非设置全面障碍。（12-30 22:00 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQbm45SEVNZTlwb1lWdlZOWXI5M3ZHZngwV3VnX1BkTEdiQjVTTGtwTWtMZWZIQmNrelg2Q0FRRktBM3lGWkFtTldhRXFCeDFtVVdtbFJuTFNITHZXdzNWa0dZWWIwY3RUSXRmODZMVkpmeTRzUWVDTlMxZFJ6NGNKUER4dDVSSEFhYWdQcmx3ZlVsbGU4U2c?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Sherrill 州长宣布与其他州长共同推进 AI 安全工作</strong><br>Sherrill 州长宣布与其他州长联合开展 AI 安全合作。（12-30 21:39 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQSlAxVzdvdlRWLXBYeDhkUTZ1N2tuS2xjaWY4eHA0d0NyT1BUMFlsVm9ZZWh3SHh4bmN5Zk5Zb2Ztcll5R09sMU1oa0ZpVk9iODExX1dCUHA4a3U1SEpSNWREQV9ZeDlEMlp2Y2lIR19CdnNWakZHY3UtMFQzQURaYTdqdUllZEYyRUhReXdybzdzSHdGVzNDMWdBME9uM0UxbGtN?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>一起性侵案件凸显 AI 安全的局限性</strong><br>Compact Mag 报道称，一起性侵案件展示了 AI 安全的局限性。（12-30 20:46 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOZjNfeXhQd2J5ZkFrcGhpNkp1MVlfdkNMcmY5VkRzbXhXX3hGdkhlYjJ4OGpsbm9wRlZDRVZZbnE5cmlXQkUzVlNjX3p3U1JweTFUZXljZ3JUU2ZFdGZrMDJsV2xVMDVRbnk3VFVQTnlCSy1lMmk5MUdvdEt5MmtpZWY2dlJwTzhuX0dWbA?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "core", "label": "今日重点", "item_count": 5, "file": "2026-12-31-ep12-4e2e01-core.mp3", "duration": "1:46", "script": "12月31日AI早报，第12期。先听今日重点，共5条。\n第1条，海外，Anthropic 发现并挫败多起类似谷歌 AI 模型代码失窃的入侵企图。继谷歌披露两款 Gemini 4 模型代码被盗后，Anthropic 于当地时间 12 月 30 日发现并挫败多起类似入侵，未发现源代码、客户数据或模型权重被盗。\n第2条，国产，智谱等国产大模型企业推进国产芯片适配，近期将发布好消息。据“玉渊潭天”报道，智谱等企业正推进国产芯片适配并取得成效，近期将有好消息发布；国产 AI 芯片市场份额今年预计升至 80% 以上。\n第3条，海外，地平线首次超越英伟达，登顶中国高阶智驾域控芯片月度装机榜。地平线高阶智驾域控芯片 2026 年 11 月单月装机量达 282002 颗，市场份额 29.6%，首次跃居中国高阶智驾域控芯片市场首位，超过此前榜首的英伟达。\n第4条，国产，元点机器人达成全球首个 5000 台消费级人形机器人量产交付。12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并全球首度开放消费级人形机器人量产工厂。\n第5条，海外，马斯克、阿尔特曼和扎克伯格将出席国会 AI 监管听证会。据 Mashable 报道，三位科技巨头领袖将前往国会就 AI 监管问题作证。\n今日重点播报完毕。"}, {"key": "overseas", "label": "国外新闻", "item_count": 5, "file": "2026-12-31-ep12-4e2e01-overseas.mp3", "duration": "1:35", "script": "国外新闻，共5条。\n第1条，FBI 正在调查谷歌 Gemini AI 代码泄露事件。据《金融时报》引述知情人士消息，FBI 正在调查导致黑客窃取谷歌两款新近发布的 Gemini AI 模型代码的网络攻击。\n第2条，马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被切断访问权限。据《纽约时报》报道，SpaceX 工程师秘密利用 Anthropic 模型训练 Grok 聊天机器人，被发现后相关访问权限被切断，涉及数百名员工，项目已叫停。\n第3条，AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现。X 用户声称 OpenAI GPT-6.3 Astra 模型仅用 3 分 51 秒找到 MH370，但经查证，目前没有任何证据支持该说法，模拟扫描被包装成真实发现。\n第4条，OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友。1X 已开始交付家用机器人 NEO，首批用户仅限公司团队成员的亲友，产品仍处于早期阶段。\n第5条，马斯克承诺年内推出的 AI 版《奥德赛》悬了。马斯克今年 7 月曾放话称 Grok Imagine 将打造完整的《奥德赛》AI 改编作品，但距离年底期限仅剩一天，外界质疑作品进展。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 6, "file": "2026-12-31-ep12-4e2e01-domestic.mp3", "duration": "1:51", "script": "国内新闻，共6条。\n第1条，字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑。字节 TRAE Agent Team 现已支持本地运行，可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。\n第2条，最高法：人工智能系统不能作为专利法意义上的发明人。最高人民法院知识产权法庭作出终审判决，明确人工智能系统不属于民事主体，不能作为专利法意义上的发明人。\n第3条，这款空间相机抢先打入硅谷供应链，数据荒有解了。鸡蛋大小，5 毫米精度，30 米测距不衰减，该空间相机抢先打入硅谷供应链。\n第4条，微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现。苏莱曼发文阐述 2027 年 AI 发展的 15 项预测，认为超级智能很有可能在 2027 年底前达到远超人类的水平，明年有超 10 万台人形机器人出货，大多数在中国制造。\n第5条，联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元。联想 AI 主机 P7 正式版开售，搭载 80GB 内存 + 1TB SSD，售价 19999 元，采用此芯 P1 SoC + 后摩 M50 dNPU 异构 AI 计算架构。\n第6条，高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路。阿里巴巴旗下高德正式发布具身仿真平台 ABot-Sim 0，真机补拣货成功率超 90%。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 13, "file": "2026-12-31-ep12-4e2e01-others.mp3", "duration": "3:11", "script": "其他动态，共13条。\n\n【芯片与巨头动态】\n第1条，索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订。AnandTech 论坛用户在 AMD Alpha Trion（RDNA 5）Windows 驱动中发现疑似与索尼 PS6 相关的芯片代号，ATLite1 已标记为 B0 修订版本。\n第2条，没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三。玩家在 RTX 50 系列显卡上解锁 SLI 功能，使用两张华硕 RTX 5090 显卡完成 3DMark 基准测试，在 Time Spy Extreme 排行榜中取得第三名。\n第3条，Nvidia 资助的 AI 公司爆发式增长，如今可能面临被抛弃风险。Neoclouds 公司购买 Nvidia 芯片并出租算力，行业在 Nvidia 大力支持下建立，但面临 2027 年动荡。\n第4条，国产 GPU 高光时刻：这片晶圆，纯国产的。10 余款新品齐发，开发者突破 100 万，国产 GPU 迎来高光时刻。\n第5条，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元芯片流入中国。CBS News 报道称，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元的芯片流入中国，相关诉讼正在进行。\n\n【政策与安全】\n第6条，Shapiro 联合四位民主党州长呼吁各州制定 AI 监管。Shapiro 联合另外四位民主党州长呼吁各州制定 AI 监管法规。\n第7条，俄亥俄州作者将 Kirby 数据中心评论应用于 AI 安全。专栏文章讨论将 Kirby 的数据中心评论应用于 AI 安全，并涉及农村细分限制。\n第8条，定制 AI 芯片是否能创造比前沿模型更多价值。Yahoo Finance 探讨定制 AI 芯片与前沿模型的价值对比。\n第9条，Sherrill AI 安全框架被州长们采纳。Sherrill AI 安全框架已被多位州长采纳，用于推动 AI 安全治理。\n第10条，Kevin Roberts 警告伯尼·桑德斯的 AI 监管推动是政府权力扩张。Kevin Roberts 警告称，伯尼·桑德斯推动的 AI 监管是政府权力扩张。\n第11条，新罕布什尔州特别工作组建议有针对性的 AI 监管，而非全面障碍。新罕布什尔州特别工作组建议采取有针对性的 AI 监管，而非设置全面障碍。\n第12条，Sherrill 州长宣布与其他州长共同推进 AI 安全工作。Sherrill 州长宣布与其他州长联合开展 AI 安全合作。\n第13条，一起性侵案件凸显 AI 安全的局限性。Compact Mag 报道称，一起性侵案件展示了 AI 安全的局限性。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【今日重点】\n12月31日AI早报，第12期。先听今日重点，共5条。\n第1条，海外，Anthropic 发现并挫败多起类似谷歌 AI 模型代码失窃的入侵企图。继谷歌披露两款 Gemini 4 模型代码被盗后，Anthropic 于当地时间 12 月 30 日发现并挫败多起类似入侵，未发现源代码、客户数据或模型权重被盗。\n第2条，国产，智谱等国产大模型企业推进国产芯片适配，近期将发布好消息。据“玉渊潭天”报道，智谱等企业正推进国产芯片适配并取得成效，近期将有好消息发布；国产 AI 芯片市场份额今年预计升至 80% 以上。\n第3条，海外，地平线首次超越英伟达，登顶中国高阶智驾域控芯片月度装机榜。地平线高阶智驾域控芯片 2026 年 11 月单月装机量达 282002 颗，市场份额 29.6%，首次跃居中国高阶智驾域控芯片市场首位，超过此前榜首的英伟达。\n第4条，国产，元点机器人达成全球首个 5000 台消费级人形机器人量产交付。12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并全球首度开放消费级人形机器人量产工厂。\n第5条，海外，马斯克、阿尔特曼和扎克伯格将出席国会 AI 监管听证会。据 Mashable 报道，三位科技巨头领袖将前往国会就 AI 监管问题作证。\n今日重点播报完毕。\n\n【国外新闻】\n国外新闻，共5条。\n第1条，FBI 正在调查谷歌 Gemini AI 代码泄露事件。据《金融时报》引述知情人士消息，FBI 正在调查导致黑客窃取谷歌两款新近发布的 Gemini AI 模型代码的网络攻击。\n第2条，马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被切断访问权限。据《纽约时报》报道，SpaceX 工程师秘密利用 Anthropic 模型训练 Grok 聊天机器人，被发现后相关访问权限被切断，涉及数百名员工，项目已叫停。\n第3条，AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现。X 用户声称 OpenAI GPT-6.3 Astra 模型仅用 3 分 51 秒找到 MH370，但经查证，目前没有任何证据支持该说法，模拟扫描被包装成真实发现。\n第4条，OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友。1X 已开始交付家用机器人 NEO，首批用户仅限公司团队成员的亲友，产品仍处于早期阶段。\n第5条，马斯克承诺年内推出的 AI 版《奥德赛》悬了。马斯克今年 7 月曾放话称 Grok Imagine 将打造完整的《奥德赛》AI 改编作品，但距离年底期限仅剩一天，外界质疑作品进展。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共6条。\n第1条，字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑。字节 TRAE Agent Team 现已支持本地运行，可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。\n第2条，最高法：人工智能系统不能作为专利法意义上的发明人。最高人民法院知识产权法庭作出终审判决，明确人工智能系统不属于民事主体，不能作为专利法意义上的发明人。\n第3条，这款空间相机抢先打入硅谷供应链，数据荒有解了。鸡蛋大小，5 毫米精度，30 米测距不衰减，该空间相机抢先打入硅谷供应链。\n第4条，微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现。苏莱曼发文阐述 2027 年 AI 发展的 15 项预测，认为超级智能很有可能在 2027 年底前达到远超人类的水平，明年有超 10 万台人形机器人出货，大多数在中国制造。\n第5条，联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元。联想 AI 主机 P7 正式版开售，搭载 80GB 内存 + 1TB SSD，售价 19999 元，采用此芯 P1 SoC + 后摩 M50 dNPU 异构 AI 计算架构。\n第6条，高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路。阿里巴巴旗下高德正式发布具身仿真平台 ABot-Sim 0，真机补拣货成功率超 90%。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共13条。\n\n【芯片与巨头动态】\n第1条，索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订。AnandTech 论坛用户在 AMD Alpha Trion（RDNA 5）Windows 驱动中发现疑似与索尼 PS6 相关的芯片代号，ATLite1 已标记为 B0 修订版本。\n第2条，没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三。玩家在 RTX 50 系列显卡上解锁 SLI 功能，使用两张华硕 RTX 5090 显卡完成 3DMark 基准测试，在 Time Spy Extreme 排行榜中取得第三名。\n第3条，Nvidia 资助的 AI 公司爆发式增长，如今可能面临被抛弃风险。Neoclouds 公司购买 Nvidia 芯片并出租算力，行业在 Nvidia 大力支持下建立，但面临 2027 年动荡。\n第4条，国产 GPU 高光时刻：这片晶圆，纯国产的。10 余款新品齐发，开发者突破 100 万，国产 GPU 迎来高光时刻。\n第5条，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元芯片流入中国。CBS News 报道称，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元的芯片流入中国，相关诉讼正在进行。\n\n【政策与安全】\n第6条，Shapiro 联合四位民主党州长呼吁各州制定 AI 监管。Shapiro 联合另外四位民主党州长呼吁各州制定 AI 监管法规。\n第7条，俄亥俄州作者将 Kirby 数据中心评论应用于 AI 安全。专栏文章讨论将 Kirby 的数据中心评论应用于 AI 安全，并涉及农村细分限制。\n第8条，定制 AI 芯片是否能创造比前沿模型更多价值。Yahoo Finance 探讨定制 AI 芯片与前沿模型的价值对比。\n第9条，Sherrill AI 安全框架被州长们采纳。Sherrill AI 安全框架已被多位州长采纳，用于推动 AI 安全治理。\n第10条，Kevin Roberts 警告伯尼·桑德斯的 AI 监管推动是政府权力扩张。Kevin Roberts 警告称，伯尼·桑德斯推动的 AI 监管是政府权力扩张。\n第11条，新罕布什尔州特别工作组建议有针对性的 AI 监管，而非全面障碍。新罕布什尔州特别工作组建议采取有针对性的 AI 监管，而非设置全面障碍。\n第12条，Sherrill 州长宣布与其他州长共同推进 AI 安全工作。Sherrill 州长宣布与其他州长联合开展 AI 安全合作。\n第13条，一起性侵案件凸显 AI 安全的局限性。Compact Mag 报道称，一起性侵案件展示了 AI 安全的局限性。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2026-12-31（第 12 期）\n> 北京时间 2026-12-31 07:41 · AI 摘要版（候选 87 条）\n\n### 今日最核心\n- **海外丨Anthropic 发现并挫败多起类似谷歌 AI 模型代码失窃的入侵企图**\n  继谷歌披露两款 Gemini 4 模型代码被盗后，Anthropic 于当地时间 12 月 30 日发现并挫败多起类似入侵，未发现源代码、客户数据或模型权重被盗。（12-31 07:05 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/069.htm)\n- **国产丨智谱等国产大模型企业推进国产芯片适配，近期将发布好消息**\n  据“玉渊潭天”报道，智谱等企业正推进国产芯片适配并取得成效，近期将有好消息发布；国产 AI 芯片市场份额今年预计升至 80% 以上。（12-30 23:05 · IT之家 AI 精选；同题信源：Google News · 国产大模型）[原文链接](https://www.ithome.com/1/050/053.htm)\n- **海外丨地平线首次超越英伟达，登顶中国高阶智驾域控芯片月度装机榜**\n  地平线高阶智驾域控芯片 2026 年 11 月单月装机量达 282002 颗，市场份额 29.6%，首次跃居中国高阶智驾域控芯片市场首位，超过此前榜首的英伟达。（12-30 19:59 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/007.htm)\n- **国产丨元点机器人达成全球首个 5000 台消费级人形机器人量产交付**\n  12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并全球首度开放消费级人形机器人量产工厂。（12-30 18:13 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520116.html)\n- **海外丨马斯克、阿尔特曼和扎克伯格将出席国会 AI 监管听证会**\n  据 Mashable 报道，三位科技巨头领袖将前往国会就 AI 监管问题作证。（12-31 07:15 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMikgFBVV95cUxOdDdFYkhZNWtMQ1FaeXlHRk1mQkh5OW1fNUVwSE5vckFQV2x5WEN5YkZaVEVCai1DOWN3bHVreWdJSHZaeFdKSURIOUl5WWpQTHNIT1NIZWNSQUlfMjRIbE93ZldkQlhUTjQ4ckxnSERyWkN6OS1OcXJ5R1V5bjNwWWhWU0hTZnVINjBzTEtCOEN0dw?oc=5)\n\n### 海外大模型\n- **FBI 正在调查谷歌 Gemini AI 代码泄露事件**\n  据《金融时报》引述知情人士消息，FBI 正在调查导致黑客窃取谷歌两款新近发布的 Gemini AI 模型代码的网络攻击。（12-30 22:28 · The Verge AI）[原文链接](https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi)\n- **马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被切断访问权限**\n  据《纽约时报》报道，SpaceX 工程师秘密利用 Anthropic 模型训练 Grok 聊天机器人，被发现后相关访问权限被切断，涉及数百名员工，项目已叫停。（12-30 23:58 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/061.htm)\n- **AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现**\n  X 用户声称 OpenAI GPT-6.3 Astra 模型仅用 3 分 51 秒找到 MH370，但经查证，目前没有任何证据支持该说法，模拟扫描被包装成真实发现。（12-30 23:39 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/058.htm)\n- **OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友**\n  1X 已开始交付家用机器人 NEO，首批用户仅限公司团队成员的亲友，产品仍处于早期阶段。（12-30 20:47 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/017.htm)\n- **马斯克承诺年内推出的 AI 版《奥德赛》悬了**\n  马斯克今年 7 月曾放话称 Grok Imagine 将打造完整的《奥德赛》AI 改编作品，但距离年底期限仅剩一天，外界质疑作品进展。（12-30 20:53 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/019.htm)\n\n### 国产大模型\n- **字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑**\n  字节 TRAE Agent Team 现已支持本地运行，可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。（12-30 22:41 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/050.htm)\n- **最高法：人工智能系统不能作为专利法意义上的发明人**\n  最高人民法院知识产权法庭作出终审判决，明确人工智能系统不属于民事主体，不能作为专利法意义上的发明人。（12-30 21:34 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/031.htm)\n- **这款空间相机抢先打入硅谷供应链，数据荒有解了**\n  鸡蛋大小，5 毫米精度，30 米测距不衰减，该空间相机抢先打入硅谷供应链。（12-30 21:32 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520243.html)\n- **微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现**\n  苏莱曼发文阐述 2027 年 AI 发展的 15 项预测，认为超级智能很有可能在 2027 年底前达到远超人类的水平，明年有超 10 万台人形机器人出货，大多数在中国制造。（12-30 21:14 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/027.htm)\n- **联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元**\n  联想 AI 主机 P7 正式版开售，搭载 80GB 内存 + 1TB SSD，售价 19999 元，采用此芯 P1 SoC + 后摩 M50 dNPU 异构 AI 计算架构。（12-30 20:20 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/011.htm)\n- **高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路**\n  阿里巴巴旗下高德正式发布具身仿真平台 ABot-Sim 0，真机补拣货成功率超 90%。（12-30 16:09 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520106.html)\n\n### 芯片与巨头动态\n- **索尼 PS6 芯片疑遭曝光，AMD RDNA 5 驱动显示“ATLite1”已达 B0 修订**\n  AnandTech 论坛用户在 AMD Alpha Trion（RDNA 5）Windows 驱动中发现疑似与索尼 PS6 相关的芯片代号，ATLite1 已标记为 B0 修订版本。（12-30 23:57 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/060.htm)\n- **没有 NVLink 接口也能组 SLI？英伟达 RTX 5090 双卡跑分跻身 3DMark 前三**\n  玩家在 RTX 50 系列显卡上解锁 SLI 功能，使用两张华硕 RTX 5090 显卡完成 3DMark 基准测试，在 Time Spy Extreme 排行榜中取得第三名。（12-30 22:08 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/039.htm)\n- **Nvidia 资助的 AI 公司爆发式增长，如今可能面临被抛弃风险**\n  Neoclouds 公司购买 Nvidia 芯片并出租算力，行业在 Nvidia 大力支持下建立，但面临 2027 年动荡。（12-30 21:00 · The Verge AI；同题信源：Google News · AI 芯片与管制）[原文链接](https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing)\n- **国产 GPU 高光时刻：这片晶圆，纯国产的**\n  10 余款新品齐发，开发者突破 100 万，国产 GPU 迎来高光时刻。（12-30 19:51 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520127.html)\n- **走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元芯片流入中国**\n  CBS News 报道称，走私者涉嫌贿赂 Nvidia 检查员，使价值 25 亿美元的芯片流入中国，相关诉讼正在进行。（12-31 03:42 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMifkFVX3lxTE43ZU1GdTVNdExZTjVDbkEycndxTEtJamR2T3l5UnhSNWY2V1VoTFdOZkdSMUhUaE1WbXo2b25SZlo2TWZMUlJxaEpKZDBFQzRNdThHLUFhYlRURldaRDIzTEo4VUhGZk4xR1lOWHFIMTg5NXJmOENVTXVmaW5HUQ?oc=5)\n\n### 政策与安全\n- **Shapiro 联合四位民主党州长呼吁各州制定 AI 监管**\n  Shapiro 联合另外四位民主党州长呼吁各州制定 AI 监管法规。（12-31 06:25 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMipgFBVV95cUxNZWlERGxHTVd0dE9aM2o0bzBTTm1NS0VmWVBza1dXZmQwTkVkYVVTeVc1OVIwQlVNcWxxaThJbFo0WjlmeXJrenVSeGhsWktvM0lsTFBDZXpwOGpDTXhNemJhWkwyZldqSUVfMjI4Zmp3SzlHSTA0bXE5UTltMHgzLXZmVEpPRU1NZTRwdkVENDI2ZTJhVUVJWlY0VkZndUZNYjRSZkdR?oc=5)\n- **俄亥俄州作者将 Kirby 数据中心评论应用于 AI 安全**\n  专栏文章讨论将 Kirby 的数据中心评论应用于 AI 安全，并涉及农村细分限制。（12-31 05:27 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMi-AFBVV95cUxOVS1LbDVpUmp4X3VKcDVyclNzV05IQmxVUUlLQ3JlcVlMcnlwY19zbmhyUWx5R0hpMjh5elg4emJmNng5emlQUXRIbnhlTFhNY0xoeU9idERzdUVxVzJUcTNrV05GQ3FqaEVteWEtVXZVSHlQTkFQVXlDbTEzM05HWU9jd1lmMHVwRDdia24yYXg3aHdLM2E4cTlHR2IzWWJZQWdHZkNiaFNBMHp1QWJfXzdqTmN3TEZvbWl3Q3ZJQVhmLVNrZWdYT04zd2o2UTlZV1FKV250M1lLX2ZZWlUzVXh3SEcwaVh1VXBYbTVORmJKNkgyMzI2Qw?oc=5)\n- **定制 AI 芯片是否能创造比前沿模型更多价值**\n  Yahoo Finance 探讨定制 AI 芯片与前沿模型的价值对比。（12-31 05:27 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMirAFBVV95cUxQQXpwbWZtTm1UVjhJeFNUNjNDSjlHSnZyU3BvcEVFTV92ZnlrLTFLZF8yMFlFNU5YeXBnZmN2cE9US1JROUhIZktQWkl4RmQ0aTBqeDIzd2hzc19rbmxlYW9INkZjUk8yT2xRT1RaTWZXWm5mVlVKYVpVMVotcVVBRUJwNGJMeF92TERWNGc0UUpmTlRPSkVqTHRUMjYtX054eWVSckZSWXM2b2hO?oc=5)\n- **Sherrill AI 安全框架被州长们采纳**\n  Sherrill AI 安全框架已被多位州长采纳，用于推动 AI 安全治理。（12-31 04:41 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiZkFVX3lxTE1HTzN5cE1udDM0NlJmd2F6ZUtRMlNkajljT1d3N1c3VmxrbWNtajY3MVowQ0hkYVljc0FaNUtSdTRPVGxQQWhiR2ZuLW5jYWlhY0ZCTjFrY2JDRkIwdlBXbDhTNEQwZw?oc=5)\n- **Kevin Roberts 警告伯尼·桑德斯的 AI 监管推动是政府权力扩张**\n  Kevin Roberts 警告称，伯尼·桑德斯推动的 AI 监管是政府权力扩张。（12-31 03:32 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiW0FVX3lxTE1xZWU3bmYwb2U3ajZndkRCcE54MzlLZ0FJM01yd2VDcUtkQUtqNGFiZDN6ZkhUbURWTmVCd3FLdVMzQ3RIM2JTbjI2bHVtM3pxd3Jxb2hCVE1lVGM?oc=5)\n- **新罕布什尔州特别工作组建议有针对性的 AI 监管，而非全面障碍**\n  新罕布什尔州特别工作组建议采取有针对性的 AI 监管，而非设置全面障碍。（12-30 22:00 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMilgFBVV95cUxQbm45SEVNZTlwb1lWdlZOWXI5M3ZHZngwV3VnX1BkTEdiQjVTTGtwTWtMZWZIQmNrelg2Q0FRRktBM3lGWkFtTldhRXFCeDFtVVdtbFJuTFNITHZXdzNWa0dZWWIwY3RUSXRmODZMVkpmeTRzUWVDTlMxZFJ6NGNKUER4dDVSSEFhYWdQcmx3ZlVsbGU4U2c?oc=5)\n- **Sherrill 州长宣布与其他州长共同推进 AI 安全工作**\n  Sherrill 州长宣布与其他州长联合开展 AI 安全合作。（12-30 21:39 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiowFBVV95cUxQSlAxVzdvdlRWLXBYeDhkUTZ1N2tuS2xjaWY4eHA0d0NyT1BUMFlsVm9ZZWh3SHh4bmN5Zk5Zb2Ztcll5R09sMU1oa0ZpVk9iODExX1dCUHA4a3U1SEpSNWREQV9ZeDlEMlp2Y2lIR19CdnNWakZHY3UtMFQzQURaYTdqdUllZEYyRUhReXdybzdzSHdGVzNDMWdBME9uM0UxbGtN?oc=5)\n- **一起性侵案件凸显 AI 安全的局限性**\n  Compact Mag 报道称，一起性侵案件展示了 AI 安全的局限性。（12-30 20:46 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMijAFBVV95cUxOZjNfeXhQd2J5ZkFrcGhpNkp1MVlfdkNMcmY5VkRzbXhXX3hGdkhlYjJ4OGpsbm9wRlZDRVZZbnE5cmlXQkUzVlNjX3p3U1JweTFUZXljZ3JUU2ZFdGZrMDJsV2xVMDVRbnk3VFVQTnlCSy1lMmk5MUdvdEt5MmtpZWY2dlJwTzhuX0dWbA?oc=5)";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>

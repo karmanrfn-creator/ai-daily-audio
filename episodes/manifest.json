@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-31-ep12-4e2e01",
+    "date": "2026-12-31",
+    "issue": 12,
+    "title": "每日 AI 与科技早报｜2026-12-31（第 12 期）",
+    "audio_files": [
+      "2026-12-31-ep12-4e2e01-core.mp3",
+      "2026-12-31-ep12-4e2e01-overseas.mp3",
+      "2026-12-31-ep12-4e2e01-domestic.mp3",
+      "2026-12-31-ep12-4e2e01-others.mp3"
+    ],
+    "page_file": "2026-12-31-ep12-4e2e01.html",
+    "duration_sec": 503,
+    "size_bytes": 3018672,
+    "item_count": 29,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2026-12-30-ep11-51bdda",
     "date": "2026-12-30",
     "issue": 11,
