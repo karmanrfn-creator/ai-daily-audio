@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2027-01-01（第 13 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 13 期 · 全量 32 条</span>
+    <h1>每日 AI 与科技早报｜2027-01-01（第 13 期）</h1>
+    <div class="meta">日期：2027-01-01 · 分 4 栏 · 总时长约 7:32（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">今日重点</span><span class="ch-meta">5条 · 1:33</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国外新闻</span><span class="ch-meta">6条 · 1:28</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">国内新闻</span><span class="ch-meta">6条 · 1:22</span></button>
+<button class="ch-btn" data-idx="3"><span class="ch-name">其他动态</span><span class="ch-meta">15条 · 3:09</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：今日重点</div>
+    <audio id="player" controls preload="metadata" src="2027-01-01-ep13-a5ab5e-core.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-core"><h3>今日重点（5条 · 1:33）</h3><p class="script-text">1月1日AI早报，第13期。先听今日重点，共5条。<br>第1条，海外，纽约 AI 安全法 1 月 1 日生效，重复违规者最高罚款 300 万美元。纽约州 AI 安全法于 2027 年 1 月 1 日生效，重复违规者将面临最高 300 万美元的罚款。<br>第2条，国产，华为 Atlas 650E 适配 DeepSeek-V4.1-Flash，单卡解码吞吐突破 5000 tokens/s。华为计算官微宣布 Atlas 650E 深度适配 DeepInfer 算子库，在 128K 上下文实测中单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。<br>第3条，海外，谷歌 Gemini 3.8 Flash 与 3.6 Flash API 明日起涨价 100%。谷歌 Gemini API 部分 Flash 模型付费价格将于 2027 年 1 月 1 日翻倍，输入输出价格均恢复标准价。<br>第4条，国产，高端光模块出口飙涨超 100 倍，国产 AI 算力硬件成 2026 外贸新动能。央视财经报道，2026 年 AI 相关算力硬件成为我国外贸增长新动能，部分企业高端光模块出口同比增幅超过 100 倍。<br>第5条，海外，AI 正在产生专家也觉得奇怪的数学。AI 可能正在产生自己的想法，包括一种奇怪的新型数学。<br>今日重点播报完毕。</p></div>
+<div class="script-block" id="script-overseas"><h3>国外新闻（6条 · 1:28）</h3><p class="script-text">国外新闻，共6条。<br>第1条，AI 坟场：未能成功的项目和初创公司持续名单。从苹果屡次延期的 Siri AI 到 OpenAI 混乱的“超级应用”发布，盘点那些关闭或未达预期的 AI 项目。<br>第2条，只改一个词结果就反转，AI 文本检测工具 Pangram 翻车。AI 文本检测工具 Pangram 对同一篇贴文仅改动两处“Claude”为“Chrome”，就给出截然相反的作者归属结论。<br>第3条，2026 年最大的权力博弈。Meta 新建的农村路易斯安那州 AI 数据中心预计年耗电量是新奥尔良市的三倍，当地电力公司计划建设三座新电厂。<br>第4条，OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次。OpenAI 平台部门负责人就 Codex 用量限额反复重置一事道歉，字里行间暗讽 Anthropic Claude 负责人因“间谍软件”风波致歉。<br>第5条，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。Hacker News 热帖显示，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。<br>第6条，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。Hacker News 热帖显示，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（6条 · 1:22）</h3><p class="script-text">国内新闻，共6条。<br>第1条，眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印。吉利银河 App 充电页面右下角出现“豆包 AI 生成”字样，引发网友对该应用使用 AI 生成设计素材的讨论。<br>第2条，200+任务零样本泛化、89倍效率硬刚 GPT-Ada！具身模型“支楞”起来了。具身模型在 200 多项任务中实现零样本泛化，效率提升 89 倍，与 GPT-Ada 竞争。<br>第3条，威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。威云创达支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。<br>第4条，Kimi 3.2 Flash (332B)。Hacker News 热帖，获得 134 赞、63 条评论。<br>第5条，国产 AI 新突破：DeepSeek 如何引领技术革新。Baidu AI Cloud 报道国产 AI 新突破，DeepSeek 引领技术革新。<br>第6条，港股大模型股拉升，智谱涨超 4%。港股大模型股票拉升，智谱涨幅超过 4%。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（15条 · 3:09）</h3><p class="script-text">其他动态，共15条。<br><br>【芯片与巨头动态】<br>第1条，英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070。GitHub 用户利用开源工具将 GTX 1650 恢复至完整 TU106 配置，CUDA 核心增至 2304 个，并激活 RT 核心与 Tensor 核心，规格接近 RTX 2070。<br>第2条，机械革命预告新款蛟龙 16 Pro 游戏本，“搭载 AMD 最新 X3D 技术”。机械革命宣布新款蛟龙 16 Pro 游戏笔记本将于 2027 年 1 月发布，预计搭载 AMD 锐龙 7 9800HX3D 处理器。<br>第3条，AI 需求激增后，AMD 是否被低估？。Yahoo Finance 探讨 AI 需求激增后 AMD 是否被低估。<br>第4条，英伟达开放权重 AI 模型可能颠覆行业——如果国会允许的话。Reason Magazine 报道英伟达开放权重 AI 模型可能颠覆行业，但需国会允许。<br>第5条，AMD vs. Intel：展望 2027 年我会买哪一只。Nasdaq 文章讨论展望 2027 年在 AMD 和 Intel 之间的选择。<br>第6条，AFP 报道富士康因涉嫌英伟达芯片被盗报道后配合调查。<br><br>【政策与安全】<br>第7条，五位州长概述 AI 安全政策蓝图。PYMNTS.com 报道五位州长概述 AI 安全政策蓝图。<br>第8条，保险责任能否成为 AI 监管的路径？。Yahoo Finance 探讨保险责任能否成为 AI 监管的路径。<br>第9条，CNBC 报道 Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识。<br>第10条，五位民主党州长呼吁 AI 监管。Fox Business 报道五位民主党州长呼吁 AI 监管。<br>第11条，合规筑底，荣誉加冕：简知科技连续三年入选“未来独角兽”。中华网报道简知科技连续三年入选“未来独角兽”。<br>第12条，Salesforce 概述代理式 AI 安全与测试计划。TechTarget 报道 Salesforce 概述代理式 AI 安全与测试计划。<br>第13条，谷歌在 AI 竞赛中将同意视为“速度障碍”——一次 10 亿美元的误判。Hacker News 热帖称谷歌在 AI 竞赛中将同意视为“速度障碍”，造成 10 亿美元误判。<br>第14条，塔兰特的比喻教给我们关于 AI 监管的什么。The Catholic Herald 探讨塔兰特的比喻教给我们关于 AI 监管的什么。<br>第15条，海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。凤凰网财经报道海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2027-01-01（第 13 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2027-01-01 06:30 · AI 摘要版（候选 77 条）</blockquote>
+<h3 style="margin:18px 0 8px;color:#1f2937;">今日最核心</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨纽约 AI 安全法 1 月 1 日生效，重复违规者最高罚款 300 万美元</strong><br>纽约州 AI 安全法于 2027 年 1 月 1 日生效，重复违规者将面临最高 300 万美元的罚款。（01-01 02:05 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxONEZrckRfZjRMZ0RHYy1XTS04WkVUS185OUFrMUtwcy1PVzd4dnRIQUV2RDNqREttSkg4V3UyUXIycG4yQkJOVU1YRmZ3eGlBYmUyWEhlTjlfQU5BUjVBdEZzSXhqeWNmZmxoRFF4cG53SVVHeWNhOEx2blhnZGdNZnp5MHJINEU5Yl9rWkVZNThYbnc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨华为 Atlas 650E 适配 DeepSeek-V4.1-Flash，单卡解码吞吐突破 5000 tokens/s</strong><br>华为计算官微宣布 Atlas 650E 深度适配 DeepInfer 算子库，在 128K 上下文实测中单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。（12-31 23:33 · IT之家 AI 精选；同题信源：Google News · 国产大模型）<a href="https://www.ithome.com/1/050/668.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨谷歌 Gemini 3.8 Flash 与 3.6 Flash API 明日起涨价 100%</strong><br>谷歌 Gemini API 部分 Flash 模型付费价格将于 2027 年 1 月 1 日翻倍，输入输出价格均恢复标准价。（12-31 19:39 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/618.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨高端光模块出口飙涨超 100 倍，国产 AI 算力硬件成 2026 外贸新动能</strong><br>央视财经报道，2026 年 AI 相关算力硬件成为我国外贸增长新动能，部分企业高端光模块出口同比增幅超过 100 倍。（12-31 21:07 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/652.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨AI 正在产生专家也觉得奇怪的数学</strong><br>AI 可能正在产生自己的想法，包括一种奇怪的新型数学。（01-01 03:27 · TechCrunch AI）<a href="https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>AI 坟场：未能成功的项目和初创公司持续名单</strong><br>从苹果屡次延期的 Siri AI 到 OpenAI 混乱的“超级应用”发布，盘点那些关闭或未达预期的 AI 项目。（01-01 02:30 · TechCrunch AI）<a href="https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>只改一个词结果就反转，AI 文本检测工具 Pangram 翻车</strong><br>AI 文本检测工具 Pangram 对同一篇贴文仅改动两处“Claude”为“Chrome”，就给出截然相反的作者归属结论。（12-31 20:59 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/651.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>2026 年最大的权力博弈</strong><br>Meta 新建的农村路易斯安那州 AI 数据中心预计年耗电量是新奥尔良市的三倍，当地电力公司计划建设三座新电厂。（12-31 20:00 · The Verge AI）<a href="https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次</strong><br>OpenAI 平台部门负责人就 Codex 用量限额反复重置一事道歉，字里行间暗讽 Anthropic Claude 负责人因“间谍软件”风波致歉。（12-31 17:41 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/524.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话</strong><br>Hacker News 热帖显示，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。（01-01 05:12 · Hacker News）<a href="https://twitter.com/thdxr/status/2138493207973376212" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金</strong><br>Hacker News 热帖显示，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。（01-01 03:00 · Hacker News）<a href="https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印</strong><br>吉利银河 App 充电页面右下角出现“豆包 AI 生成”字样，引发网友对该应用使用 AI 生成设计素材的讨论。（12-31 22:22 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/660.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>200+任务零样本泛化、89倍效率硬刚 GPT-Ada！具身模型“支楞”起来了</strong><br>具身模型在 200 多项任务中实现零样本泛化，效率提升 89 倍，与 GPT-Ada 竞争。（12-31 11:41 · 量子位）<a href="https://www.qbitai.com/2026/12/520277.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地</strong><br>威云创达支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。（12-31 11:16 · 量子位）<a href="https://www.qbitai.com/2026/12/520260.html" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Kimi 3.2 Flash (332B)</strong><br>Hacker News 热帖，获得 134 赞、63 条评论。（12-31 21:13 · Hacker News）<a href="https://twitter.com/casper_hansen_/status/2138353458055131327" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产 AI 新突破：DeepSeek 如何引领技术革新</strong><br>Baidu AI Cloud 报道国产 AI 新突破，DeepSeek 引领技术革新。（01-01 02:37 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xX1J0dGJTeGFxdHBzM2Qyclg5ZU83NnhpcXUxck50bzdURTZmQ0U1eEdCazJvbGZUcmVwLWlGdGN5WGpTY0RRclNtM2JQU21MTWN6Smd6UGtDYms?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>港股大模型股拉升，智谱涨超 4%</strong><br>港股大模型股票拉升，智谱涨幅超过 4%。（01-01 01:17 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE9xQkJrOUhEbEVwVDdENkJHanN6cThCSnFXZmdOS2R1MnBmYlYzeXZXal80a3pmNXN4eFpGV2pRbFpwa2pjb0hTT1JqVmhsT1ktOGV4b3FiYlI1N19YS25CYw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070</strong><br>GitHub 用户利用开源工具将 GTX 1650 恢复至完整 TU106 配置，CUDA 核心增至 2304 个，并激活 RT 核心与 Tensor 核心，规格接近 RTX 2070。（12-31 23:11 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/665.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>机械革命预告新款蛟龙 16 Pro 游戏本，“搭载 AMD 最新 X3D 技术”</strong><br>机械革命宣布新款蛟龙 16 Pro 游戏笔记本将于 2027 年 1 月发布，预计搭载 AMD 锐龙 7 9800HX3D 处理器。（12-31 18:01 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/580.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AI 需求激增后，AMD 是否被低估？</strong><br>Yahoo Finance 探讨 AI 需求激增后 AMD 是否被低估。（01-01 05:07 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNNjdzSGZ3RWZ6anhNeDl2SU5RaXlwSllOSXRsUWhPcmpyenRZeVY0MkRNaFJRM0lDbWZpWEV2Ym9oQlpiWWZhajRwalJyYktrLWtXVHRFOW13UVo5MDUySUE3U2dIMkIzemh5anlvSzFhbGFIYVduOEQya1ZRRUYyTFZLaDYyVjk4azAzYk5oWmNPdGsxa1ZUSktuZlFtbE9DZUFZSzJ3?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>英伟达开放权重 AI 模型可能颠覆行业——如果国会允许的话</strong><br>Reason Magazine 报道英伟达开放权重 AI 模型可能颠覆行业，但需国会允许。（01-01 05:05 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPUWtMelRVTTVGZmVSeXdLMFNEckxLV3JmcVh5TzV6NVM3aVRvWHd3UmVSV0NuMUhUY2MtWTlkdkd4S2xaZldFTWp2a1lqS3Rld1dwSG8zWXNkN2VJNE5iTlk2SU9idFkwdEQyci1sbWFPelgwNmRlZEt3VnViMUxaeWE1MjVqQ3M0VnBOaTZEZGI1UkRJUmdpMk5jNGpvV3Bzc3dMVXVaZw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AMD vs. Intel：展望 2027 年我会买哪一只</strong><br>Nasdaq 文章讨论展望 2027 年在 AMD 和 Intel 之间的选择。（01-01 04:44 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBMcUVpdktsLWRoVVpHRy1vazFzWmVUcnAyempuNmNlYjlGUTZTcGRIU2ZvNnNUUF9uUEF2a2RsTUlqSTRLaThISC1HSnhCSm5mR1BkbTlaQkVrcWhQLTJZT1E3SDAtMkxSMUNpVGxZSnZvSnNlSVNScWNYU2Y?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>富士康因涉嫌英伟达芯片被盗报道后配合调查</strong><br>AFP 报道富士康因涉嫌英伟达芯片被盗报道后配合调查。（01-01 03:34 · Google News · AI 芯片与管制）<a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5wTFFwU2FtUENPMDdYMGtJcG5Kc0xoLUlINUtwVGlwRzU5S0V0dlo2MWJYdUpkd2pJY3ZqLWZuMVozMHJlNUt1VnBCZw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>五位州长概述 AI 安全政策蓝图</strong><br>PYMNTS.com 报道五位州长概述 AI 安全政策蓝图。（01-01 03:31 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOY3hpcFRscnpsMlMtMWpRVEx2MG9GMk1NNElJWk1Lcy1jWjB2YncyVW1zcnJMS1J5cDA2T2d6OVFDeUtCaVZxTnVBQUpZMElkT2w2X2pQYzRuT2dwZFRkUjg1S3FZMzRlZ0RLOUFuSWpHOEFiV0M1cFREM1BwZmxzZjJRNFJ3OWlLZ3V5SExyX2RNUUVzMXVJeHpWS3RkWmI1N3RTaHpic1dGRktEUm5wMA?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>保险责任能否成为 AI 监管的路径？</strong><br>Yahoo Finance 探讨保险责任能否成为 AI 监管的路径。（01-01 02:34 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNMzFkNWd2RG5UdDZQSV9IcmVEMGxJRGpEN1lGUkRYWUl2cE1PNjBoNlhrWjFxWS1kZ3dwNWo3Yi1NUkJpbGo4S2VFQS0wY1lSd095VFM4TmxpLVVCXzYzXzhvMmIzV1Z6MVlURVpaTmdDMEppcW43MVJETVFDbU04aVplTy1GSGdUeEduS3YycmRRbnhxX01uc0NQMl9WN0JO?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识</strong><br>CNBC 报道 Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识。（01-01 00:30 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNUzdTLTBWOGdZQkR1MllIcVRpTXA2RXFRaFhOdm1fcGxUdzdLdkx3eU9qaHBLSU15MVVXTjBXUE1RTURkOGFwMUNFWGpDQXRUdkNWXzdUUkR4THFvNUVJTG92SDdkY1Z2d0V0b2VGbFFTekVDcTVDNDZucFhoWXB3UzJyUlVYNlI2dkltOHluLXppYUstWGl4ZElmTXpQNHZ6Z0drTXdvaW0wQkxVV0JWVWtpTVJmdjR6TkotWQ?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>五位民主党州长呼吁 AI 监管</strong><br>Fox Business 报道五位民主党州长呼吁 AI 监管。（12-31 23:28 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwMnl2Zmd3OUVsUV93bWxLai1oUi0zdWRkeHdBeXBOQnhtR3BBSlUzZHZ2VDNuXzJqYUNUb0lSdkxhWnRxU0JId2JCbUVhTXhkeDJtVERIVFdlMmc?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>合规筑底，荣誉加冕：简知科技连续三年入选“未来独角兽”</strong><br>中华网报道简知科技连续三年入选“未来独角兽”。（12-31 22:27 · Google News · 国内 AI 政策与算力）<a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5RNm9KaXQzemxvY0tiVGdzcS1WWGwyMjJLSkZFdjF2OHExZWtSYm00SHZfTmxWR1RyaXRrZWxWZDl1NktpTk95ZHQ3QzdnbENEZUJmaU5KVUNaY2JZOWdxT29UaExJTVdvaERicA?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Salesforce 概述代理式 AI 安全与测试计划</strong><br>TechTarget 报道 Salesforce 概述代理式 AI 安全与测试计划。（12-31 22:21 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPYnVvM19WSFVKcXhXZUp2ZUpwRHk4alNBV0pfbGVobi1fY0VMemdZWVNuYTgyTlk4djhxNFdMVjdUUkhWa2dEdlhMbXFVcFZ2S0NUd1VOdGc3U2NVOVAwZ0JVTmVZWjNxVTB1ZFh5ZVFpZWYwZFBLZU1jTDhZNUNXc21yTFhOVHRZM01HN29KUzlObC04ai1Mbm01Yw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>谷歌在 AI 竞赛中将同意视为“速度障碍”——一次 10 亿美元的误判</strong><br>Hacker News 热帖称谷歌在 AI 竞赛中将同意视为“速度障碍”，造成 10 亿美元误判。（01-01 03:27 · Hacker News）<a href="https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>塔兰特的比喻教给我们关于 AI 监管的什么</strong><br>The Catholic Herald 探讨塔兰特的比喻教给我们关于 AI 监管的什么。（12-31 19:15 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNUFhTRUxfNnd0cThZYU50WVIxS3UwZm1Zc2czd0otRVJnNjdJZ3lXMXZFcGdaREk3bVlRRjhFSjZPN0p2dTBldGF0R1pMSFZCV1djaXhvUGlWY3RBMkRITV95RlhLRTBvUlVGalV1RWZVSk5zTFJqNW4ydE9udzJQT3FDMWJpdjZRTEdLZjJFRk5aTU9QYldkODMzY2ZlMjZ4X0E?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段</strong><br>凤凰网财经报道海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。（12-31 18:06 · Google News · 国内 AI 政策与算力）<a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFBOUm5iOF85UWt5NEI2djJtbTU2Y1RuRm9QR0NmendRRUdGWERGT05OMW14T0FOejBoVDRkeTN1c3RNT2RtZnRjYzBjaGRXbHEt?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "core", "label": "今日重点", "item_count": 5, "file": "2027-01-01-ep13-a5ab5e-core.mp3", "duration": "1:33", "script": "1月1日AI早报，第13期。先听今日重点，共5条。\n第1条，海外，纽约 AI 安全法 1 月 1 日生效，重复违规者最高罚款 300 万美元。纽约州 AI 安全法于 2027 年 1 月 1 日生效，重复违规者将面临最高 300 万美元的罚款。\n第2条，国产，华为 Atlas 650E 适配 DeepSeek-V4.1-Flash，单卡解码吞吐突破 5000 tokens/s。华为计算官微宣布 Atlas 650E 深度适配 DeepInfer 算子库，在 128K 上下文实测中单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。\n第3条，海外，谷歌 Gemini 3.8 Flash 与 3.6 Flash API 明日起涨价 100%。谷歌 Gemini API 部分 Flash 模型付费价格将于 2027 年 1 月 1 日翻倍，输入输出价格均恢复标准价。\n第4条，国产，高端光模块出口飙涨超 100 倍，国产 AI 算力硬件成 2026 外贸新动能。央视财经报道，2026 年 AI 相关算力硬件成为我国外贸增长新动能，部分企业高端光模块出口同比增幅超过 100 倍。\n第5条，海外，AI 正在产生专家也觉得奇怪的数学。AI 可能正在产生自己的想法，包括一种奇怪的新型数学。\n今日重点播报完毕。"}, {"key": "overseas", "label": "国外新闻", "item_count": 6, "file": "2027-01-01-ep13-a5ab5e-overseas.mp3", "duration": "1:28", "script": "国外新闻，共6条。\n第1条，AI 坟场：未能成功的项目和初创公司持续名单。从苹果屡次延期的 Siri AI 到 OpenAI 混乱的“超级应用”发布，盘点那些关闭或未达预期的 AI 项目。\n第2条，只改一个词结果就反转，AI 文本检测工具 Pangram 翻车。AI 文本检测工具 Pangram 对同一篇贴文仅改动两处“Claude”为“Chrome”，就给出截然相反的作者归属结论。\n第3条，2026 年最大的权力博弈。Meta 新建的农村路易斯安那州 AI 数据中心预计年耗电量是新奥尔良市的三倍，当地电力公司计划建设三座新电厂。\n第4条，OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次。OpenAI 平台部门负责人就 Codex 用量限额反复重置一事道歉，字里行间暗讽 Anthropic Claude 负责人因“间谍软件”风波致歉。\n第5条，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。Hacker News 热帖显示，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。\n第6条，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。Hacker News 热帖显示，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 6, "file": "2027-01-01-ep13-a5ab5e-domestic.mp3", "duration": "1:22", "script": "国内新闻，共6条。\n第1条，眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印。吉利银河 App 充电页面右下角出现“豆包 AI 生成”字样，引发网友对该应用使用 AI 生成设计素材的讨论。\n第2条，200+任务零样本泛化、89倍效率硬刚 GPT-Ada！具身模型“支楞”起来了。具身模型在 200 多项任务中实现零样本泛化，效率提升 89 倍，与 GPT-Ada 竞争。\n第3条，威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。威云创达支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。\n第4条，Kimi 3.2 Flash (332B)。Hacker News 热帖，获得 134 赞、63 条评论。\n第5条，国产 AI 新突破：DeepSeek 如何引领技术革新。Baidu AI Cloud 报道国产 AI 新突破，DeepSeek 引领技术革新。\n第6条，港股大模型股拉升，智谱涨超 4%。港股大模型股票拉升，智谱涨幅超过 4%。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 15, "file": "2027-01-01-ep13-a5ab5e-others.mp3", "duration": "3:09", "script": "其他动态，共15条。\n\n【芯片与巨头动态】\n第1条，英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070。GitHub 用户利用开源工具将 GTX 1650 恢复至完整 TU106 配置，CUDA 核心增至 2304 个，并激活 RT 核心与 Tensor 核心，规格接近 RTX 2070。\n第2条，机械革命预告新款蛟龙 16 Pro 游戏本，“搭载 AMD 最新 X3D 技术”。机械革命宣布新款蛟龙 16 Pro 游戏笔记本将于 2027 年 1 月发布，预计搭载 AMD 锐龙 7 9800HX3D 处理器。\n第3条，AI 需求激增后，AMD 是否被低估？。Yahoo Finance 探讨 AI 需求激增后 AMD 是否被低估。\n第4条，英伟达开放权重 AI 模型可能颠覆行业——如果国会允许的话。Reason Magazine 报道英伟达开放权重 AI 模型可能颠覆行业，但需国会允许。\n第5条，AMD vs. Intel：展望 2027 年我会买哪一只。Nasdaq 文章讨论展望 2027 年在 AMD 和 Intel 之间的选择。\n第6条，AFP 报道富士康因涉嫌英伟达芯片被盗报道后配合调查。\n\n【政策与安全】\n第7条，五位州长概述 AI 安全政策蓝图。PYMNTS.com 报道五位州长概述 AI 安全政策蓝图。\n第8条，保险责任能否成为 AI 监管的路径？。Yahoo Finance 探讨保险责任能否成为 AI 监管的路径。\n第9条，CNBC 报道 Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识。\n第10条，五位民主党州长呼吁 AI 监管。Fox Business 报道五位民主党州长呼吁 AI 监管。\n第11条，合规筑底，荣誉加冕：简知科技连续三年入选“未来独角兽”。中华网报道简知科技连续三年入选“未来独角兽”。\n第12条，Salesforce 概述代理式 AI 安全与测试计划。TechTarget 报道 Salesforce 概述代理式 AI 安全与测试计划。\n第13条，谷歌在 AI 竞赛中将同意视为“速度障碍”——一次 10 亿美元的误判。Hacker News 热帖称谷歌在 AI 竞赛中将同意视为“速度障碍”，造成 10 亿美元误判。\n第14条，塔兰特的比喻教给我们关于 AI 监管的什么。The Catholic Herald 探讨塔兰特的比喻教给我们关于 AI 监管的什么。\n第15条，海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。凤凰网财经报道海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【今日重点】\n1月1日AI早报，第13期。先听今日重点，共5条。\n第1条，海外，纽约 AI 安全法 1 月 1 日生效，重复违规者最高罚款 300 万美元。纽约州 AI 安全法于 2027 年 1 月 1 日生效，重复违规者将面临最高 300 万美元的罚款。\n第2条，国产，华为 Atlas 650E 适配 DeepSeek-V4.1-Flash，单卡解码吞吐突破 5000 tokens/s。华为计算官微宣布 Atlas 650E 深度适配 DeepInfer 算子库，在 128K 上下文实测中单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。\n第3条，海外，谷歌 Gemini 3.8 Flash 与 3.6 Flash API 明日起涨价 100%。谷歌 Gemini API 部分 Flash 模型付费价格将于 2027 年 1 月 1 日翻倍，输入输出价格均恢复标准价。\n第4条，国产，高端光模块出口飙涨超 100 倍，国产 AI 算力硬件成 2026 外贸新动能。央视财经报道，2026 年 AI 相关算力硬件成为我国外贸增长新动能，部分企业高端光模块出口同比增幅超过 100 倍。\n第5条，海外，AI 正在产生专家也觉得奇怪的数学。AI 可能正在产生自己的想法，包括一种奇怪的新型数学。\n今日重点播报完毕。\n\n【国外新闻】\n国外新闻，共6条。\n第1条，AI 坟场：未能成功的项目和初创公司持续名单。从苹果屡次延期的 Siri AI 到 OpenAI 混乱的“超级应用”发布，盘点那些关闭或未达预期的 AI 项目。\n第2条，只改一个词结果就反转，AI 文本检测工具 Pangram 翻车。AI 文本检测工具 Pangram 对同一篇贴文仅改动两处“Claude”为“Chrome”，就给出截然相反的作者归属结论。\n第3条，2026 年最大的权力博弈。Meta 新建的农村路易斯安那州 AI 数据中心预计年耗电量是新奥尔良市的三倍，当地电力公司计划建设三座新电厂。\n第4条，OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次。OpenAI 平台部门负责人就 Codex 用量限额反复重置一事道歉，字里行间暗讽 Anthropic Claude 负责人因“间谍软件”风波致歉。\n第5条，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。Hacker News 热帖显示，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。\n第6条，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。Hacker News 热帖显示，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共6条。\n第1条，眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印。吉利银河 App 充电页面右下角出现“豆包 AI 生成”字样，引发网友对该应用使用 AI 生成设计素材的讨论。\n第2条，200+任务零样本泛化、89倍效率硬刚 GPT-Ada！具身模型“支楞”起来了。具身模型在 200 多项任务中实现零样本泛化，效率提升 89 倍，与 GPT-Ada 竞争。\n第3条，威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。威云创达支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。\n第4条，Kimi 3.2 Flash (332B)。Hacker News 热帖，获得 134 赞、63 条评论。\n第5条，国产 AI 新突破：DeepSeek 如何引领技术革新。Baidu AI Cloud 报道国产 AI 新突破，DeepSeek 引领技术革新。\n第6条，港股大模型股拉升，智谱涨超 4%。港股大模型股票拉升，智谱涨幅超过 4%。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共15条。\n\n【芯片与巨头动态】\n第1条，英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070。GitHub 用户利用开源工具将 GTX 1650 恢复至完整 TU106 配置，CUDA 核心增至 2304 个，并激活 RT 核心与 Tensor 核心，规格接近 RTX 2070。\n第2条，机械革命预告新款蛟龙 16 Pro 游戏本，“搭载 AMD 最新 X3D 技术”。机械革命宣布新款蛟龙 16 Pro 游戏笔记本将于 2027 年 1 月发布，预计搭载 AMD 锐龙 7 9800HX3D 处理器。\n第3条，AI 需求激增后，AMD 是否被低估？。Yahoo Finance 探讨 AI 需求激增后 AMD 是否被低估。\n第4条，英伟达开放权重 AI 模型可能颠覆行业——如果国会允许的话。Reason Magazine 报道英伟达开放权重 AI 模型可能颠覆行业，但需国会允许。\n第5条，AMD vs. Intel：展望 2027 年我会买哪一只。Nasdaq 文章讨论展望 2027 年在 AMD 和 Intel 之间的选择。\n第6条，AFP 报道富士康因涉嫌英伟达芯片被盗报道后配合调查。\n\n【政策与安全】\n第7条，五位州长概述 AI 安全政策蓝图。PYMNTS.com 报道五位州长概述 AI 安全政策蓝图。\n第8条，保险责任能否成为 AI 监管的路径？。Yahoo Finance 探讨保险责任能否成为 AI 监管的路径。\n第9条，CNBC 报道 Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识。\n第10条，五位民主党州长呼吁 AI 监管。Fox Business 报道五位民主党州长呼吁 AI 监管。\n第11条，合规筑底，荣誉加冕：简知科技连续三年入选“未来独角兽”。中华网报道简知科技连续三年入选“未来独角兽”。\n第12条，Salesforce 概述代理式 AI 安全与测试计划。TechTarget 报道 Salesforce 概述代理式 AI 安全与测试计划。\n第13条，谷歌在 AI 竞赛中将同意视为“速度障碍”——一次 10 亿美元的误判。Hacker News 热帖称谷歌在 AI 竞赛中将同意视为“速度障碍”，造成 10 亿美元误判。\n第14条，塔兰特的比喻教给我们关于 AI 监管的什么。The Catholic Herald 探讨塔兰特的比喻教给我们关于 AI 监管的什么。\n第15条，海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。凤凰网财经报道海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2027-01-01（第 13 期）\n> 北京时间 2027-01-01 06:30 · AI 摘要版（候选 77 条）\n\n### 今日最核心\n- **海外丨纽约 AI 安全法 1 月 1 日生效，重复违规者最高罚款 300 万美元**\n  纽约州 AI 安全法于 2027 年 1 月 1 日生效，重复违规者将面临最高 300 万美元的罚款。（01-01 02:05 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMikwFBVV95cUxONEZrckRfZjRMZ0RHYy1XTS04WkVUS185OUFrMUtwcy1PVzd4dnRIQUV2RDNqREttSkg4V3UyUXIycG4yQkJOVU1YRmZ3eGlBYmUyWEhlTjlfQU5BUjVBdEZzSXhqeWNmZmxoRFF4cG53SVVHeWNhOEx2blhnZGdNZnp5MHJINEU5Yl9rWkVZNThYbnc?oc=5)\n- **国产丨华为 Atlas 650E 适配 DeepSeek-V4.1-Flash，单卡解码吞吐突破 5000 tokens/s**\n  华为计算官微宣布 Atlas 650E 深度适配 DeepInfer 算子库，在 128K 上下文实测中单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。（12-31 23:33 · IT之家 AI 精选；同题信源：Google News · 国产大模型）[原文链接](https://www.ithome.com/1/050/668.htm)\n- **海外丨谷歌 Gemini 3.8 Flash 与 3.6 Flash API 明日起涨价 100%**\n  谷歌 Gemini API 部分 Flash 模型付费价格将于 2027 年 1 月 1 日翻倍，输入输出价格均恢复标准价。（12-31 19:39 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/618.htm)\n- **国产丨高端光模块出口飙涨超 100 倍，国产 AI 算力硬件成 2026 外贸新动能**\n  央视财经报道，2026 年 AI 相关算力硬件成为我国外贸增长新动能，部分企业高端光模块出口同比增幅超过 100 倍。（12-31 21:07 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/652.htm)\n- **海外丨AI 正在产生专家也觉得奇怪的数学**\n  AI 可能正在产生自己的想法，包括一种奇怪的新型数学。（01-01 03:27 · TechCrunch AI）[原文链接](https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/)\n\n### 海外大模型\n- **AI 坟场：未能成功的项目和初创公司持续名单**\n  从苹果屡次延期的 Siri AI 到 OpenAI 混乱的“超级应用”发布，盘点那些关闭或未达预期的 AI 项目。（01-01 02:30 · TechCrunch AI）[原文链接](https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/)\n- **只改一个词结果就反转，AI 文本检测工具 Pangram 翻车**\n  AI 文本检测工具 Pangram 对同一篇贴文仅改动两处“Claude”为“Chrome”，就给出截然相反的作者归属结论。（12-31 20:59 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/651.htm)\n- **2026 年最大的权力博弈**\n  Meta 新建的农村路易斯安那州 AI 数据中心预计年耗电量是新奥尔良市的三倍，当地电力公司计划建设三座新电厂。（12-31 20:00 · The Verge AI）[原文链接](https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids)\n- **OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次**\n  OpenAI 平台部门负责人就 Codex 用量限额反复重置一事道歉，字里行间暗讽 Anthropic Claude 负责人因“间谍软件”风波致歉。（12-31 17:41 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/524.htm)\n- **Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话**\n  Hacker News 热帖显示，Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的笑话。（01-01 05:12 · Hacker News）[原文链接](https://twitter.com/thdxr/status/2138493207973376212)\n- **每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金**\n  Hacker News 热帖显示，每位新当选的民主党众议员都收到来自 Anthropic 人士的竞选资金。（01-01 03:00 · Hacker News）[原文链接](https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic)\n\n### 国产大模型\n- **眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印**\n  吉利银河 App 充电页面右下角出现“豆包 AI 生成”字样，引发网友对该应用使用 AI 生成设计素材的讨论。（12-31 22:22 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/660.htm)\n- **200+任务零样本泛化、89倍效率硬刚 GPT-Ada！具身模型“支楞”起来了**\n  具身模型在 200 多项任务中实现零样本泛化，效率提升 89 倍，与 GPT-Ada 竞争。（12-31 11:41 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520277.html)\n- **威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地**\n  威云创达支持 Sand.ai 新一代模型 MAGI-2 本地部署，加速 AI 视频创作技术落地。（12-31 11:16 · 量子位）[原文链接](https://www.qbitai.com/2026/12/520260.html)\n- **Kimi 3.2 Flash (332B)**\n  Hacker News 热帖，获得 134 赞、63 条评论。（12-31 21:13 · Hacker News）[原文链接](https://twitter.com/casper_hansen_/status/2138353458055131327)\n- **国产 AI 新突破：DeepSeek 如何引领技术革新**\n  Baidu AI Cloud 报道国产 AI 新突破，DeepSeek 引领技术革新。（01-01 02:37 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xX1J0dGJTeGFxdHBzM2Qyclg5ZU83NnhpcXUxck50bzdURTZmQ0U1eEdCazJvbGZUcmVwLWlGdGN5WGpTY0RRclNtM2JQU21MTWN6Smd6UGtDYms?oc=5)\n- **港股大模型股拉升，智谱涨超 4%**\n  港股大模型股票拉升，智谱涨幅超过 4%。（01-01 01:17 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiYEFVX3lxTE9xQkJrOUhEbEVwVDdENkJHanN6cThCSnFXZmdOS2R1MnBmYlYzeXZXal80a3pmNXN4eFpGV2pRbFpwa2pjb0hTT1JqVmhsT1ktOGV4b3FiYlI1N19YS25CYw?oc=5)\n\n### 芯片与巨头动态\n- **英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070**\n  GitHub 用户利用开源工具将 GTX 1650 恢复至完整 TU106 配置，CUDA 核心增至 2304 个，并激活 RT 核心与 Tensor 核心，规格接近 RTX 2070。（12-31 23:11 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/665.htm)\n- **机械革命预告新款蛟龙 16 Pro 游戏本，“搭载 AMD 最新 X3D 技术”**\n  机械革命宣布新款蛟龙 16 Pro 游戏笔记本将于 2027 年 1 月发布，预计搭载 AMD 锐龙 7 9800HX3D 处理器。（12-31 18:01 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/580.htm)\n- **AI 需求激增后，AMD 是否被低估？**\n  Yahoo Finance 探讨 AI 需求激增后 AMD 是否被低估。（01-01 05:07 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMipgFBVV95cUxNNjdzSGZ3RWZ6anhNeDl2SU5RaXlwSllOSXRsUWhPcmpyenRZeVY0MkRNaFJRM0lDbWZpWEV2Ym9oQlpiWWZhajRwalJyYktrLWtXVHRFOW13UVo5MDUySUE3U2dIMkIzemh5anlvSzFhbGFIYVduOEQya1ZRRUYyTFZLaDYyVjk4azAzYk5oWmNPdGsxa1ZUSktuZlFtbE9DZUFZSzJ3?oc=5)\n- **英伟达开放权重 AI 模型可能颠覆行业——如果国会允许的话**\n  Reason Magazine 报道英伟达开放权重 AI 模型可能颠覆行业，但需国会允许。（01-01 05:05 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMipwFBVV95cUxPUWtMelRVTTVGZmVSeXdLMFNEckxLV3JmcVh5TzV6NVM3aVRvWHd3UmVSV0NuMUhUY2MtWTlkdkd4S2xaZldFTWp2a1lqS3Rld1dwSG8zWXNkN2VJNE5iTlk2SU9idFkwdEQyci1sbWFPelgwNmRlZEt3VnViMUxaeWE1MjVqQ3M0VnBOaTZEZGI1UkRJUmdpMk5jNGpvV3Bzc3dMVXVaZw?oc=5)\n- **AMD vs. Intel：展望 2027 年我会买哪一只**\n  Nasdaq 文章讨论展望 2027 年在 AMD 和 Intel 之间的选择。（01-01 04:44 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMifEFVX3lxTFBMcUVpdktsLWRoVVpHRy1vazFzWmVUcnAyempuNmNlYjlGUTZTcGRIU2ZvNnNUUF9uUEF2a2RsTUlqSTRLaThISC1HSnhCSm5mR1BkbTlaQkVrcWhQLTJZT1E3SDAtMkxSMUNpVGxZSnZvSnNlSVNScWNYU2Y?oc=5)\n- **富士康因涉嫌英伟达芯片被盗报道后配合调查**\n  AFP 报道富士康因涉嫌英伟达芯片被盗报道后配合调查。（01-01 03:34 · Google News · AI 芯片与管制）[原文链接](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5wTFFwU2FtUENPMDdYMGtJcG5Kc0xoLUlINUtwVGlwRzU5S0V0dlo2MWJYdUpkd2pJY3ZqLWZuMVozMHJlNUt1VnBCZw?oc=5)\n\n### 政策与安全\n- **五位州长概述 AI 安全政策蓝图**\n  PYMNTS.com 报道五位州长概述 AI 安全政策蓝图。（01-01 03:31 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMisAFBVV95cUxOY3hpcFRscnpsMlMtMWpRVEx2MG9GMk1NNElJWk1Lcy1jWjB2YncyVW1zcnJMS1J5cDA2T2d6OVFDeUtCaVZxTnVBQUpZMElkT2w2X2pQYzRuT2dwZFRkUjg1S3FZMzRlZ0RLOUFuSWpHOEFiV0M1cFREM1BwZmxzZjJRNFJ3OWlLZ3V5SExyX2RNUUVzMXVJeHpWS3RkWmI1N3RTaHpic1dGRktEUm5wMA?oc=5)\n- **保险责任能否成为 AI 监管的路径？**\n  Yahoo Finance 探讨保险责任能否成为 AI 监管的路径。（01-01 02:34 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMioAFBVV95cUxNMzFkNWd2RG5UdDZQSV9IcmVEMGxJRGpEN1lGUkRYWUl2cE1PNjBoNlhrWjFxWS1kZ3dwNWo3Yi1NUkJpbGo4S2VFQS0wY1lSd095VFM4TmxpLVVCXzYzXzhvMmIzV1Z6MVlURVpaTmdDMEppcW43MVJETVFDbU04aVplTy1GSGdUeEduS3YycmRRbnhxX01uc0NQMl9WN0JO?oc=5)\n- **Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识**\n  CNBC 报道 Pangaea Policy 的 Terry Haines 称华盛顿缺乏 AI 监管共识。（01-01 00:30 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMivAFBVV95cUxNUzdTLTBWOGdZQkR1MllIcVRpTXA2RXFRaFhOdm1fcGxUdzdLdkx3eU9qaHBLSU15MVVXTjBXUE1RTURkOGFwMUNFWGpDQXRUdkNWXzdUUkR4THFvNUVJTG92SDdkY1Z2d0V0b2VGbFFTekVDcTVDNDZucFhoWXB3UzJyUlVYNlI2dkltOHluLXppYUstWGl4ZElmTXpQNHZ6Z0drTXdvaW0wQkxVV0JWVWtpTVJmdjR6TkotWQ?oc=5)\n- **五位民主党州长呼吁 AI 监管**\n  Fox Business 报道五位民主党州长呼吁 AI 监管。（12-31 23:28 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwMnl2Zmd3OUVsUV93bWxLai1oUi0zdWRkeHdBeXBOQnhtR3BBSlUzZHZ2VDNuXzJqYUNUb0lSdkxhWnRxU0JId2JCbUVhTXhkeDJtVERIVFdlMmc?oc=5)\n- **合规筑底，荣誉加冕：简知科技连续三年入选“未来独角兽”**\n  中华网报道简知科技连续三年入选“未来独角兽”。（12-31 22:27 · Google News · 国内 AI 政策与算力）[原文链接](https://news.google.com/rss/articles/CBMibEFVX3lxTE5RNm9KaXQzemxvY0tiVGdzcS1WWGwyMjJLSkZFdjF2OHExZWtSYm00SHZfTmxWR1RyaXRrZWxWZDl1NktpTk95ZHQ3QzdnbENEZUJmaU5KVUNaY2JZOWdxT29UaExJTVdvaERicA?oc=5)\n- **Salesforce 概述代理式 AI 安全与测试计划**\n  TechTarget 报道 Salesforce 概述代理式 AI 安全与测试计划。（12-31 22:21 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMimwFBVV95cUxPYnVvM19WSFVKcXhXZUp2ZUpwRHk4alNBV0pfbGVobi1fY0VMemdZWVNuYTgyTlk4djhxNFdMVjdUUkhWa2dEdlhMbXFVcFZ2S0NUd1VOdGc3U2NVOVAwZ0JVTmVZWjNxVTB1ZFh5ZVFpZWYwZFBLZU1jTDhZNUNXc21yTFhOVHRZM01HN29KUzlObC04ai1Mbm01Yw?oc=5)\n- **谷歌在 AI 竞赛中将同意视为“速度障碍”——一次 10 亿美元的误判**\n  Hacker News 热帖称谷歌在 AI 竞赛中将同意视为“速度障碍”，造成 10 亿美元误判。（01-01 03:27 · Hacker News）[原文链接](https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent)\n- **塔兰特的比喻教给我们关于 AI 监管的什么**\n  The Catholic Herald 探讨塔兰特的比喻教给我们关于 AI 监管的什么。（12-31 19:15 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiogFBVV95cUxNUFhTRUxfNnd0cThZYU50WVIxS3UwZm1Zc2czd0otRVJnNjdJZ3lXMXZFcGdaREk3bVlRRjhFSjZPN0p2dTBldGF0R1pMSFZCV1djaXhvUGlWY3RBMkRITV95RlhLRTBvUlVGalV1RWZVSk5zTFJqNW4ydE9udzJQT3FDMWJpdjZRTEdLZjJFRk5aTU9QYldkODMzY2ZlMjZ4X0E?oc=5)\n- **海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段**\n  凤凰网财经报道海亮科服 OpenSpan 生涯大模型完成网信办备案，面向基础教育全学段。（12-31 18:06 · Google News · 国内 AI 政策与算力）[原文链接](https://news.google.com/rss/articles/CBMiUEFVX3lxTFBOUm5iOF85UWt5NEI2djJtbTU2Y1RuRm9QR0NmendRRUdGWERGT05OMW14T0FOejBoVDRkeTN1c3RNT2RtZnRjYzBjaGRXbHEt?oc=5)";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>
