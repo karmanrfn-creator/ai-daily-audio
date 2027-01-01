@@ -1,5 +1,22 @@
 [
   {
+    "id": "2027-01-02-ep14-33344e",
+    "date": "2027-01-02",
+    "issue": 14,
+    "title": "每日 AI 与科技早报｜2027-01-02（第 14 期）",
+    "audio_files": [
+      "2027-01-02-ep14-33344e-core.mp3",
+      "2027-01-02-ep14-33344e-overseas.mp3",
+      "2027-01-02-ep14-33344e-domestic.mp3",
+      "2027-01-02-ep14-33344e-others.mp3"
+    ],
+    "page_file": "2027-01-02-ep14-33344e.html",
+    "duration_sec": 476,
+    "size_bytes": 2854368,
+    "item_count": 26,
+    "provider": "edge:zh-CN-YunyangNeural"
+  },
+  {
     "id": "2027-01-01-ep13-a5ab5e",
     "date": "2027-01-01",
     "issue": 13,

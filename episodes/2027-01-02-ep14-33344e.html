@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每日 AI 与科技早报｜2027-01-02（第 14 期）</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eff6ff; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 40px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .back { display:inline-block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .badge { display:inline-block; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; font-weight:600; }
+  h1 { font-size:20px; margin:8px 0 4px; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .ch-btn { text-align:left; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:9px 11px; cursor:pointer; }
+  .ch-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .ch-name { display:block; font-size:14px; font-weight:700; }
+  .ch-meta { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .ch-btn.active .ch-meta { color:var(--accent); opacity:.85; }
+  .now-playing { font-size:13px; font-weight:600; margin-bottom:4px; }
+  audio { width:100%; margin:4px 0 10px; }
+  .controls-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .speeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .speeds span { font-size:12px; color:var(--muted); }
+  button.chip { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:4px 9px; font-size:12px; cursor:pointer; }
+  button.chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .auto-next { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button.btn { flex:1; min-width:120px; text-align:center; border:none; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--accent-soft); color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; text-align:center; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .script-block { border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px; }
+  .script-block:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .script-block h3 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .script-text { margin:0; font-size:14px; }
+  .news-content a { color:var(--accent); }
+  .news-content h2 { font-size:17px; margin-top:4px; }
+  .news-content h3 { font-size:15px; margin:16px 0 6px; }
+  .news-content ul { padding-left:18px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; display:none; z-index:99; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 往期早报归档</a>
+  <div class="card">
+    <span class="badge">AI 早报语音 · 第 14 期 · 全量 26 条</span>
+    <h1>每日 AI 与科技早报｜2027-01-02（第 14 期）</h1>
+    <div class="meta">日期：2027-01-02 · 分 4 栏 · 总时长约 7:56（可点选分栏播放）</div>
+    <div class="chapters">
+      <button class="ch-btn active" data-idx="0"><span class="ch-name">今日重点</span><span class="ch-meta">5条 · 1:24</span></button>
+<button class="ch-btn" data-idx="1"><span class="ch-name">国外新闻</span><span class="ch-meta">5条 · 1:36</span></button>
+<button class="ch-btn" data-idx="2"><span class="ch-name">国内新闻</span><span class="ch-meta">5条 · 1:18</span></button>
+<button class="ch-btn" data-idx="3"><span class="ch-name">其他动态</span><span class="ch-meta">11条 · 3:38</span></button>
+    </div>
+    <div class="now-playing" id="nowPlaying">正在加载：今日重点</div>
+    <audio id="player" controls preload="metadata" src="2027-01-02-ep14-33344e-core.mp3"></audio>
+    <div class="controls-row">
+      <div class="speeds">
+        <span>倍速：</span>
+        <button class="chip active" data-rate="1">1.0x</button>
+        <button class="chip" data-rate="1.25">1.25x</button>
+        <button class="chip" data-rate="1.5">1.5x</button>
+        <button class="chip" data-rate="2">2.0x</button>
+      </div>
+      <label class="auto-next"><input type="checkbox" id="autoNext" checked>播完连播下一栏</label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyChapter">复制本栏稿</button>
+      <button class="btn btn-secondary" id="copyAllScript">复制全部稿</button>
+      <button class="btn btn-secondary" id="copyFull">复制早报全文</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="script">分栏朗读稿</button>
+    <button class="tab" data-tab="full">完整文字早报</button>
+  </div>
+
+  <div class="card" id="panel-script">
+    <div class="script-block" id="script-core"><h3>今日重点（5条 · 1:24）</h3><p class="script-text">1月2日AI早报，第14期。先听今日重点，共5条。<br>第1条，海外，Plaud 称黑客可能访问用户私密录音与对话。Plaud 于 2027-01-02 宣布发生数据泄露，黑客可能获取用户的完整录音、转录文本及 AI 摘要。<br>第2条，海外，Anthropic 称无意将聊天与位置数据发送给第三方。Anthropic 于 2027-01-02 表示，Claude 的聊天标题和位置数据被无意发送给欺诈防护平台 Sift，持续超两年。<br>第3条，国产，中国移动拟采购 1.1 万张阿里平头哥加速卡。中国移动于 2026-12-30 发布资格预审公告，拟采购 1375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，加速卡总规模达 1.1 万张。<br>第4条，国产，深夜，DeepSeek 崩了。搜狐网于 2027-01-02 报道 DeepSeek 在深夜出现故障。<br>第5条，海外，纽约 AI 安全法生效，OpenAI、Google 与 Meta 面临 72 小时时限。国际商业时报于 2027-01-02 报道，纽约 AI 安全法刚刚生效，相关开发者面临 72 小时合规时限。<br>今日重点播报完毕。</p></div>
+<div class="script-block" id="script-overseas"><h3>国外新闻（5条 · 1:36）</h3><p class="script-text">国外新闻，共5条。<br>第1条，亚马逊热销儿童玩具手机被 Claude 扒出暗藏联网程序。博主于 2026-12-31 披露，KOKODI PH05 玩具手机固件中存在隐藏联网程序，可上报 SIM 信息并按远程指令发短信，但设备并无相应硬件。<br>第2条，4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场。River AI 于 2026-12-31 发布 River-1-Base 基座模型并开放权重，由 4 人团队约 60 天构建，性能号称超越耗费 2 至 10 倍算力训练的模型。<br>第3条，OpenAI 回应“偷传用户数据”质疑：传了但没用，已修复 Bug。OpenAI 平台负责人于 2027-01-01 回应称，Codex 应用因 2026-06 的一次更新引入 Bug，导致在分析功能关闭时仍会向服务器发送本地代码变更，现已修复并删除内容。<br>第4条，2027 年新科技法规生效。The Verge AI 于 2027-01-01 报道，多个美国州从当日起实施新规则，涉及在线心理健康风险、能源成本、未披露的 AI 深度伪造等。<br>第5条，Physical AI 的大年伴随可能放缓的警示信号。Ars Technica AI 于 2027-01-01 指出，Physical AI 正在重塑工作、战争和机器人供应链，但也出现可能放缓的迹象。<br>国外新闻播报完毕。</p></div>
+<div class="script-block" id="script-domestic"><h3>国内新闻（5条 · 1:18）</h3><p class="script-text">国内新闻，共5条。<br>第1条，中国联通宣布“元景算力”接入腾讯 WorkBuddy。中国联通于 2027-01-01 宣布元景算力接入腾讯 WorkBuddy，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。<br>第2条，安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了。StepSecurity 于 2027-01-01 披露 ProjectDiscovery 多个 GitHub 仓库出现 CI 密钥泄露事件。<br>第3条，复盘智谱 ZCode 事件：564 次上传失败，3 天整改。搜狐网于 2027-01-01 发布对智谱 ZCode 事件的复盘，提及 564 次上传失败及 3 天整改过程。<br>第4条，Qwen Coder Mac 本地部署实操：AI 代码生成现状与避坑指南。CSDN 于 2027-01-02 发布 Qwen Coder 在 Mac 上的本地部署实操指南。<br>第5条，DeepSeek Harness 实测：一句话生成网页游戏，四款 AI 工具谁更值。CSDN 于 2027-01-01 发布 DeepSeek Harness 实测，对比四款 AI 工具生成网页游戏的表现。<br>国内新闻播报完毕。</p></div>
+<div class="script-block" id="script-others"><h3>其他动态（11条 · 3:38）</h3><p class="script-text">其他动态，共11条。<br><br>【芯片与巨头动态】<br>第1条，DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU 产品线。AMD 日本高管于 2027-01-01 确认，2027 年将继续延长 AM4 平台支持，并扩大入门级处理器产品阵容。<br>第2条，第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持。开发者 Jeff Geerling 于 2026-12-31 发布博文，展示通过第三方驱动让 Apple Silicon Mac 实现外接显卡支持，M4 Mac mini + RTX PRO 6000 跑分逼近 M5 Ultra。<br>第3条，MoDT 连内存也板载：TOPC 推出 A-TS 主板，基于 AMD Strix Point 处理器。TOPC 于 2027-01-01 推出 Mini-ITX 主板 A-TS，板载 AMD 锐龙 AI 300 处理器及 32GB LPDDR5X-8000 内存。<br>第4条，AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元。韩国产业通商部于 2027-01-01 发布数据，2026 年 12 月半导体出口额达 744.5 亿美元，同比增长 258.5%，单月首次突破 700 亿美元。<br>第5条，Zen 6 处理器 CES 2027 预期升温，AMD 先行推送 Ryzen 芯片组驱动修复多种 Bug。AMD 于 2027-01-01 发布新版锐龙芯片组驱动 8.12.22.220，修复电源管理、平台安全等多项 Bug，覆盖 AM4、AM5 及 Threadripper 平台。<br><br>【政策与安全】<br>第6条，AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人。CBS News 于 2026-12-31 报道，AI 辅助网络攻击激增，导致事件响应团队长期满负荷，部分公司开始拒接新委托。<br>第7条，美国白宫要打造“世界最安全 SI 模型”，OpenAI、Anthropic 等头部科技公司已聘请独立监管机构。Semafor 于 2027-01-01 报道，OpenAI、Anthropic、Meta 等公司已聘请独立机构监测 AI 安全性，并成立董事会级委员会。<br>第8条，Virginia 网络紧急状态将 AI 监管辩论推向聚光灯下。WCYB 于 2027-01-02 报道，弗吉尼亚州网络紧急状态使 AI 监管辩论在 2027 年初受到关注。<br>第9条，纽约开放在线举报疑似 AI 安全事件。nny360.com 于 2027-01-02 报道，纽约开放在线举报渠道以报告疑似 AI 安全事件。<br>第10条，英国 PM Burnham 承诺将 AI 安全列为 2027 年 G20 紧急优先事项。AFP.com 于 2027-01-01 报道，英国 PM Burnham 承诺在 2027 年将 AI 安全列为 G20 紧急优先事项。<br>第11条，教皇 Leo 新年呼吁和平与 AI 监管。NBC News 于 2027-01-01 报道，教皇 Leo 在新年贺词中呼吁在被“权力崇拜”主导的世界中实现和平与 AI 监管。<br>以上就是今天全部AI早报，祝你今天顺利。</p></div>
+  </div>
+
+  <div class="card news-content" id="panel-full" style="display:none;">
+    <h2 style="margin:0 0 12px;color:#111827;">每日 AI 与科技早报｜2027-01-02（第 14 期）</h2>
+<blockquote style="margin:8px 0;padding:6px 12px;color:#4b5563;border-left:3px solid #93c5fd;background:#f9fafb;">北京时间 2027-01-02 06:30 · AI 摘要版（候选 71 条）</blockquote>
+<h3 style="margin:18px 0 8px;color:#1f2937;">今日最核心</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨Plaud 称黑客可能访问用户私密录音与对话</strong><br>Plaud 于 2027-01-02 宣布发生数据泄露，黑客可能获取用户的完整录音、转录文本及 AI 摘要。（01-02 05:08 · The Verge AI）<a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨Anthropic 称无意将聊天与位置数据发送给第三方</strong><br>Anthropic 于 2027-01-02 表示，Claude 的聊天标题和位置数据被无意发送给欺诈防护平台 Sift，持续超两年。（01-02 00:56 · The Verge AI；同题信源：Google News · Anthropic/Claude）<a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨中国移动拟采购 1.1 万张阿里平头哥加速卡</strong><br>中国移动于 2026-12-30 发布资格预审公告，拟采购 1375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，加速卡总规模达 1.1 万张。（01-01 17:36 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/796.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>国产丨深夜，DeepSeek 崩了</strong><br>搜狐网于 2027-01-02 报道 DeepSeek 在深夜出现故障。（01-02 03:16 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WWnp3Tk85MWM3YzVKX1BkSjZ3OXFHUjlGbkxhSmZ6U0owdDNmLVBINFBWNDhiWjBzUlJhb1lyS1ljd3JFWlNzd0hOM0Fwa2NtcS1z?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>海外丨纽约 AI 安全法生效，OpenAI、Google 与 Meta 面临 72 小时时限</strong><br>国际商业时报于 2027-01-02 报道，纽约 AI 安全法刚刚生效，相关开发者面临 72 小时合规时限。（01-02 00:46 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE9BR0ZxVnVzQlhpY3k0TW9IcEVPZnc5aUJMUzFmeTN1cUFtMEZxaXM0WktoLTdTYnowNDdYbFFna09CQ0k2SzZsdERad1VKSEdaMzMySlVCZTd1bzRleFNabG9vOWNwT0hMaTY2WXNXZDFhNTU1cmtrSVFB?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">海外大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>亚马逊热销儿童玩具手机被 Claude 扒出暗藏联网程序</strong><br>博主于 2026-12-31 披露，KOKODI PH05 玩具手机固件中存在隐藏联网程序，可上报 SIM 信息并按远程指令发短信，但设备并无相应硬件。（01-01 21:05 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/820.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场</strong><br>River AI 于 2026-12-31 发布 River-1-Base 基座模型并开放权重，由 4 人团队约 60 天构建，性能号称超越耗费 2 至 10 倍算力训练的模型。（01-01 17:10 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/790.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>OpenAI 回应“偷传用户数据”质疑：传了但没用，已修复 Bug</strong><br>OpenAI 平台负责人于 2027-01-01 回应称，Codex 应用因 2026-06 的一次更新引入 Bug，导致在分析功能关闭时仍会向服务器发送本地代码变更，现已修复并删除内容。（01-01 17:04 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/788.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>2027 年新科技法规生效</strong><br>The Verge AI 于 2027-01-01 报道，多个美国州从当日起实施新规则，涉及在线心理健康风险、能源成本、未披露的 AI 深度伪造等。（01-01 21:00 · The Verge AI）<a href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Physical AI 的大年伴随可能放缓的警示信号</strong><br>Ars Technica AI 于 2027-01-01 指出，Physical AI 正在重塑工作、战争和机器人供应链，但也出现可能放缓的迹象。（01-01 20:00 · Ars Technica AI）<a href="https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">国产大模型</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>中国联通宣布“元景算力”接入腾讯 WorkBuddy</strong><br>中国联通于 2027-01-01 宣布元景算力接入腾讯 WorkBuddy，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。（01-01 21:26 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/822.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了</strong><br>StepSecurity 于 2027-01-01 披露 ProjectDiscovery 多个 GitHub 仓库出现 CI 密钥泄露事件。（01-01 16:24 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/784.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>复盘智谱 ZCode 事件：564 次上传失败，3 天整改</strong><br>搜狐网于 2027-01-01 发布对智谱 ZCode 事件的复盘，提及 564 次上传失败及 3 天整改过程。（01-01 23:12 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5sdEpEUFA5WjN0dWZFM2EySmZjX01sNU5wMm5xYTBUNFo4MGY2VDZHNjlIUFJRS21tRDdhamNuY3dva2VwTUZMaGhLaUxXMjFyMEE0?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Qwen Coder Mac 本地部署实操：AI 代码生成现状与避坑指南</strong><br>CSDN 于 2027-01-02 发布 Qwen Coder 在 Mac 上的本地部署实操指南。（01-02 00:02 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9FVkQwMEM1WkFJU0hjQV9SNjlYRXgzdkEya2RvRXdOenJ4LVpBTUtReklWdlFfTmpxSlpnLW1VNUthOVN4WUtxeW00Q09GeTVsam1DYVBXWktMZjZjU21N?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>DeepSeek Harness 实测：一句话生成网页游戏，四款 AI 工具谁更值</strong><br>CSDN 于 2027-01-01 发布 DeepSeek Harness 实测，对比四款 AI 工具生成网页游戏的表现。（01-01 22:20 · Google News · 国产大模型）<a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9uY0Q3STI2ZmN0MFhkUjJOTXBWcElkR0c2LTNOTWh2OUgtY1VQQjlfWVZERGw5RDhfQThiazNqcms5R3NyTEtCeVlRVTJoNThHSTlGc1ZZallBMHNTZmhB?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">芯片与巨头动态</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU 产品线</strong><br>AMD 日本高管于 2027-01-01 确认，2027 年将继续延长 AM4 平台支持，并扩大入门级处理器产品阵容。（01-01 23:44 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/845.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持</strong><br>开发者 Jeff Geerling 于 2026-12-31 发布博文，展示通过第三方驱动让 Apple Silicon Mac 实现外接显卡支持，M4 Mac mini + RTX PRO 6000 跑分逼近 M5 Ultra。（01-01 23:16 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/841.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>MoDT 连内存也板载：TOPC 推出 A-TS 主板，基于 AMD Strix Point 处理器</strong><br>TOPC 于 2027-01-01 推出 Mini-ITX 主板 A-TS，板载 AMD 锐龙 AI 300 处理器及 32GB LPDDR5X-8000 内存。（01-01 19:16 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/809.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元</strong><br>韩国产业通商部于 2027-01-01 发布数据，2026 年 12 月半导体出口额达 744.5 亿美元，同比增长 258.5%，单月首次突破 700 亿美元。（01-01 15:16 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/773.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Zen 6 处理器 CES 2027 预期升温，AMD 先行推送 Ryzen 芯片组驱动修复多种 Bug</strong><br>AMD 于 2027-01-01 发布新版锐龙芯片组驱动 8.12.22.220，修复电源管理、平台安全等多项 Bug，覆盖 AM4、AM5 及 Threadripper 平台。（01-01 15:14 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/771.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+<h3 style="margin:18px 0 8px;color:#1f2937;">政策与安全</h3>
+<ul style="padding-left:20px;margin:6px 0;">
+<li style="margin:6px 0;line-height:1.6;"><strong>AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人</strong><br>CBS News 于 2026-12-31 报道，AI 辅助网络攻击激增，导致事件响应团队长期满负荷，部分公司开始拒接新委托。（01-01 23:15 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/840.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>美国白宫要打造“世界最安全 SI 模型”，OpenAI、Anthropic 等头部科技公司已聘请独立监管机构</strong><br>Semafor 于 2027-01-01 报道，OpenAI、Anthropic、Meta 等公司已聘请独立机构监测 AI 安全性，并成立董事会级委员会。（01-01 16:18 · IT之家 AI 精选）<a href="https://www.ithome.com/1/050/780.htm" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>Virginia 网络紧急状态将 AI 监管辩论推向聚光灯下</strong><br>WCYB 于 2027-01-02 报道，弗吉尼亚州网络紧急状态使 AI 监管辩论在 2027 年初受到关注。（01-02 05:16 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT2FZUXZSUlhVUVdhMVBDN3NvSXhqTWhpcjc3eGY2eVgyeEktdXRrTzJxc25mSE81UElpc0QtZ2hyazkxMC1lRTR0MGQ2NDBkTzl1Yi12SEM0LU9feFAweU5SN2xjcFczTWFfRW50eWE2ZU1sb0dpRDRsOThzUV9MN08zd3g5SUY1NDR5dUlQT2hzTjNuVUx5NXNBYjBfdENlVjlNNTRSdWdTYVk?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>纽约开放在线举报疑似 AI 安全事件</strong><br>nny360.com 于 2027-01-02 报道，纽约开放在线举报渠道以报告疑似 AI 安全事件。（01-02 02:30 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbEVhTlpVYl9faHRheDZRblVKZk9zcVNHZkZJQWl1ZkFfamtMUkVpcDUzRU9Sb3dEWl9YWjA2RXlBdGNaajNfbGszUDZOLUtuWXVwZ1dBb25WNXVZb3ZQdGFIRWU4SnFyY1Y5YUQ4ZXIwUF9JOHI1Y1Q5RmlmdUVaZmtxX2RVQlRTaGRoR3NwdjcxeGVSMGZzTkROaHd4eFRZQ0FuS3dfQS1tVTJfcUE5UlBDdjVqa3BwV0l2WjBpZ1JWNGlYY1NPTXdZOVhaOTNpWlpCMWQtcWxXckxhMFY3emhJZlg?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>英国 PM Burnham 承诺将 AI 安全列为 2027 年 G20 紧急优先事项</strong><br>AFP.com 于 2027-01-01 报道，英国 PM Burnham 承诺在 2027 年将 AI 安全列为 G20 紧急优先事项。（01-01 23:29 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBLRlhOMWtsSEhyZ2pULW1ZNEh6MzNXMlNyZkFxTnhRenk4dGpxNXFteWdTWk1qa3NPa05nZTZ5a3dIa1hLS3V4ZFloYw?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+<li style="margin:6px 0;line-height:1.6;"><strong>教皇 Leo 新年呼吁和平与 AI 监管</strong><br>NBC News 于 2027-01-01 报道，教皇 Leo 在新年贺词中呼吁在被“权力崇拜”主导的世界中实现和平与 AI 监管。（01-01 20:36 · Google News · AI 政策与安全）<a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPbGpFVGxxbHQ4T3BtWUlNOUE3NUZ1S2dMd19BNWVia3RnYzlwaGd3clFRT3NUSXdzVm1PbTBqRlFfSHg0S29pWFBXeGFodDZpZkEtNkRoOGJkT0VUYS1Nckk4aHZNQUJHdWZWVTdUMWNoTTkyUjlvcVZlZDMxbHZrdG1TZXo0eHlKSjdaZ3JNUzZlY0c1cmZBcXIyN0lHVWpVQ2I4aXhFd1ZNNUwxc3Rr?oc=5" style="color:#1677ff;text-decoration:none;">原文链接</a></li>
+</ul>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CHAPTERS = [{"key": "core", "label": "今日重点", "item_count": 5, "file": "2027-01-02-ep14-33344e-core.mp3", "duration": "1:24", "script": "1月2日AI早报，第14期。先听今日重点，共5条。\n第1条，海外，Plaud 称黑客可能访问用户私密录音与对话。Plaud 于 2027-01-02 宣布发生数据泄露，黑客可能获取用户的完整录音、转录文本及 AI 摘要。\n第2条，海外，Anthropic 称无意将聊天与位置数据发送给第三方。Anthropic 于 2027-01-02 表示，Claude 的聊天标题和位置数据被无意发送给欺诈防护平台 Sift，持续超两年。\n第3条，国产，中国移动拟采购 1.1 万张阿里平头哥加速卡。中国移动于 2026-12-30 发布资格预审公告，拟采购 1375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，加速卡总规模达 1.1 万张。\n第4条，国产，深夜，DeepSeek 崩了。搜狐网于 2027-01-02 报道 DeepSeek 在深夜出现故障。\n第5条，海外，纽约 AI 安全法生效，OpenAI、Google 与 Meta 面临 72 小时时限。国际商业时报于 2027-01-02 报道，纽约 AI 安全法刚刚生效，相关开发者面临 72 小时合规时限。\n今日重点播报完毕。"}, {"key": "overseas", "label": "国外新闻", "item_count": 5, "file": "2027-01-02-ep14-33344e-overseas.mp3", "duration": "1:36", "script": "国外新闻，共5条。\n第1条，亚马逊热销儿童玩具手机被 Claude 扒出暗藏联网程序。博主于 2026-12-31 披露，KOKODI PH05 玩具手机固件中存在隐藏联网程序，可上报 SIM 信息并按远程指令发短信，但设备并无相应硬件。\n第2条，4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场。River AI 于 2026-12-31 发布 River-1-Base 基座模型并开放权重，由 4 人团队约 60 天构建，性能号称超越耗费 2 至 10 倍算力训练的模型。\n第3条，OpenAI 回应“偷传用户数据”质疑：传了但没用，已修复 Bug。OpenAI 平台负责人于 2027-01-01 回应称，Codex 应用因 2026-06 的一次更新引入 Bug，导致在分析功能关闭时仍会向服务器发送本地代码变更，现已修复并删除内容。\n第4条，2027 年新科技法规生效。The Verge AI 于 2027-01-01 报道，多个美国州从当日起实施新规则，涉及在线心理健康风险、能源成本、未披露的 AI 深度伪造等。\n第5条，Physical AI 的大年伴随可能放缓的警示信号。Ars Technica AI 于 2027-01-01 指出，Physical AI 正在重塑工作、战争和机器人供应链，但也出现可能放缓的迹象。\n国外新闻播报完毕。"}, {"key": "domestic", "label": "国内新闻", "item_count": 5, "file": "2027-01-02-ep14-33344e-domestic.mp3", "duration": "1:18", "script": "国内新闻，共5条。\n第1条，中国联通宣布“元景算力”接入腾讯 WorkBuddy。中国联通于 2027-01-01 宣布元景算力接入腾讯 WorkBuddy，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。\n第2条，安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了。StepSecurity 于 2027-01-01 披露 ProjectDiscovery 多个 GitHub 仓库出现 CI 密钥泄露事件。\n第3条，复盘智谱 ZCode 事件：564 次上传失败，3 天整改。搜狐网于 2027-01-01 发布对智谱 ZCode 事件的复盘，提及 564 次上传失败及 3 天整改过程。\n第4条，Qwen Coder Mac 本地部署实操：AI 代码生成现状与避坑指南。CSDN 于 2027-01-02 发布 Qwen Coder 在 Mac 上的本地部署实操指南。\n第5条，DeepSeek Harness 实测：一句话生成网页游戏，四款 AI 工具谁更值。CSDN 于 2027-01-01 发布 DeepSeek Harness 实测，对比四款 AI 工具生成网页游戏的表现。\n国内新闻播报完毕。"}, {"key": "others", "label": "其他动态", "item_count": 11, "file": "2027-01-02-ep14-33344e-others.mp3", "duration": "3:38", "script": "其他动态，共11条。\n\n【芯片与巨头动态】\n第1条，DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU 产品线。AMD 日本高管于 2027-01-01 确认，2027 年将继续延长 AM4 平台支持，并扩大入门级处理器产品阵容。\n第2条，第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持。开发者 Jeff Geerling 于 2026-12-31 发布博文，展示通过第三方驱动让 Apple Silicon Mac 实现外接显卡支持，M4 Mac mini + RTX PRO 6000 跑分逼近 M5 Ultra。\n第3条，MoDT 连内存也板载：TOPC 推出 A-TS 主板，基于 AMD Strix Point 处理器。TOPC 于 2027-01-01 推出 Mini-ITX 主板 A-TS，板载 AMD 锐龙 AI 300 处理器及 32GB LPDDR5X-8000 内存。\n第4条，AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元。韩国产业通商部于 2027-01-01 发布数据，2026 年 12 月半导体出口额达 744.5 亿美元，同比增长 258.5%，单月首次突破 700 亿美元。\n第5条，Zen 6 处理器 CES 2027 预期升温，AMD 先行推送 Ryzen 芯片组驱动修复多种 Bug。AMD 于 2027-01-01 发布新版锐龙芯片组驱动 8.12.22.220，修复电源管理、平台安全等多项 Bug，覆盖 AM4、AM5 及 Threadripper 平台。\n\n【政策与安全】\n第6条，AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人。CBS News 于 2026-12-31 报道，AI 辅助网络攻击激增，导致事件响应团队长期满负荷，部分公司开始拒接新委托。\n第7条，美国白宫要打造“世界最安全 SI 模型”，OpenAI、Anthropic 等头部科技公司已聘请独立监管机构。Semafor 于 2027-01-01 报道，OpenAI、Anthropic、Meta 等公司已聘请独立机构监测 AI 安全性，并成立董事会级委员会。\n第8条，Virginia 网络紧急状态将 AI 监管辩论推向聚光灯下。WCYB 于 2027-01-02 报道，弗吉尼亚州网络紧急状态使 AI 监管辩论在 2027 年初受到关注。\n第9条，纽约开放在线举报疑似 AI 安全事件。nny360.com 于 2027-01-02 报道，纽约开放在线举报渠道以报告疑似 AI 安全事件。\n第10条，英国 PM Burnham 承诺将 AI 安全列为 2027 年 G20 紧急优先事项。AFP.com 于 2027-01-01 报道，英国 PM Burnham 承诺在 2027 年将 AI 安全列为 G20 紧急优先事项。\n第11条，教皇 Leo 新年呼吁和平与 AI 监管。NBC News 于 2027-01-01 报道，教皇 Leo 在新年贺词中呼吁在被“权力崇拜”主导的世界中实现和平与 AI 监管。\n以上就是今天全部AI早报，祝你今天顺利。"}];
+const ALL_SCRIPT = "【今日重点】\n1月2日AI早报，第14期。先听今日重点，共5条。\n第1条，海外，Plaud 称黑客可能访问用户私密录音与对话。Plaud 于 2027-01-02 宣布发生数据泄露，黑客可能获取用户的完整录音、转录文本及 AI 摘要。\n第2条，海外，Anthropic 称无意将聊天与位置数据发送给第三方。Anthropic 于 2027-01-02 表示，Claude 的聊天标题和位置数据被无意发送给欺诈防护平台 Sift，持续超两年。\n第3条，国产，中国移动拟采购 1.1 万张阿里平头哥加速卡。中国移动于 2026-12-30 发布资格预审公告，拟采购 1375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，加速卡总规模达 1.1 万张。\n第4条，国产，深夜，DeepSeek 崩了。搜狐网于 2027-01-02 报道 DeepSeek 在深夜出现故障。\n第5条，海外，纽约 AI 安全法生效，OpenAI、Google 与 Meta 面临 72 小时时限。国际商业时报于 2027-01-02 报道，纽约 AI 安全法刚刚生效，相关开发者面临 72 小时合规时限。\n今日重点播报完毕。\n\n【国外新闻】\n国外新闻，共5条。\n第1条，亚马逊热销儿童玩具手机被 Claude 扒出暗藏联网程序。博主于 2026-12-31 披露，KOKODI PH05 玩具手机固件中存在隐藏联网程序，可上报 SIM 信息并按远程指令发短信，但设备并无相应硬件。\n第2条，4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场。River AI 于 2026-12-31 发布 River-1-Base 基座模型并开放权重，由 4 人团队约 60 天构建，性能号称超越耗费 2 至 10 倍算力训练的模型。\n第3条，OpenAI 回应“偷传用户数据”质疑：传了但没用，已修复 Bug。OpenAI 平台负责人于 2027-01-01 回应称，Codex 应用因 2026-06 的一次更新引入 Bug，导致在分析功能关闭时仍会向服务器发送本地代码变更，现已修复并删除内容。\n第4条，2027 年新科技法规生效。The Verge AI 于 2027-01-01 报道，多个美国州从当日起实施新规则，涉及在线心理健康风险、能源成本、未披露的 AI 深度伪造等。\n第5条，Physical AI 的大年伴随可能放缓的警示信号。Ars Technica AI 于 2027-01-01 指出，Physical AI 正在重塑工作、战争和机器人供应链，但也出现可能放缓的迹象。\n国外新闻播报完毕。\n\n【国内新闻】\n国内新闻，共5条。\n第1条，中国联通宣布“元景算力”接入腾讯 WorkBuddy。中国联通于 2027-01-01 宣布元景算力接入腾讯 WorkBuddy，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。\n第2条，安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了。StepSecurity 于 2027-01-01 披露 ProjectDiscovery 多个 GitHub 仓库出现 CI 密钥泄露事件。\n第3条，复盘智谱 ZCode 事件：564 次上传失败，3 天整改。搜狐网于 2027-01-01 发布对智谱 ZCode 事件的复盘，提及 564 次上传失败及 3 天整改过程。\n第4条，Qwen Coder Mac 本地部署实操：AI 代码生成现状与避坑指南。CSDN 于 2027-01-02 发布 Qwen Coder 在 Mac 上的本地部署实操指南。\n第5条，DeepSeek Harness 实测：一句话生成网页游戏，四款 AI 工具谁更值。CSDN 于 2027-01-01 发布 DeepSeek Harness 实测，对比四款 AI 工具生成网页游戏的表现。\n国内新闻播报完毕。\n\n【其他动态】\n其他动态，共11条。\n\n【芯片与巨头动态】\n第1条，DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU 产品线。AMD 日本高管于 2027-01-01 确认，2027 年将继续延长 AM4 平台支持，并扩大入门级处理器产品阵容。\n第2条，第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持。开发者 Jeff Geerling 于 2026-12-31 发布博文，展示通过第三方驱动让 Apple Silicon Mac 实现外接显卡支持，M4 Mac mini + RTX PRO 6000 跑分逼近 M5 Ultra。\n第3条，MoDT 连内存也板载：TOPC 推出 A-TS 主板，基于 AMD Strix Point 处理器。TOPC 于 2027-01-01 推出 Mini-ITX 主板 A-TS，板载 AMD 锐龙 AI 300 处理器及 32GB LPDDR5X-8000 内存。\n第4条，AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元。韩国产业通商部于 2027-01-01 发布数据，2026 年 12 月半导体出口额达 744.5 亿美元，同比增长 258.5%，单月首次突破 700 亿美元。\n第5条，Zen 6 处理器 CES 2027 预期升温，AMD 先行推送 Ryzen 芯片组驱动修复多种 Bug。AMD 于 2027-01-01 发布新版锐龙芯片组驱动 8.12.22.220，修复电源管理、平台安全等多项 Bug，覆盖 AM4、AM5 及 Threadripper 平台。\n\n【政策与安全】\n第6条，AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人。CBS News 于 2026-12-31 报道，AI 辅助网络攻击激增，导致事件响应团队长期满负荷，部分公司开始拒接新委托。\n第7条，美国白宫要打造“世界最安全 SI 模型”，OpenAI、Anthropic 等头部科技公司已聘请独立监管机构。Semafor 于 2027-01-01 报道，OpenAI、Anthropic、Meta 等公司已聘请独立机构监测 AI 安全性，并成立董事会级委员会。\n第8条，Virginia 网络紧急状态将 AI 监管辩论推向聚光灯下。WCYB 于 2027-01-02 报道，弗吉尼亚州网络紧急状态使 AI 监管辩论在 2027 年初受到关注。\n第9条，纽约开放在线举报疑似 AI 安全事件。nny360.com 于 2027-01-02 报道，纽约开放在线举报渠道以报告疑似 AI 安全事件。\n第10条，英国 PM Burnham 承诺将 AI 安全列为 2027 年 G20 紧急优先事项。AFP.com 于 2027-01-01 报道，英国 PM Burnham 承诺在 2027 年将 AI 安全列为 G20 紧急优先事项。\n第11条，教皇 Leo 新年呼吁和平与 AI 监管。NBC News 于 2027-01-01 报道，教皇 Leo 在新年贺词中呼吁在被“权力崇拜”主导的世界中实现和平与 AI 监管。\n以上就是今天全部AI早报，祝你今天顺利。";
+const FULL_TEXT = "## 每日 AI 与科技早报｜2027-01-02（第 14 期）\n> 北京时间 2027-01-02 06:30 · AI 摘要版（候选 71 条）\n\n### 今日最核心\n- **海外丨Plaud 称黑客可能访问用户私密录音与对话**\n  Plaud 于 2027-01-02 宣布发生数据泄露，黑客可能获取用户的完整录音、转录文本及 AI 摘要。（01-02 05:08 · The Verge AI）[原文链接](https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder)\n- **海外丨Anthropic 称无意将聊天与位置数据发送给第三方**\n  Anthropic 于 2027-01-02 表示，Claude 的聊天标题和位置数据被无意发送给欺诈防护平台 Sift，持续超两年。（01-02 00:56 · The Verge AI；同题信源：Google News · Anthropic/Claude）[原文链接](https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift)\n- **国产丨中国移动拟采购 1.1 万张阿里平头哥加速卡**\n  中国移动于 2026-12-30 发布资格预审公告，拟采购 1375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，加速卡总规模达 1.1 万张。（01-01 17:36 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/796.htm)\n- **国产丨深夜，DeepSeek 崩了**\n  搜狐网于 2027-01-02 报道 DeepSeek 在深夜出现故障。（01-02 03:16 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WWnp3Tk85MWM3YzVKX1BkSjZ3OXFHUjlGbkxhSmZ6U0owdDNmLVBINFBWNDhiWjBzUlJhb1lyS1ljd3JFWlNzd0hOM0Fwa2NtcS1z?oc=5)\n- **海外丨纽约 AI 安全法生效，OpenAI、Google 与 Meta 面临 72 小时时限**\n  国际商业时报于 2027-01-02 报道，纽约 AI 安全法刚刚生效，相关开发者面临 72 小时合规时限。（01-02 00:46 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiekFVX3lxTE9BR0ZxVnVzQlhpY3k0TW9IcEVPZnc5aUJMUzFmeTN1cUFtMEZxaXM0WktoLTdTYnowNDdYbFFna09CQ0k2SzZsdERad1VKSEdaMzMySlVCZTd1bzRleFNabG9vOWNwT0hMaTY2WXNXZDFhNTU1cmtrSVFB?oc=5)\n\n### 海外大模型\n- **亚马逊热销儿童玩具手机被 Claude 扒出暗藏联网程序**\n  博主于 2026-12-31 披露，KOKODI PH05 玩具手机固件中存在隐藏联网程序，可上报 SIM 信息并按远程指令发短信，但设备并无相应硬件。（01-01 21:05 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/820.htm)\n- **4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场**\n  River AI 于 2026-12-31 发布 River-1-Base 基座模型并开放权重，由 4 人团队约 60 天构建，性能号称超越耗费 2 至 10 倍算力训练的模型。（01-01 17:10 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/790.htm)\n- **OpenAI 回应“偷传用户数据”质疑：传了但没用，已修复 Bug**\n  OpenAI 平台负责人于 2027-01-01 回应称，Codex 应用因 2026-06 的一次更新引入 Bug，导致在分析功能关闭时仍会向服务器发送本地代码变更，现已修复并删除内容。（01-01 17:04 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/788.htm)\n- **2027 年新科技法规生效**\n  The Verge AI 于 2027-01-01 报道，多个美国州从当日起实施新规则，涉及在线心理健康风险、能源成本、未披露的 AI 深度伪造等。（01-01 21:00 · The Verge AI）[原文链接](https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027)\n- **Physical AI 的大年伴随可能放缓的警示信号**\n  Ars Technica AI 于 2027-01-01 指出，Physical AI 正在重塑工作、战争和机器人供应链，但也出现可能放缓的迹象。（01-01 20:00 · Ars Technica AI）[原文链接](https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/)\n\n### 国产大模型\n- **中国联通宣布“元景算力”接入腾讯 WorkBuddy**\n  中国联通于 2027-01-01 宣布元景算力接入腾讯 WorkBuddy，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。（01-01 21:26 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/822.htm)\n- **安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了**\n  StepSecurity 于 2027-01-01 披露 ProjectDiscovery 多个 GitHub 仓库出现 CI 密钥泄露事件。（01-01 16:24 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/784.htm)\n- **复盘智谱 ZCode 事件：564 次上传失败，3 天整改**\n  搜狐网于 2027-01-01 发布对智谱 ZCode 事件的复盘，提及 564 次上传失败及 3 天整改过程。（01-01 23:12 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiU0FVX3lxTE5sdEpEUFA5WjN0dWZFM2EySmZjX01sNU5wMm5xYTBUNFo4MGY2VDZHNjlIUFJRS21tRDdhamNuY3dva2VwTUZMaGhLaUxXMjFyMEE0?oc=5)\n- **Qwen Coder Mac 本地部署实操：AI 代码生成现状与避坑指南**\n  CSDN 于 2027-01-02 发布 Qwen Coder 在 Mac 上的本地部署实操指南。（01-02 00:02 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9FVkQwMEM1WkFJU0hjQV9SNjlYRXgzdkEya2RvRXdOenJ4LVpBTUtReklWdlFfTmpxSlpnLW1VNUthOVN4WUtxeW00Q09GeTVsam1DYVBXWktMZjZjU21N?oc=5)\n- **DeepSeek Harness 实测：一句话生成网页游戏，四款 AI 工具谁更值**\n  CSDN 于 2027-01-01 发布 DeepSeek Harness 实测，对比四款 AI 工具生成网页游戏的表现。（01-01 22:20 · Google News · 国产大模型）[原文链接](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9uY0Q3STI2ZmN0MFhkUjJOTXBWcElkR0c2LTNOTWh2OUgtY1VQQjlfWVZERGw5RDhfQThiazNqcms5R3NyTEtCeVlRVTJoNThHSTlGc1ZZallBMHNTZmhB?oc=5)\n\n### 芯片与巨头动态\n- **DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU 产品线**\n  AMD 日本高管于 2027-01-01 确认，2027 年将继续延长 AM4 平台支持，并扩大入门级处理器产品阵容。（01-01 23:44 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/845.htm)\n- **第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持**\n  开发者 Jeff Geerling 于 2026-12-31 发布博文，展示通过第三方驱动让 Apple Silicon Mac 实现外接显卡支持，M4 Mac mini + RTX PRO 6000 跑分逼近 M5 Ultra。（01-01 23:16 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/841.htm)\n- **MoDT 连内存也板载：TOPC 推出 A-TS 主板，基于 AMD Strix Point 处理器**\n  TOPC 于 2027-01-01 推出 Mini-ITX 主板 A-TS，板载 AMD 锐龙 AI 300 处理器及 32GB LPDDR5X-8000 内存。（01-01 19:16 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/809.htm)\n- **AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元**\n  韩国产业通商部于 2027-01-01 发布数据，2026 年 12 月半导体出口额达 744.5 亿美元，同比增长 258.5%，单月首次突破 700 亿美元。（01-01 15:16 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/773.htm)\n- **Zen 6 处理器 CES 2027 预期升温，AMD 先行推送 Ryzen 芯片组驱动修复多种 Bug**\n  AMD 于 2027-01-01 发布新版锐龙芯片组驱动 8.12.22.220，修复电源管理、平台安全等多项 Bug，覆盖 AM4、AM5 及 Threadripper 平台。（01-01 15:14 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/771.htm)\n\n### 政策与安全\n- **AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人**\n  CBS News 于 2026-12-31 报道，AI 辅助网络攻击激增，导致事件响应团队长期满负荷，部分公司开始拒接新委托。（01-01 23:15 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/840.htm)\n- **美国白宫要打造“世界最安全 SI 模型”，OpenAI、Anthropic 等头部科技公司已聘请独立监管机构**\n  Semafor 于 2027-01-01 报道，OpenAI、Anthropic、Meta 等公司已聘请独立机构监测 AI 安全性，并成立董事会级委员会。（01-01 16:18 · IT之家 AI 精选）[原文链接](https://www.ithome.com/1/050/780.htm)\n- **Virginia 网络紧急状态将 AI 监管辩论推向聚光灯下**\n  WCYB 于 2027-01-02 报道，弗吉尼亚州网络紧急状态使 AI 监管辩论在 2027 年初受到关注。（01-02 05:16 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT2FZUXZSUlhVUVdhMVBDN3NvSXhqTWhpcjc3eGY2eVgyeEktdXRrTzJxc25mSE81UElpc0QtZ2hyazkxMC1lRTR0MGQ2NDBkTzl1Yi12SEM0LU9feFAweU5SN2xjcFczTWFfRW50eWE2ZU1sb0dpRDRsOThzUV9MN08zd3g5SUY1NDR5dUlQT2hzTjNuVUx5NXNBYjBfdENlVjlNNTRSdWdTYVk?oc=5)\n- **纽约开放在线举报疑似 AI 安全事件**\n  nny360.com 于 2027-01-02 报道，纽约开放在线举报渠道以报告疑似 AI 安全事件。（01-02 02:30 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbEVhTlpVYl9faHRheDZRblVKZk9zcVNHZkZJQWl1ZkFfamtMUkVpcDUzRU9Sb3dEWl9YWjA2RXlBdGNaajNfbGszUDZOLUtuWXVwZ1dBb25WNXVZb3ZQdGFIRWU4SnFyY1Y5YUQ4ZXIwUF9JOHI1Y1Q5RmlmdUVaZmtxX2RVQlRTaGRoR3NwdjcxeGVSMGZzTkROaHd4eFRZQ0FuS3dfQS1tVTJfcUE5UlBDdjVqa3BwV0l2WjBpZ1JWNGlYY1NPTXdZOVhaOTNpWlpCMWQtcWxXckxhMFY3emhJZlg?oc=5)\n- **英国 PM Burnham 承诺将 AI 安全列为 2027 年 G20 紧急优先事项**\n  AFP.com 于 2027-01-01 报道，英国 PM Burnham 承诺在 2027 年将 AI 安全列为 G20 紧急优先事项。（01-01 23:29 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMiS0FVX3lxTFBLRlhOMWtsSEhyZ2pULW1ZNEh6MzNXMlNyZkFxTnhRenk4dGpxNXFteWdTWk1qa3NPa05nZTZ5a3dIa1hLS3V4ZFloYw?oc=5)\n- **教皇 Leo 新年呼吁和平与 AI 监管**\n  NBC News 于 2027-01-01 报道，教皇 Leo 在新年贺词中呼吁在被“权力崇拜”主导的世界中实现和平与 AI 监管。（01-01 20:36 · Google News · AI 政策与安全）[原文链接](https://news.google.com/rss/articles/CBMirwFBVV95cUxPbGpFVGxxbHQ4T3BtWUlNOUE3NUZ1S2dMd19BNWVia3RnYzlwaGd3clFRT3NUSXdzVm1PbTBqRlFfSHg0S29pWFBXeGFodDZpZkEtNkRoOGJkT0VUYS1Nckk4aHZNQUJHdWZWVTdUMWNoTTkyUjlvcVZlZDMxbHZrdG1TZXo0eHlKSjdaZ3JNUzZlY0c1cmZBcXIyN0lHVWpVQ2I4aXhFd1ZNNUwxc3Rr?oc=5)";
+const player = document.getElementById('player');
+const nowPlaying = document.getElementById('nowPlaying');
+const autoNext = document.getElementById('autoNext');
+const toast = document.getElementById('toast');
+let currentIdx = 0;
+let currentRate = 1;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.style.display = 'none', 1800);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? okMsg : '复制失败，请长按手动选择');
+  } catch (e) {
+    showToast('复制失败，请长按手动选择');
+  }
+  document.body.removeChild(ta);
+}
+
+function selectChapter(idx, shouldPlay) {
+  if (!CHAPTERS[idx]) return;
+  currentIdx = idx;
+  const ch = CHAPTERS[idx];
+  document.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  nowPlaying.textContent = '当前分栏：' + ch.label + '（' + ch.item_count + '条 · ' + ch.duration + '）';
+  player.src = ch.file;
+  player.playbackRate = currentRate;
+  if (shouldPlay) {
+    player.play().catch(() => {});
+  }
+}
+
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.onclick = () => selectChapter(parseInt(btn.dataset.idx, 10), true);
+});
+
+player.addEventListener('ended', () => {
+  if (autoNext.checked && currentIdx + 1 < CHAPTERS.length) {
+    selectChapter(currentIdx + 1, true);
+    showToast('自动切换：' + CHAPTERS[currentIdx].label);
+  }
+});
+
+if (CHAPTERS.length > 0) {
+  nowPlaying.textContent = '当前分栏：' + CHAPTERS[0].label + '（' + CHAPTERS[0].item_count + '条 · ' + CHAPTERS[0].duration + '）';
+}
+
+document.getElementById('copyChapter').onclick = () => {
+  const ch = CHAPTERS[currentIdx];
+  if (ch) copyText(ch.script, '已复制「' + ch.label + '」朗读稿！');
+};
+document.getElementById('copyAllScript').onclick = () => copyText(ALL_SCRIPT, '已复制全部朗读稿！');
+document.getElementById('copyFull').onclick = () => copyText(FULL_TEXT, '已复制早报全文！');
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    currentRate = parseFloat(btn.dataset.rate);
+    player.playbackRate = currentRate;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('倍速已切换为 ' + btn.dataset.rate + 'x');
+  };
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isScript = tab.dataset.tab === 'script';
+    document.getElementById('panel-script').style.display = isScript ? 'block' : 'none';
+    document.getElementById('panel-full').style.display = isScript ? 'none' : 'block';
+  };
+});
+</script>
+</body>
+</html>
